@@ -29,16 +29,6 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 const save=()=>{if(wipe)return;S.t=Date.now();localStorage.setItem(K,JSON.stringify(S))};
 
 // ---------- art ----------
-const rn=Array.from({length:576},Math.random);
-function rock(){
-  const x=$('#rock').getContext('2d'),z=ZONES[zone()];x.clearRect(0,0,24,24);
-  for(let j=0;j<24;j++)for(let i=0;i<24;i++){
-    const k=j*24+i,r=rn[k],d=((i-11.5)/10)**2+((j-12.5)/9)**2;
-    if(d>1+r*.12)continue;
-    x.fillStyle=z.c[2];x.fillRect(i,j,1,1);
-    x.fillStyle=r<.3?'#0003':r>.92?z.c[1]:r>.8?'#fff2':j<7?'#fff1':'#0000';x.fillRect(i,j,1,1);
-  }
-}
 function avatar(c,col,id){
   const x=c.getContext('2d');let s=[...id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7);
   const r=()=>(s=(s*1664525+1013904223)>>>0)/2**32;
@@ -50,19 +40,19 @@ function avatar(c,col,id){
 function applyZone(quiet){
   const z=ZONES[zone()],r=document.documentElement.style;
   r.setProperty('--bg',z.c[0]);r.setProperty('--ac',z.c[1]);r.setProperty('--mid',z.c[2]);
-  $('#lore').textContent=z.l;rock();if(!quiet)toast('Entered '+z.n);
+  $('#lore').textContent=z.l;sceneBg();if(!quiet)toast('Entered '+z.n);
 }
 function pop(e,txt){
-  const r=$('#stage').getBoundingClientRect(),p=document.createElement('span');
+  const r=$('#scene').getBoundingClientRect(),p=document.createElement('span');
   p.className='pop';p.textContent=txt;p.style.left=(e.clientX-r.left)+'px';p.style.top=(e.clientY-r.top)+'px';
-  $('#stage').appendChild(p);setTimeout(()=>p.remove(),800);
+  $('#scene').appendChild(p);setTimeout(()=>p.remove(),800);
 }
 
 // ---------- actions ----------
-$('#stage').addEventListener('pointerdown',e=>{
+$('#scene').addEventListener('pointerdown',e=>{
+  if(e.target.id==='vein')return;
   let t=tap();const crit=Math.random()<.05;if(crit)t*=5;
-  earn(t);S.taps++;pop(e,'+'+fmt(t)+(crit?'!':''));
-  $('#rock').animate([{transform:'scale(.93) rotate(-2deg)'},{transform:'none'}],110);
+  earn(t);S.taps++;pop(e,'+'+fmt(t)+(crit?'!':''));sceneTap();
 });
 $('#vein').onclick=()=>{
   const g=Math.max(cps()*60,tap()*30);earn(g);$('#vein').hidden=true;veinAt=Date.now()+veinDelay();toast('Lucky vein! +'+fmt(g)+' ore');
@@ -77,8 +67,8 @@ $('#asc').onclick=ascend;
 $('#ex').onclick=()=>{save();prompt('Copy your save code:',btoa(JSON.stringify(S)))};
 $('#im').onclick=()=>{const c=prompt('Paste save code:');if(!c)return;try{S=Object.assign(fresh(),JSON.parse(atob(c)));save();location.reload()}catch(e){toast('Invalid save code')}};
 $('#rs').onclick=()=>{if(confirm('Delete everything, including Starlight?')){wipe=true;localStorage.removeItem(K);location.reload()}};
-$$('nav button').forEach(b=>b.onclick=()=>{
-  $$('nav button,main>section').forEach(e=>e.classList.remove('on'));
+$$('aside nav button').forEach(b=>b.onclick=()=>{
+  $$('aside nav button,aside section').forEach(e=>e.classList.remove('on'));
   b.classList.add('on');$('#'+b.dataset.t).classList.add('on');
 });
 $('#heroes').addEventListener('click',e=>{
@@ -112,8 +102,9 @@ STARS.forEach(s=>{
 function ui(){
   const zn=zone(),z=ZONES[zn],nx=ZONES[zn+1];
   $('#zone').textContent=z.n+' x'+fmt(zmult());
-  $('#ore').textContent=fmt(S.ore);
+  $('#ore').textContent=fmt(S.ore)+' ore';
   $('#rate').textContent=fmt(cps())+'/s | '+fmt(tap())+' per tap';
+  $('#hint').hidden=S.taps>=5;
   $('#zbar').style.width=(nx?Math.min(100,(S.run-z.at)/(nx.at-z.at)*100):100)+'%';
   $('#znext').textContent=nx?'Next: '+nx.n+' at '+fmt(nx.at)+' ore this run':'Deepest zone reached';
   HEROES.forEach(h=>{
@@ -146,9 +137,10 @@ function tick(){
   const z=zone();if(z!==zi){applyZone(zi<0||z<zi);zi=z}
   const v=$('#vein');
   if(!v.hidden&&n>veinOff){v.hidden=true;veinAt=n+veinDelay()}
-  else if(v.hidden&&n>=veinAt){v.style.left=(10+Math.random()*60)+'%';v.style.top=(Math.random()*50)+'%';v.hidden=false;veinOff=n+12e3}
+  else if(v.hidden&&n>=veinAt){v.style.left=(10+Math.random()*70)+'%';v.style.top=(10+Math.random()*60)+'%';v.hidden=false;veinOff=n+12e3}
   ui();
 }
+sceneInit();
 veinAt=Date.now()+veinDelay();
 setInterval(tick,100);setInterval(save,3000);
 addEventListener('beforeunload',save);

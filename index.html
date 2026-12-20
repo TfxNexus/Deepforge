@@ -6,29 +6,34 @@
 </head><body>
 <header><b>Deepforge</b><span id="zone"></span></header>
 <div id="toast"></div>
-<main>
-  <section id="mine" class="on">
-    <div id="ore">0</div><div id="rate"></div>
-    <button id="stage" aria-label="Mine"><canvas id="rock" width="24" height="24"></canvas></button>
-    <button id="vein" hidden>Lucky vein</button>
+<div class="wrap">
+  <div id="left">
+    <div id="hud"><div id="ore">0</div><div id="rate"></div></div>
+    <div id="scene">
+      <canvas id="sc" width="144" height="90"></canvas>
+      <div id="hint">Tap the rock to mine</div>
+      <button id="vein" hidden>Lucky vein</button>
+    </div>
     <div class="bar"><i id="zbar"></i></div>
     <div id="znext"></div><div id="lore"></div>
-  </section>
-  <section id="heroes">
-    <div class="seg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Max</button></div>
-    <div id="hl"></div>
-  </section>
-  <section id="forge"><div id="fl"></div><p id="fe" class="pre"></p></section>
-  <section id="ascend">
-    <div class="card big"><div id="ai" class="pre"></div><button id="asc"></button></div>
-    <h3>Starlight shop</h3><div id="sl"></div>
-    <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
-  </section>
-</main>
-<nav>
-  <button data-t="mine" class="on">Mine</button><button data-t="heroes">Heroes</button>
-  <button data-t="forge">Forge</button><button data-t="ascend">Ascend</button>
-</nav>
+  </div>
+  <aside>
+    <nav>
+      <button data-t="heroes" class="on">Heroes</button><button data-t="forge">Forge</button><button data-t="ascend">Ascend</button>
+    </nav>
+    <section id="heroes" class="on">
+      <div class="seg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Max</button></div>
+      <div id="hl"></div>
+    </section>
+    <section id="forge"><div id="fl"></div><p id="fe" class="pre"></p></section>
+    <section id="ascend">
+      <div class="card big"><div id="ai" class="pre"></div><button id="asc"></button></div>
+      <h3>Starlight shop</h3><div id="sl"></div>
+      <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
+    </section>
+  </aside>
+</div>
 <script src="js/data.js"></script>
+<script src="js/scene.js"></script>
 <script src="js/game.js"></script>
 </body></html>

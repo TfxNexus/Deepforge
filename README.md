@@ -6,6 +6,7 @@ Tap the rock, hire heroes, forge upgrades, descend through four zones, then Asce
 
 ## Features
 
+- A live mine scene: heroes walk the tunnels, the rock cracks and chips fly, and the layout adapts to PC and mobile
 - 6 heroes with generated pixel portraits, output milestones at 10, 25, 50 and 100 owned, and x1 / x10 / Max buying
 - 4 zones that change the colour theme and multiply ore
 - Forge upgrades for taps and heroes
