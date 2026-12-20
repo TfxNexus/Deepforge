@@ -52,3 +52,9 @@ aside section.on{display:block}
   aside nav button{padding:12px 4px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input{font:inherit;width:100%;padding:10px;border:3px solid var(--ink);background:#0005;color:var(--ink);user-select:text}
+#cform,#cacc{display:grid;gap:8px;margin-bottom:12px}
+#cform .seg{margin:0}
+#cacc{grid-template-columns:1fr 1fr}
+#iosn{color:var(--mid)}
+@media (max-width:899px){aside nav button{font-size:13px;padding:12px 2px}}

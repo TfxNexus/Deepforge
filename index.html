@@ -2,6 +2,12 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Deepforge</title>
+<meta name="theme-color" content="#2b2a33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deepforge">
 <link rel="stylesheet" href="css/style.css">
 </head><body>
 <header><b>Deepforge</b><span id="zone"></span></header>
@@ -19,7 +25,7 @@
   </div>
   <aside>
     <nav>
-      <button data-t="heroes" class="on">Heroes</button><button data-t="forge">Forge</button><button data-t="ascend">Ascend</button>
+      <button data-t="heroes" class="on">Heroes</button><button data-t="forge">Forge</button><button data-t="ascend">Ascend</button><button data-t="awards">Awards</button><button data-t="account">Account</button>
     </nav>
     <section id="heroes" class="on">
       <div class="seg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Max</button></div>
@@ -31,9 +37,25 @@
       <h3>Starlight shop</h3><div id="sl"></div>
       <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
     </section>
+    <section id="awards"><p id="ab" class="pre"></p><div id="al"></div></section>
+    <section id="account">
+      <div id="cstat" class="card big pre">Loading...</div>
+      <div id="cform">
+        <input id="em" type="email" placeholder="Email" autocomplete="email">
+        <input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+        <div class="seg"><button id="li">Log in</button><button id="su">Sign up</button></div>
+        <button id="gg">Continue with Google</button>
+      </div>
+      <div id="cacc" hidden><button id="sy">Sync now</button><button id="lo">Log out</button></div>
+      <button id="inst" hidden>Install app on this device</button>
+      <p id="iosn" hidden>On iPhone: tap the Share button, then Add to Home Screen.</p>
+    </section>
   </aside>
 </div>
 <script src="js/data.js"></script>
 <script src="js/scene.js"></script>
+<script src="js/achievements.js"></script>
 <script src="js/game.js"></script>
+<script src="js/pwa.js"></script>
+<script type="module" src="js/cloud.js"></script>
 </body></html>

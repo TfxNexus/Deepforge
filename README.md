@@ -2,26 +2,24 @@
 
 A phone-friendly idle mining game. Plain HTML, CSS and JavaScript, no build step.
 
-Tap the rock, hire heroes, forge upgrades, descend through four zones, then Ascend for Starlight and start again stronger.
+- Live mine scene with walking heroes, 4 zones, forge upgrades, lucky veins
+- Ascension with a Starlight shop, plus Awards worth +2% each
+- Installable on phones (PWA) and playable offline
+- Optional accounts and cloud saves (Firebase free Spark plan)
 
-## Features
+## Run locally
 
-- A live mine scene: heroes walk the tunnels, the rock cracks and chips fly, and the layout adapts to PC and mobile
-- 6 heroes with generated pixel portraits, output milestones at 10, 25, 50 and 100 owned, and x1 / x10 / Max buying
-- 4 zones that change the colour theme and multiply ore
-- Forge upgrades for taps and heroes
-- Lucky veins that appear at random for a big bonus
-- Ascension: earn Starlight (+10% to everything each), spend it on 6 permanent upgrades
-- Offline progress up to 8 hours, autosave, export and import save codes
+Open the folder in VS Code and click Go Live (Live Server extension).
 
-## Run
+## Host it
 
-Open the folder in VS Code and click Go Live (Live Server extension), or open `index.html` directly.
+Push to GitHub, then Settings, Pages, deploy from the `main` branch, root folder.
 
-## Play on your phone
+## Turn on accounts
 
-Push to GitHub, then Settings, Pages, deploy from the `main` branch. Open the link and use Add to Home Screen.
+1. Create a Firebase project, add a Web app, enable Authentication (Email/Password and Google) and Firestore.
+2. Paste the web app config into `js/firebase-config.js`.
+3. Paste `firestore.rules` into Firestore, Rules, then Publish.
+4. Authentication, Settings, Authorized domains: add `YOURNAME.github.io`.
 
-## Balance and content
-
-Everything is in `js/data.js`: zones, heroes, forge upgrades and the Starlight shop. Add an entry to grow the world.
+Content and balance live in `js/data.js` and `js/achievements.js`.

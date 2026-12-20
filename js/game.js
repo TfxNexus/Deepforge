@@ -12,7 +12,7 @@ const earn=x=>{S.ore+=x;S.run+=x;S.all+=x};
 const zone=()=>ZONES.reduce((a,z,i)=>S.run>=z.at?i:a,0);
 const zmult=()=>1+(ZONES[zone()].m-1)*(1+.2*lv('s6'));
 const fmul=t=>FORGE.reduce((a,f)=>a*(S.forge[f.id]&&f.t===t?f.v:1),1);
-const smul=()=>1+.1*S.sl;
+const smul=()=>1+.1*S.sl+achBonus();
 const ms=h=>2**[10,25,50,100].filter(n=>own(h.id)>=n).length;
 const heroRate=h=>h.r*own(h.id)*ms(h)*fmul('all')*smul()*zmult();
 const cps=()=>HEROES.reduce((a,h)=>a+heroRate(h),0);
