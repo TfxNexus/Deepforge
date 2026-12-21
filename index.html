@@ -8,18 +8,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head><body>
 <header><b>Deepforge</b><span id="zone"></span></header>
 <div id="toast"></div>
 <div class="wrap">
   <div id="left">
-    <div id="hud"><div id="ore">0</div><div id="rate"></div></div>
+    <div id="hud">
+      <div class="orebox"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path d="M8 1l6 5-6 9-6-9z" fill="var(--ac)"/><path d="M8 1l6 5H2z" fill="#fff5"/></svg><span id="ore">0</span></div>
+      <div id="rate"></div>
+    </div>
     <div id="scene">
-      <canvas id="sc" width="144" height="90"></canvas>
+      <canvas id="sc" width="144" height="116"></canvas>
+      <div id="banner"></div>
       <div id="hint">Tap the rock to mine</div>
       <button id="vein" hidden>Lucky vein</button>
     </div>
+    <div id="tools"><button id="ovc">Overcharge ready</button><button id="crate" hidden>Daily crate</button><button id="snd">Sound: on</button></div>
     <div class="bar"><i id="zbar"></i></div>
     <div id="znext"></div><div id="lore"></div>
   </div>
@@ -56,6 +63,7 @@
 <script src="js/scene.js"></script>
 <script src="js/achievements.js"></script>
 <script src="js/game.js"></script>
+<script src="js/fx.js"></script>
 <script src="js/pwa.js"></script>
 <script type="module" src="js/cloud.js"></script>
 </body></html>

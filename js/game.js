@@ -2,7 +2,7 @@
 const $=s=>$$(s)[0],$$=s=>document.querySelectorAll(s),K='deepforge-v1';
 const fresh=()=>({ore:0,run:0,all:0,taps:0,own:{},forge:{},st:{},sl:0,sp:0,asc:0,t:Date.now()});
 let S=Object.assign(fresh(),JSON.parse(localStorage.getItem(K)||'{}'));
-let mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0;
+let mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0;
 
 // ---------- helpers ----------
 const SUF=['','k','M','B','T','Qa','Qi','Sx'];
@@ -16,7 +16,7 @@ const smul=()=>1+.1*S.sl+achBonus();
 const ms=h=>2**[10,25,50,100].filter(n=>own(h.id)>=n).length;
 const heroRate=h=>h.r*own(h.id)*ms(h)*fmul('all')*smul()*zmult();
 const cps=()=>HEROES.reduce((a,h)=>a+heroRate(h),0);
-const tap=()=>((1+.5*own('brindle'))*fmul('tap')*(1+.5*lv('s4'))+cps()*.02)*smul()*zmult();
+const tap=()=>((1+.5*own('brindle'))*fmul('tap')*(1+.5*lv('s4'))+cps()*.02)*smul()*zmult()*(Date.now()<overUntil?10:1);
 const disc=()=>1-.03*lv('s2');
 const costN=(h,n)=>Math.ceil(h.b*1.15**own(h.id)*(1.15**n-1)/.15*disc());
 const maxN=h=>Math.max(0,Math.floor(Math.log(S.ore*.15/(h.b*1.15**own(h.id)*disc())+1)/Math.log(1.15)));
@@ -29,14 +29,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 const save=()=>{if(wipe)return;S.t=Date.now();localStorage.setItem(K,JSON.stringify(S))};
 
 // ---------- art ----------
-function avatar(c,col,id){
-  const x=c.getContext('2d');let s=[...id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7);
-  const r=()=>(s=(s*1664525+1013904223)>>>0)/2**32;
-  for(let j=0;j<8;j++)for(let i=0;i<4;i++){
-    const on=j<2?i>0&&r()<.9:r()<.62;if(!on)continue;
-    x.fillStyle=j===3?'#1a1820':col;[3-i,4+i].forEach(k=>x.fillRect(k,j,1,1));
-  }
-}
+function avatar(c,col,id){heroSprite(c.getContext('2d'),col,0,HEROES.findIndex(h=>h.id===id))}
 function applyZone(quiet){
   const z=ZONES[zone()],r=document.documentElement.style;
   r.setProperty('--bg',z.c[0]);r.setProperty('--ac',z.c[1]);r.setProperty('--mid',z.c[2]);
@@ -79,8 +72,8 @@ $('#heroes').addEventListener('click',e=>{
 
 // ---------- build lists once ----------
 HEROES.forEach(h=>{
-  const d=document.createElement('div');d.className='card';d.id='h-'+h.id;
-  d.innerHTML='<canvas width="8" height="8"></canvas><div><b>'+h.n+'</b> <span class="role">'+h.role+'</span><small>'+h.q+'</small><small class="st"></small></div><button></button>';
+  const d=document.createElement('div');d.className='card';d.id='h-'+h.id;d.style.setProperty('--hc',h.c);
+  d.innerHTML='<canvas width="8" height="10"></canvas><div><b>'+h.n+'</b> <span class="role">'+h.role+'</span><small>'+h.q+'</small><small class="st"></small></div><button></button>';
   avatar(d.querySelector('canvas'),h.c,h.id);
   d.querySelector('button').onclick=()=>{const n=qty(h),c=costN(h,n);if(S.ore>=c){S.ore-=c;S.own[h.id]=own(h.id)+n}};
   $('#hl').appendChild(d);

@@ -6,12 +6,17 @@ const ACH=[
   {id:'a3',n:'Rock breaker',d:'Tap 5,000 times',ok:()=>S.taps>=5000},
   {id:'a4',n:'Pocketful',d:'Earn 10k ore in total',ok:()=>S.all>=1e4},
   {id:'a5',n:'Into the glow',d:'Earn 50k ore in total',ok:()=>S.all>=5e4},
-  {id:'a6',n:'Full crew',d:'Hire all six heroes',ok:()=>HEROES.every(h=>own(h.id)>0)},
+  {id:'a6',n:'Full crew',d:'Hire every hero',ok:()=>HEROES.every(h=>own(h.id)>0)},
   {id:'a7',n:'Veteran crew',d:'Own 25 of one hero',ok:()=>HEROES.some(h=>own(h.id)>=25)},
   {id:'a8',n:'Ore baron',d:'Earn 100M ore in total',ok:()=>S.all>=1e8},
   {id:'a9',n:'Ascended',d:'Ascend for the first time',ok:()=>S.asc>=1},
   {id:'a10',n:'Seasoned',d:'Ascend 5 times',ok:()=>S.asc>=5},
-  {id:'a11',n:'Starbound',d:'Earn 25 Starlight in total',ok:()=>S.sl>=25}
+  {id:'a11',n:'Starbound',d:'Earn 25 Starlight in total',ok:()=>S.sl>=25},
+  {id:'a12',n:'Overcharged',d:'Use Overcharge 10 times',ok:()=>(S.oc||0)>=10},
+  {id:'a13',n:'Regular',d:'Claim the daily crate 3 days in a row',ok:()=>(S.streak||0)>=3},
+  {id:'a14',n:'Crystal gaze',d:'Earn 50B ore in total',ok:()=>S.all>=5e10},
+  {id:'a15',n:'Heartbeat',d:'Earn 5T ore in total',ok:()=>S.all>=5e12},
+  {id:'a16',n:'Legend',d:'Ascend 25 times',ok:()=>S.asc>=25}
 ];
 function achBonus(){return .02*Object.keys(S.ach||{}).length}
 addEventListener('DOMContentLoaded',()=>{
@@ -24,7 +29,7 @@ addEventListener('DOMContentLoaded',()=>{
     S.ach=S.ach||{};
     ACH.forEach(a=>{
       if(!S.ach[a.id]&&a.ok()){S.ach[a.id]=1;toast('Award: '+a.n)}
-      $('#w-'+a.id+' .role').textContent=S.ach[a.id]?'Done':'Locked';
+      const d=$('#w-'+a.id);d.classList.toggle('done',!!S.ach[a.id]);d.querySelector('.role').textContent=S.ach[a.id]?'Done':'Locked';
     });
     $('#ab').textContent=Object.keys(S.ach).length+'/'+ACH.length+' awards | +'+Math.round(achBonus()*100)+'% to everything';
   };
