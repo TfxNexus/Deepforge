@@ -67,7 +67,7 @@ function sceneFrame(ms){
   if(zn===2){sx.fillStyle='rgba(255,122,61,'+(.5+.3*Math.sin(t*2))+')';sx.fillRect(52,104,40,4)}
   HEROES.forEach((h,i)=>{
     const u=own(h.id),l=LANES[i];if(!l)return;
-    sx.globalAlpha=u?1:.18;
+    sx.globalAlpha=u?1:.55;
     for(let k=0;k<(u?Math.min(u,3):1);k++){
       const p=(t*(.5+i*.06+k*.09)+k*.4)%2,f=p<1?p:2-p,dir=p<1||!u;
       const px=u?l[0]+4+f*32:l[0]+18,py=l[1]-2-(u&&Math.sin(t*8+k)>0?1:0);
