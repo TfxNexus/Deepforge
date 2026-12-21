@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head><body>
 <header><b>Deepforge</b><span id="zone"></span></header>
@@ -32,7 +32,7 @@
   </div>
   <aside>
     <nav>
-      <button data-t="heroes" class="on">Heroes</button><button data-t="forge">Forge</button><button data-t="ascend">Ascend</button><button data-t="awards">Awards</button><button data-t="account">Account</button>
+      <button data-t="heroes" class="on">Heroes</button><button data-t="forge">Forge</button><button data-t="ascend">Ascend</button><button data-t="relics">Relics</button><button data-t="quests">Quests</button><button data-t="ranks">Ranks</button><button data-t="awards">Awards</button><button data-t="account">Account</button>
     </nav>
     <section id="heroes" class="on">
       <div class="seg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Max</button></div>
@@ -42,7 +42,16 @@
     <section id="ascend">
       <div class="card big"><div id="ai" class="pre"></div><button id="asc"></button></div>
       <h3>Starlight shop</h3><div id="sl"></div>
+      <h3>Transcend</h3><div class="card big"><div id="ti" class="pre"></div><button id="tr"></button></div><div id="tl"></div>
       <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
+    </section>
+    <section id="relics"><p id="rb" class="pre"></p><div id="rl"></div></section>
+    <section id="quests"><div id="ql"></div></section>
+    <section id="ranks">
+      <div class="card big"><div id="rme" class="pre"></div></div>
+      <div id="rjoin"><input id="nk" maxlength="16" placeholder="Pick a leaderboard name"><div class="seg"><button id="nks">Join</button><button id="nkx">Leave</button><button id="rf">Refresh</button></div></div>
+      <div id="rtop"></div>
+      <p class="pre">Depth is based on your lifetime ore. Only players who join are listed.</p>
     </section>
     <section id="awards"><p id="ab" class="pre"></p><div id="al"></div></section>
     <section id="account">
@@ -62,6 +71,7 @@
 <script src="js/data.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/achievements.js"></script>
+<script src="js/layers.js"></script>
 <script src="js/game.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/pwa.js"></script>

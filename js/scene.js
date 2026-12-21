@@ -61,7 +61,7 @@ function sceneFrame(ms){
     L.push([qx+1,l[1]+5,26+3*fl]);
   });
   parts.forEach(p=>{
-    p.y+=DRIFT[zn]*p.v;p.x+=Math.sin(t+p.s)*.05;if(p.y<0)p.y=SH;if(p.y>SH)p.y=0;
+    p.y+=DRIFT[zn%6]*p.v;p.x+=Math.sin(t+p.s)*.05;if(p.y<0)p.y=SH;if(p.y>SH)p.y=0;
     sx.globalAlpha=.25+.5*Math.abs(Math.sin(t*1.5+p.s));sx.fillStyle=z.c[1];sx.fillRect(p.x|0,p.y|0,1,1);
   });
   sx.globalAlpha=1;

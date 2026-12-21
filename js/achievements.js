@@ -16,6 +16,8 @@ const ACH=[
   {id:'a13',n:'Regular',d:'Claim the daily crate 3 days in a row',ok:()=>(S.streak||0)>=3},
   {id:'a14',n:'Crystal gaze',d:'Earn 50B ore in total',ok:()=>S.all>=5e10},
   {id:'a15',n:'Heartbeat',d:'Earn 5T ore in total',ok:()=>S.all>=5e12},
+  {id:'a17',n:'Collector',d:'Find 6 different relics',ok:()=>Object.keys(S.rel||{}).length>=6},
+  {id:'a18',n:'Transcended',d:'Transcend for the first time',ok:()=>(S.cores||0)>=1},
   {id:'a16',n:'Legend',d:'Ascend 25 times',ok:()=>S.asc>=25}
 ];
 function achBonus(){return .02*Object.keys(S.ach||{}).length}
@@ -31,7 +33,7 @@ addEventListener('DOMContentLoaded',()=>{
       if(!S.ach[a.id]&&a.ok()){S.ach[a.id]=1;toast('Award: '+a.n)}
       const d=$('#w-'+a.id);d.classList.toggle('done',!!S.ach[a.id]);d.querySelector('.role').textContent=S.ach[a.id]?'Done':'Locked';
     });
-    $('#ab').textContent=Object.keys(S.ach).length+'/'+ACH.length+' awards | +'+Math.round(achBonus()*100)+'% to everything';
+    $('#ab').textContent=Object.keys(S.ach).length+'/'+ACH.length+' awards · +'+Math.round(achBonus()*100)+'% to everything';
   };
   run();setInterval(run,1000);
 });

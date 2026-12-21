@@ -43,7 +43,7 @@ const crate=$('#crate'),today=()=>new Date().toDateString();
 crate.onclick=()=>{
   const y=new Date(Date.now()-864e5).toDateString();
   S.streak=S.day===y?(S.streak||0)+1:1;S.day=today();
-  const g=Math.max(500*S.streak,cps()*900*Math.min(S.streak,7))*(1+.25*lv('s8'));
+  const g=Math.max(500*S.streak,cps()*900*Math.min(S.streak,7))*(1+.25*lv('s8')+relA('crate'));
   earn(g);toast('Daily crate! +'+fmt(g)+' ore (day '+S.streak+')');
 };
 
