@@ -80,3 +80,34 @@ input{font:inherit;width:100%;padding:10px;border-radius:8px;border:2px solid #f
 .lvl{color:var(--ac);font-weight:600}
 #rjoin{display:grid;gap:8px;margin-bottom:12px}
 #rjoin .seg{margin:0}
+
+/* Theme: moonlit sakura mine. --ac and --bg still follow the zone. */
+body{font-family:Nunito,system-ui,sans-serif;font-weight:600;font-variant-numeric:tabular-nums;background:radial-gradient(700px 500px at 0 0,#ff8fb12e,transparent),radial-gradient(800px 600px at 100% 100%,#8b7bff33,transparent),#1b1430 fixed}
+header b{background:linear-gradient(90deg,#ffd1e0,#ff8fb1,#c9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-size:32px}
+#scene{border:3px solid #ffd1e0;outline:0;border-radius:22px;box-shadow:0 0 0 6px #ff8fb133,0 20px 50px #0009}
+.orebox,#rate{background:#2a2047cc;border:1px solid #ffffff24;border-radius:99px;padding:4px 16px}
+aside{background:#261c42d9;border:1px solid #ffd1e033;border-radius:22px;padding:12px}
+aside nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible}
+aside nav button{min-width:0;padding:8px 2px;font-size:13px}
+button{border-radius:14px;font-weight:800}
+.seg button.on,aside nav button.on{background:linear-gradient(#ffc2d6,#ff8fb1);color:#2a1430;border-bottom-color:#b8466e}
+.card{border-radius:18px;border:1px solid color-mix(in srgb,var(--hc,#c9a7ff) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--hc,#8b7bff) 22%,#2d2250),#2a2047 70%);box-shadow:0 4px 0 #0004}
+#hl .card{grid-template-columns:72px minmax(0,1fr) auto}
+.card canvas{width:72px;height:84px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--hc) 55%,#fff),#1b1430 75%);border-radius:14px;filter:none}
+.card small{color:#c9bfe6}
+@media(min-width:900px){
+  :root{--sw:min(100%,max(300px,calc((100dvh - 290px)*1.241)))}
+  body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  header,.wrap{width:100%}
+  .wrap{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:minmax(0,1fr);align-items:stretch;padding-bottom:12px}
+  #left{position:static;overflow:auto;padding:6px 8px}
+  aside{display:flex;flex-direction:column;min-height:0}
+  aside section.on{flex:1;min-height:0;max-height:none;overflow:auto}
+}
+@media(max-width:899px){
+  body{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+  aside{background:none;border:0;padding:0}
+  aside nav{background:#1b1430f2}
+  #hl .card{grid-template-columns:56px minmax(0,1fr) auto;gap:8px}
+  .card canvas{width:56px;height:65px}
+}

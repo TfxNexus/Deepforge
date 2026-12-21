@@ -73,7 +73,7 @@ $('#heroes').addEventListener('click',e=>{
 // ---------- build lists once ----------
 HEROES.forEach(h=>{
   const d=document.createElement('div');d.className='card';d.id='h-'+h.id;d.style.setProperty('--hc',h.c);
-  d.innerHTML='<canvas width="8" height="10"></canvas><div><b>'+h.n+'</b> <span class="role">'+h.role+'</span><small>'+h.q+'</small><small class="st"></small></div><button></button>';
+  d.innerHTML='<canvas width="24" height="28"></canvas><div><b>'+h.n+'</b> <span class="role">'+h.role+'</span><small>'+h.q+'</small><small class="st"></small></div><button></button>';
   avatar(d.querySelector('canvas'),h.c,h.id);
   d.querySelector('button').onclick=()=>{const n=qty(h),c=costN(h,n);if(S.ore>=c){S.ore-=c;S.own[h.id]=own(h.id)+n;S.bought=(S.bought||0)+n}};
   $('#hl').appendChild(d);

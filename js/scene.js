@@ -4,21 +4,40 @@ const SW=144,SH=116,LANES=[[4,20],[4,44],[4,68],[4,92],[92,20],[92,44],[92,68],[
 const noise=Array.from({length:SW*SH},Math.random),rn=Array.from({length:576},Math.random);
 const DRIFT=[.04,-.03,-.14,0,-.02,-.07];
 const parts=Array.from({length:40},()=>({x:Math.random()*SW,y:Math.random()*SH,s:Math.random()*6.28,v:.4+Math.random()}));
-const HAT=['..HHHH..','..HHHH.H','HHHHHHHH','...HH...'],BODY=['.BBBBBB.','BBBBBBBB','.BBBBBB.'];
-const LEGS=[['.LL..LL.','.L....L.'],['..LLLL..','..L..L..']];
 let sx,lx,bg,lc,rockc,shake=0,flash=0,chips=[];const sprites={};
 
-const dk=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.6).toString(16).padStart(2,'0')).join('');
+const HAIR=['#ff8a4c','#7ed0a0','#f6d365','#5b6ee1','#ff6f9c','#a9e4ff','#d9534f','#c9a7ff'],EYE=['#2e9e6b','#8a5a2b','#3b82f6','#f2a900','#7c3aed','#e0487a','#2bb3b3','#d6336c'];
+const mix=(c,m,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-t)+m*t).toString(16).padStart(2,'0')).join('');
+// 24x28 anime-style miner. k picks hair style and accessory, f is the walk frame.
 function heroSprite(x,col,f,k){
-  const rows=[HAT[k%4],'.HHHHHH.','..SSSS..','..SESE..','..SSSS..',...BODY,...LEGS[f]];
-  const pal={H:col,S:'#f2c9a0',E:'#1a1820',B:dk(col),L:'#2a2430'};
-  x.clearRect(0,0,8,10);
-  rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(pal[ch]){x.fillStyle=pal[ch];x.fillRect(i,j,1,1)}}));
+  k%=8;x.clearRect(0,0,24,28);
+  const h=HAIR[k],hd=mix(h,0,.28),hl=mix(h,255,.5),od=mix(col,0,.4),skin='#ffd9c0',gold='#ffcf4a',pink='#ff8fb1';
+  const R=(c,a,b,w,d)=>{x.fillStyle=c;x.fillRect(a,b,w,d)},all=(c,l)=>l.forEach(r=>R(c,...r));
+  all(hd,[[[2,9,4,13],[18,9,4,13]],[[4,8,16,17]],[[4,8,16,11]],[[17,7,5,15],[18,22,3,2]],[[3,2,5,5],[16,2,5,5],[5,9,14,8]],[[17,12,3,4],[18,16,3,4],[17,20,3,4],[18,24,2,2]],[[3,9,18,8],[2,16,5,8],[17,16,5,8]],[[4,8,16,19]]][k]);
+  R(col,8,19,8,5);R(col,6,19,2,4);R(col,16,19,2,4);R(mix(col,255,.6),10,19,4,1);R('#6b4226',8,23,8,1);R(gold,11,23,2,1);R(od,7,24,10,2);
+  R(skin,6,23,2,1);R(skin,16,23,2,1);R(skin,11,18,2,1);
+  all(skin,f?[[10,26,2,1],[12,26,2,1]]:[[9,26,2,1],[13,26,2,1]]);all('#4a2c3d',f?[[9,27,3,1],[12,27,3,1]]:[[8,27,3,1],[13,27,3,1]]);
+  R(skin,7,8,10,9);R(skin,8,17,8,1);
+  all(h,[[6,5,12,5],[8,3,8,2],[6,10,2,6],[16,10,2,6],[8,10,2,1],[11,10,2,2],[15,10,1,1]]);R(hl,8,5,5,1);R(hl,7,6,2,1);
+  for(const e of [8,14]){R('#2a1430',e,12,2,1);R(EYE[k],e,13,2,2);R('#fff',e,13,1,1)}
+  R(pink,7,15,2,1);R(pink,15,15,2,1);R('#b84a62',11,16,2,1);
+  [()=>{R(gold,6,3,12,3);R(gold,8,2,8,1);R('#fff',11,3,2,2)},
+   ()=>{R(pink,16,3,1,3);R(pink,15,4,3,1);R(gold,16,4,1,1)},
+   ()=>{R('#4a2c3d',6,7,12,1);for(const g of [7,13]){R('#4a2c3d',g,5,4,4);R('#7fe7ff',g+1,6,2,2)}},
+   ()=>{for(const [a,b] of [[6,7],[16,15]]){R(h,a,1,2,4);R(h,b,2,2,3);R(pink,b,3,1,2)}},
+   ()=>{R('#ff4d6d',5,6,3,2);R('#ff4d6d',16,6,3,2)},
+   ()=>{R('#3a3550',7,2,10,1);for(const a of [4,17]){R('#3a3550',a,9,3,5);R(col,a+1,10,1,3)}},
+   ()=>{R(od,6,2,13,3);R(od,11,1,2,1);R(gold,8,4,2,1)},
+   ()=>{R(gold,8,4,8,1);R(gold,8,3,1,1);R(gold,11,2,2,2);R(gold,15,3,1,1);R('#7fe7ff',11,3,2,1)}][k]();
+  R('#8a5a2b',20,15,1,10);R('#cfd8e6',18,14,5,1);R('#cfd8e6',18,15,1,1);R('#cfd8e6',22,15,1,1);
+  // dark outline around the whole silhouette
+  const d=x.getImageData(0,0,24,28).data,on=(a,b)=>a>=0&&a<24&&b>=0&&b<28&&d[(b*24+a)*4+3]>0;
+  for(let b=0;b<28;b++)for(let a=0;a<24;a++)if(!on(a,b)&&(on(a-1,b)||on(a+1,b)||on(a,b-1)||on(a,b+1)))R('#1d0f24',a,b,1,1);
 }
 function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function sceneInit(){
-  sx=$('#sc').getContext('2d');bg=mk(SW,SH);lc=mk(SW,SH);lx=lc.getContext('2d');rockc=mk(24,24);
-  HEROES.forEach((h,i)=>{sprites[h.id]=[0,1].map(f=>{const c=mk(8,10);heroSprite(c.getContext('2d'),h.c,f,i);return c})});
+  sx=$('#sc').getContext('2d');sx.setTransform(2,0,0,2,0,0);sx.imageSmoothingEnabled=false;bg=mk(SW,SH);lc=mk(SW,SH);lx=lc.getContext('2d');rockc=mk(24,24);
+  HEROES.forEach((h,i)=>{sprites[h.id]=[0,1].map(f=>{const c=mk(24,28);heroSprite(c.getContext('2d'),h.c,f,i);return c})});
   sceneBg();requestAnimationFrame(sceneFrame);
 }
 function sceneBg(){
@@ -51,9 +70,9 @@ function sceneFrame(ms){
     sx.globalAlpha=u?1:.18;
     for(let k=0;k<(u?Math.min(u,3):1);k++){
       const p=(t*(.5+i*.06+k*.09)+k*.4)%2,f=p<1?p:2-p,dir=p<1||!u;
-      const px=u?l[0]+4+f*32:l[0]+20,py=l[1]+1-(u&&Math.sin(t*8+k)>0?1:0);
-      sx.save();sx.translate(px+(dir?0:8),py);sx.scale(dir?1:-1,1);sx.drawImage(sprites[h.id][u?(t*6+k|0)%2:0],0,0);sx.restore();
-      if(u)L.push([px+4,py+5,14]);
+      const px=u?l[0]+4+f*32:l[0]+18,py=l[1]-2-(u&&Math.sin(t*8+k)>0?1:0);
+      sx.save();sx.translate(px+(dir?0:12),py);sx.scale(dir?1:-1,1);sx.drawImage(sprites[h.id][u?(t*6+k|0)%2:0],0,0,12,14);sx.restore();
+      if(u)L.push([px+6,py+7,16]);
     }
     sx.globalAlpha=1;
     const qx=l[0]+(i<4?1:44),fl=Math.sin(t*9+i);
