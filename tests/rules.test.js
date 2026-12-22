@@ -1,0 +1,106 @@
+// Run: node --test
+const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path'),vm=require('vm');
+const engine=require('../tools/engine');
+const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
+
+test('hero cost grows 15% per level, and buying ten costs the sum of ten buys',()=>{
+  const E=engine(),h=E.HEROES[0];
+  assert.equal(E.costN(h,1),h.b);
+  E.S.own[h.id]=10;
+  assert.equal(E.costN(h,1),Math.ceil(h.b*1.15**10));
+  const ten=E.costN(h,10);let sum=0;
+  for(let i=0;i<10;i++){sum+=E.costN(h,1);E.S.own[h.id]++}
+  assert.ok(Math.abs(ten-sum)<=10);
+});
+
+test('"Max" never buys more than you can pay for',()=>{
+  const E=engine(),h=E.HEROES[2];
+  for(const ore of [0,h.b-1,h.b,5e6,3e12]){
+    E.S.ore=ore;const n=E.maxN(h);
+    if(n)assert.ok(E.costN(h,n)<=ore+1);
+    assert.ok(E.costN(h,n+1)>ore);
+  }
+});
+
+test('zones change at their thresholds and carry on past the handcrafted ones',()=>{
+  const E=engine();
+  for(let i=1;i<6;i++){
+    E.S.run=E.ZONES[i].at-1;assert.equal(E.zone(),i-1);
+    E.S.run=E.ZONES[i].at;assert.equal(E.zone(),i);
+  }
+  E.S.run=E.ZONES[5].at*100;assert.equal(E.zone(),6);
+  assert.equal(E.ZONES[6].m,E.ZONES[5].m*3);
+});
+
+test('Starlight: the ore target shown on screen is the ore that pays out',()=>{
+  const E=engine();
+  for(const magnet of [0,7]){
+    E.S.tst={t2:magnet};
+    for(const g of [1,2,25,400]){
+      E.S.run=E.oreForStars(g)*1.000001;assert.equal(E.gain(),g);
+      E.S.run=E.oreForStars(g)*.999;assert.equal(E.gain(),g-1);
+    }
+  }
+});
+
+test('Cores need 20,000 Starlight for the first one',()=>{
+  const E=engine();
+  E.S.sl=E.TUNE.coreAt-1;assert.equal(E.coreGain(),0);
+  E.S.sl=E.TUNE.coreAt;assert.equal(E.coreGain(),1);
+});
+
+test('tap power counts the multipliers once (guards against the runaway economy)',()=>{
+  const E=engine();
+  const before=E.tap();
+  E.S.sl=1000;                                   // Starlight multiplies everything by 101
+  assert.ok(Math.abs(E.tap()/before-101)<1e-9);  // not by 101 squared
+  E.S.own={tamsin:100};
+  const hand=E.smul()*E.zmult();
+  assert.ok(Math.abs(E.tap()-(hand+E.cps()*.005))<1e-6*E.tap());
+});
+
+test('offline gains are capped at 8 hours plus Time Dilation',()=>{
+  const E=engine();E.S.own={moss:5};
+  assert.equal(E.offlineGain(1e9),E.offlineGain(8*3600));
+  E.S.tst={t4:2};
+  assert.equal(E.offlineGain(1e9),E.offlineGain(12*3600));
+});
+
+test('an old save loads, keeps its progress and gets defaults for new fields',()=>{
+  const E=engine();
+  const S=E.loadSave(JSON.stringify({ore:123,own:{brindle:4},sl:2}));
+  assert.equal(S.ore,123);assert.equal(S.own.brindle,4);assert.equal(S.sl,2);
+  assert.equal(S.asc,0);assert.equal(Object.keys(S.forge).length,0);
+  E.S=S;assert.ok(E.cps()>0&&Number.isFinite(E.tap()));
+  assert.equal(E.loadSave(null).ore,0);
+});
+
+test('damaged save text is refused instead of silently replaced',()=>{
+  const E=engine();
+  for(const bad of ['{"ore":','42','[1]','null'])assert.throws(()=>E.loadSave(bad),bad);
+});
+
+test('every id is unique (saves are keyed by id)',()=>{
+  const E=engine();
+  for(const k of ['HEROES','FORGE','STARS','TSHOP','RELICS','ACH']){
+    const ids=Array.from(E[k],x=>x.id);assert.equal(new Set(ids).size,ids.length,k);
+  }
+});
+
+test('the offline file list and index.html match the files and cache version',()=>{
+  const sw=read('sw.js'),html=read('index.html');
+  const listed=[...sw.matchAll(/'([^']+\.(?:png|webp|js|css|html|woff2|webmanifest))'/g)].map(m=>m[1]);
+  for(const f of listed)assert.ok(fs.existsSync(path.join(root,f)),'sw.js lists a missing file: '+f);
+  const version=sw.match(/deepforge-v(\d+)/)[1];
+  for(const m of html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)\?v=(\d+)"/g)){
+    assert.equal(m[2],version,m[1]+' has a different version from sw.js');
+    assert.ok(listed.includes(m[1]),m[1]+' is not cached by sw.js');
+  }
+});
+
+test('every script parses',()=>{
+  for(const f of fs.readdirSync(path.join(root,'js'))){
+    const src=read('js/'+f).replace(/^import .*$/m,'').replace(/^export /gm,''); // two files are modules
+    assert.doesNotThrow(()=>new vm.Script(src,{filename:f}),f);
+  }
+});

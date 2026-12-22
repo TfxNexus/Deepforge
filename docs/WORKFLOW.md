@@ -5,10 +5,11 @@ Open the folder in VS Code and click **Go Live**. The service worker does not re
 
 ## Check
 ```bash
-node tools/sim.js                       # pacing estimate
+node --test                             # automated tests (no install needed)
+node tools/sim.js                       # pacing estimate, 150 h (about a minute)
 node tools/sim.js "{starAt:1e8}"        # try an override
 ```
-There are no automated tests. Manual checklist:
+GitHub runs the tests on every push. Then check by hand:
 - [ ] Tap, buy a hero, buy a forge upgrade
 - [ ] Refresh: progress is kept
 - [ ] Export then import a save code

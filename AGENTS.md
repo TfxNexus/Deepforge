@@ -28,7 +28,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 ## 3. Environment
 
 - Editor: VS Code with the Live Server extension (**Go Live**).
-- Node is only needed for `tools/sim.js`.
+- Node is only needed for `tools/sim.js` and `node --test`. Python with Pillow only to regenerate art.
 - Hosting (per README): GitHub Pages, from the root of `main`.
 
 ## 4. Hard rules
@@ -44,10 +44,10 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 
 ## 5. Gotchas
 
-1. **Script order matters.** Classic scripts share one global scope: `data, scene, achievements, layers, game, fx, pwa`, then `cloud.js` as a module. Changing the order can break startup.
+1. **Script order matters.** Classic scripts share one global scope: `data, settings, rules, scene, achievements, layers, game, fx, camp, abilities, pwa`, then `cloud.js` as a module. Changing the order can break startup.
 2. A new file must be added to `index.html` **and** the file list in `sw.js`.
 3. A 9th hero needs a new tunnel in `LANES` (`js/scene.js`) and three images in `art/` (see `docs/ART.md`).
-4. `tools/sim.js` **copies** formulas from `js/game.js`. Change both together.
+4. Game formulas live in `js/rules.js`, with no screen code. The simulator and tests load that file, so don't copy formulas elsewhere.
 5. `firestore.rules` is not deployed by pushing. Publish it in the Firebase console. New saved or leaderboard fields must be allowed there.
 6. Cloud save data must stay under 20,000 characters (rule limit).
 7. `fx.js` picks sounds by the **start of the toast text** (`Award`, `Ascended`, `Lucky`, `Daily`, `Entered`). Rewording a toast can silence it.
@@ -58,7 +58,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 1. Read `docs/STATUS.md`, then take the task the owner names or the top item in `docs/ROADMAP.md`.
 2. Say the plan in a few sentences and list the files that will change.
 3. Give complete contents for new files and clear before/after edits for existing ones, with exact paths.
-4. Run the checks in `docs/WORKFLOW.md`, or give the owner the commands and a short manual test list.
+4. Run `node --test` and the checks in `docs/WORKFLOW.md`, or give the owner the commands and a short manual test list.
 5. Suggest a conventional commit message.
 6. **Handoff (required):** update `docs/STATUS.md` and `CHANGELOG.md`, plus `ARCHITECTURE.md`, `ROADMAP.md` or `DECISIONS.md` if affected.
 
@@ -75,7 +75,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 
 | Thing | Value |
 |---|---|
-| Save key | `deepforge-v1` (mute flag: `df-mute`) |
+| Save key | `deepforge-v1` (device settings: `df-set`, mute flag: `df-mute`) |
 | Heroes / forge upgrades | 8 / 8 |
 | Relics / awards / daily quests | 12 / 18 / 3 |
 | Zones | 6 handcrafted, then generated forever |

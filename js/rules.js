@@ -1,0 +1,42 @@
+'use strict';
+// Game formulas with no screen code, shared by the game, tools/sim.js and tests/.
+// They read the globals S (the save), overUntil and rallyUntil, which js/game.js declares.
+const fresh=()=>({ore:0,run:0,all:0,taps:0,own:{},forge:{},st:{},sl:0,sp:0,asc:0,t:Date.now()});
+// Turns stored text into a save. Fields added in later versions get their default. Throws on damaged text.
+const loadSave=text=>{const v=JSON.parse(text||'{}');if(!v||typeof v!=='object'||Array.isArray(v))throw new Error('not a save');return Object.assign(fresh(),v)};
+
+const lv=id=>S.st[id]||0,own=id=>S.own[id]||0;
+const tl=id=>(S.tst&&S.tst[id])||0;
+const earn=x=>{S.ore+=x;S.run+=x;S.all+=x};
+const zone=()=>{const L=ZONES.length-1,a=ZONES[L].at;return S.run<a?ZONES.reduce((x,z,i)=>S.run>=z.at?i:x,0):L+Math.floor(Math.log(S.run/a)/Math.log(100)+1e-9)};
+const zmult=()=>1+(ZONES[zone()].m-1)*(1+.2*lv('s6')+.1*tl('t5'));
+
+// relics, awards, prestige multipliers
+const relLv=id=>(S.rel&&S.rel[id])||0;
+const relA=type=>RELICS.reduce((a,r)=>a+(r.type===type?r.v*Math.pow(relLv(r.id),.8):0),0);
+const relB=type=>1+relA(type);
+const relChance=()=>.2+.05*tl('t3');
+const achBonus=()=>.02*Object.keys(S.ach||{}).length;
+const coreMul=()=>Math.pow(1+(S.cores||0),TUNE.corePow)*(1+.2*tl('t1'));
+const coreGain=()=>Math.floor(Math.sqrt((S.sl||0)/TUNE.coreAt));
+const coreCost=s=>Math.ceil(s.b*s.g**tl(s.id));
+const smul=()=>(1+TUNE.starBonus*S.sl+achBonus())*coreMul()*relB('all');
+
+// income
+const fmul=t=>FORGE.reduce((a,f)=>a*(S.forge[f.id]&&f.t===t?f.v:1),1);
+const ms=h=>2**MS.filter(n=>own(h.id)>=n).length;
+const heroRate=h=>h.r*TUNE.rate*own(h.id)*ms(h)*fmul('all')*smul()*zmult()*(Date.now()<rallyUntil?3:1);
+const cps=()=>HEROES.reduce((a,h)=>a+heroRate(h),0);
+const steadyCps=()=>cps()/(Date.now()<rallyUntil?3:1); // income without the Crew Rally boost
+// Your hand gets the multipliers once. The 0.5% crew share already includes them.
+const tap=()=>((1+.5*own('brindle'))*fmul('tap')*(1+.5*lv('s4'))*smul()*zmult()+cps()*.005)*(Date.now()<overUntil?10:1)*relB('tap');
+const offlineGain=seconds=>cps()*Math.min(seconds,28800+7200*tl('t4'))*(.5+.1*lv('s3')+relA('off'));
+
+// costs and rewards
+const disc=()=>Math.max(.2,1-.03*lv('s2')-relA('cost'));
+const costN=(h,n)=>Math.ceil(h.b*1.15**own(h.id)*(1.15**n-1)/.15*disc());
+const maxN=h=>Math.max(0,Math.floor(Math.log(S.ore*.15/(h.b*1.15**own(h.id)*disc())+1)/Math.log(1.15)));
+const gain=()=>Math.floor(Math.sqrt(S.run/TUNE.starAt)*(1+.1*tl('t2')));
+const oreForStars=g=>(g/(1+.1*tl('t2')))**2*TUNE.starAt; // ore needed this run for gain() to reach g
+const starCost=s=>Math.ceil(s.b*s.g**lv(s.id));
+const veinDelay=()=>(45+Math.random()*45)*1e3*Math.max(.3,1-.1*lv('s5')-relA('vein'))*Math.max(.4,.97**own('moss'));

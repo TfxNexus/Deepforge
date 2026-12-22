@@ -2,6 +2,12 @@
 
 History before these docs were added is in `git log`.
 
+## Balance and tests (cache v19)
+- Fixed tap power applying multipliers twice, which made the economy overflow.
+- Fixed the Ascend tab showing 2M instead of 50M; large Starlight numbers are now shortened.
+- A damaged save is kept aside instead of stopping the game.
+- Added `node --test`, a GitHub Action, and a fuller simulator.
+
 ## Abilities and settings (cache v18)
 - Arms swing in the walk animation.
 - Ability bar: Overcharge, Crew Rally, Dynamite, Vein Finder.

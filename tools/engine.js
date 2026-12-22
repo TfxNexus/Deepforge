@@ -1,0 +1,12 @@
+// Loads the real game files into a sandbox, without a browser. Used by tools/sim.js and tests/.
+const fs=require('fs'),path=require('path'),vm=require('vm');
+module.exports=function engine(random){
+  const math=Object.create(Math);if(random)math.random=random;
+  const ctx=vm.createContext({Math:math,toast(){},addEventListener(){},$(){}});
+  const src=['data','rules','achievements','layers'].map(f=>fs.readFileSync(path.join(__dirname,'..','js',f+'.js'),'utf8').replace(/^'use strict';/,'')).join('\n');
+  return vm.runInContext(`let S,overUntil=0,rallyUntil=0;${src}
+    S=fresh();
+    ({get S(){return S},set S(v){S=v},set overUntil(v){overUntil=v},set rallyUntil(v){rallyUntil=v},
+      ZONES,HEROES,FORGE,STARS,TSHOP,RELICS,ACH,TUNE,MS,fresh,loadSave,lv,tl,own,earn,zone,zmult,relA,relChance,achBonus,coreMul,coreGain,coreCost,
+      smul,fmul,ms,heroRate,cps,tap,offlineGain,disc,costN,maxN,gain,oreForStars,starCost,veinDelay,rollRelic})`,ctx);
+};

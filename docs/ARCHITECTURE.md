@@ -14,6 +14,8 @@
 | `js/layers.js` | Transcend, relics, daily quests |
 | `js/game.js` | State `S`, formulas, actions, UI refresh, main loop |
 | `js/fx.js` | Sound, daily crate, banners |
+| `js/rules.js` | All game formulas and save loading; no screen code |
+| `tools/engine.js`, `tools/sim.js`, `tests/` | Run the real formulas in Node |
 | `js/abilities.js` | Ability bar; cooldowns saved in `S.cd` |
 | `js/settings.js` | Preferences in `localStorage` key `df-set` (not part of the save) |
 | `js/pwa.js`, `sw.js`, `manifest.webmanifest` | Install and offline support |

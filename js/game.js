@@ -1,7 +1,9 @@
 'use strict';
 const $=s=>$$(s)[0],$$=s=>document.querySelectorAll(s),K='deepforge-v1';
-const fresh=()=>({ore:0,run:0,all:0,taps:0,own:{},forge:{},st:{},sl:0,sp:0,asc:0,t:Date.now()});
-let S=Object.assign(fresh(),JSON.parse(localStorage.getItem(K)||'{}'));
+// A damaged save is set aside (not overwritten) so it can still be recovered.
+let S;
+try{S=loadSave(localStorage.getItem(K))}
+catch(e){localStorage.setItem(K+'-broken',localStorage.getItem(K));S=fresh();setTimeout(()=>toast('Your save could not be read. A copy was kept.'),500)}
 let mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0,rallyUntil=0;
 
 // ---------- helpers ----------
@@ -13,25 +15,7 @@ const fmt=n=>{
   if(SET.numbers==='eng')return (n/1e3**i).toFixed(2)+'e'+i*3;
   return i>11?n.toExponential(2):(n/1e3**i).toFixed(2)+SUF[i];
 };
-const lv=id=>S.st[id]||0,own=id=>S.own[id]||0;
-const earn=x=>{S.ore+=x;S.run+=x;S.all+=x};
-const zone=()=>{const L=ZONES.length-1,a=ZONES[L].at;return S.run<a?ZONES.reduce((x,z,i)=>S.run>=z.at?i:x,0):L+Math.floor(Math.log(S.run/a)/Math.log(100)+1e-9)};
-const zmult=()=>1+(ZONES[zone()].m-1)*(1+.2*lv('s6')+.1*tl('t5'));
-const fmul=t=>FORGE.reduce((a,f)=>a*(S.forge[f.id]&&f.t===t?f.v:1),1);
-const smul=()=>(1+TUNE.starBonus*S.sl+achBonus())*coreMul()*relB('all');
-const ms=h=>2**MS.filter(n=>own(h.id)>=n).length;
-const heroRate=h=>h.r*TUNE.rate*own(h.id)*ms(h)*fmul('all')*smul()*zmult()*(Date.now()<rallyUntil?3:1);
-const cps=()=>HEROES.reduce((a,h)=>a+heroRate(h),0);
-const steadyCps=()=>cps()/(Date.now()<rallyUntil?3:1); // income without the Crew Rally boost
-const tap=()=>((1+.5*own('brindle'))*fmul('tap')*(1+.5*lv('s4'))+cps()*.005)*smul()*zmult()*(Date.now()<overUntil?10:1)*relB('tap');
-const disc=()=>Math.max(.2,1-.03*lv('s2')-relA('cost'));
-const costN=(h,n)=>Math.ceil(h.b*1.15**own(h.id)*(1.15**n-1)/.15*disc());
-const maxN=h=>Math.max(0,Math.floor(Math.log(S.ore*.15/(h.b*1.15**own(h.id)*disc())+1)/Math.log(1.15)));
 const qty=h=>Math.max(1,mode==='max'?maxN(h):mode);
-const gain=()=>Math.floor(Math.sqrt(S.run/TUNE.starAt)*(1+.1*tl('t2')));
-const starCost=s=>Math.ceil(s.b*s.g**lv(s.id));
-const veinDelay=()=>(45+Math.random()*45)*1e3*Math.max(.3,1-.1*lv('s5')-relA('vein'))*Math.max(.4,.97**own('moss'));
-
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3000)}
 const save=()=>{if(wipe)return;S.t=Date.now();localStorage.setItem(K,JSON.stringify(S))};
 
@@ -60,13 +44,13 @@ $('#vein').onclick=()=>{
 };
 function ascend(){
   const g=gain();
-  if(g<1||SET.confirm&&!confirm('Ascend for '+g+' Starlight? Ore, heroes and forge upgrades reset.'))return;
+  if(g<1||SET.confirm&&!confirm('Ascend for '+fmt(g)+' Starlight? Ore, heroes and forge upgrades reset.'))return;
   S.sl+=g;S.sp+=g;S.asc++;S.ore=1e3*lv('s1');S.run=0;S.own={};S.forge={};
-  rollRelic();toast('Ascended! +'+g+' Starlight');save();
+  rollRelic();toast('Ascended! +'+fmt(g)+' Starlight');save();
 }
 $('#asc').onclick=ascend;
 $('#ex').onclick=()=>{save();prompt('Copy your save code:',btoa(JSON.stringify(S)))};
-$('#im').onclick=()=>{const c=prompt('Paste save code:');if(!c)return;try{S=Object.assign(fresh(),JSON.parse(atob(c)));save();location.reload()}catch(e){toast('Invalid save code')}};
+$('#im').onclick=()=>{const c=prompt('Paste save code:');if(!c)return;try{S=loadSave(atob(c));save();location.reload()}catch(e){toast('Invalid save code')}};
 $('#rs').onclick=()=>{if(confirm('Delete everything, including Starlight?')){wipe=true;localStorage.removeItem(K);location.reload()}};
 $$('aside nav button').forEach(b=>b.onclick=()=>{
   $$('aside nav button,aside section').forEach(e=>e.classList.remove('on'));
@@ -129,8 +113,8 @@ function ui(){
   });
   $('#fe').textContent=shown?'':'Nothing to forge yet. Keep mining.';
   const g=gain();
-  $('#ai').textContent='Starlight: '+S.sp+' to spend ('+S.sl+' earned, +'+S.sl*10+'% to everything)\nAscensions: '+S.asc+'\nOre this run: '+fmt(S.run)+'\nNext Starlight at '+fmt((g+1)**2*2e6)+' ore'+(g?'':'\nFirst Ascension needs 2M ore this run');
-  const a=$('#asc');a.textContent='Ascend +'+g;a.disabled=g<1;
+  $('#ai').textContent='Starlight: '+fmt(S.sp)+' to spend ('+fmt(S.sl)+' earned, +'+fmt(S.sl*TUNE.starBonus*100)+'% to everything)\nAscensions: '+S.asc+'\nOre this run: '+fmt(S.run)+'\nNext Starlight at '+fmt(oreForStars(g+1))+' ore'+(g?'':'\nFirst Ascension needs '+fmt(oreForStars(1))+' ore this run');
+  const a=$('#asc');a.textContent='Ascend +'+fmt(g);a.disabled=g<1;
   STARS.forEach(s=>{
     const d=$('#s-'+s.id),l=lv(s.id),b=d.querySelector('button');
     d.querySelector('.role').textContent=l+'/'+s.max;
@@ -141,7 +125,7 @@ function ui(){
 // ---------- main loop ----------
 function tick(){
   const n=Date.now();let dt=(n-S.t)/1e3;S.t=n;
-  if(dt>10){rallyUntil=0;const g=cps()*Math.min(dt,28800+7200*tl('t4'))*(.5+.1*lv('s3')+relA('off'));earn(g);toast('Away '+(dt>3600?(dt/3600).toFixed(1)+'h':Math.round(dt/60)+'m')+': +'+fmt(g)+' ore')}
+  if(dt>10){rallyUntil=0;const g=offlineGain(dt);earn(g);toast('Away '+(dt>3600?(dt/3600).toFixed(1)+'h':Math.round(dt/60)+'m')+': +'+fmt(g)+' ore')}
   else earn(cps()*dt);
   const z=zone();if(z!==zi){applyZone(zi<0||z<zi);zi=z}
   const v=$('#vein');

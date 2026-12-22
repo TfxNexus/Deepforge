@@ -20,7 +20,6 @@ const ACH=[
   {id:'a18',n:'Transcended',d:'Transcend for the first time',ok:()=>(S.cores||0)>=1},
   {id:'a16',n:'Legend',d:'Ascend 25 times',ok:()=>S.asc>=25}
 ];
-function achBonus(){return .02*Object.keys(S.ach||{}).length}
 addEventListener('DOMContentLoaded',()=>{
   ACH.forEach(a=>{
     const d=document.createElement('div');d.className='card f';d.id='w-'+a.id;

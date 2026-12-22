@@ -9,7 +9,7 @@ A phone-friendly idle mining game. Plain HTML, CSS and JavaScript, no build step
 - Live leaderboard (Ranks tab) by lifetime depth; every account is listed and can hide itself
 - 12 collectible Relics and 3 daily Quests
 - Forge upgrades, lucky veins, four abilities (keys 1-4), daily crates and a Settings window
-- Ascension with a Starlight shop, plus 16 Awards worth +2% each
+- Ascension with a Starlight shop, plus 18 Awards worth +2% each
 - Sound effects with a mute toggle
 - Installable on phones (PWA), playable offline, optional accounts and cloud saves (Firebase free Spark plan)
 
@@ -25,6 +25,7 @@ Push to GitHub, then Settings, Pages, deploy from the `main` branch, root folder
 
 - `js/data.js`: zones, heroes, forge upgrades and the Starlight shop
 - `js/scene.js`: the mine scene, sprite animation and lighting
+- `js/rules.js`: game formulas (run `node --test` after changing them)
 - `js/fx.js`: sound and the daily crate
 - `js/abilities.js`, `js/settings.js`: ability bar and device preferences
 - `js/achievements.js`: Awards

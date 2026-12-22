@@ -1,15 +1,6 @@
 'use strict';
 // Layers beyond Ascension: Transcend (Cores), Relics and daily Quests.
 // This file only declares things up front so game.js can call them; the UI is built on DOMContentLoaded.
-const tl=id=>(S.tst&&S.tst[id])||0;
-const coreMul=()=>Math.pow(1+(S.cores||0),TUNE.corePow)*(1+.2*tl('t1'));
-const coreGain=()=>Math.floor(Math.sqrt((S.sl||0)/TUNE.coreAt));
-const relLv=id=>(S.rel&&S.rel[id])||0;
-const relA=type=>RELICS.reduce((a,r)=>a+(r.type===type?r.v*Math.pow(relLv(r.id),.8):0),0);
-const relB=type=>1+relA(type);
-const relChance=()=>.2+.05*tl('t3');
-const coreCost=s=>Math.ceil(s.b*s.g**tl(s.id));
-
 function rollRelic(){
   const tot=RELICS.reduce((a,r)=>a+r.w,0);let x=Math.random()*tot,pick=RELICS[0];
   for(const r of RELICS){x-=r.w;if(x<=0){pick=r;break}}

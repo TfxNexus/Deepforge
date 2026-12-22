@@ -31,3 +31,8 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 ## D-007: Everyone with an account is on the leaderboard
 - **Decision:** Replaces the opt-in leaderboard. Signing in lists the player under a generated name (never the email or account name). Players can rename or hide.
 - **Consequences:** Players who previously pressed Leave are listed again, because the old version did not record that choice.
+
+## D-008: Formulas in rules.js; tap multipliers apply once
+- **Decision:** `tap()` multiplies only the hand part by Starlight, Cores, relics, awards and zone. The crew share already has them.
+- **Why:** The old formula squared them and the economy overflowed. `TUNE` was not changed.
+- **Also:** Formulas moved from `game.js`, `layers.js` and `achievements.js` to `rules.js` so tests and the simulator use the same code. A save that cannot be read is copied to `deepforge-v1-broken`.
