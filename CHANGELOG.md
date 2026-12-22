@@ -5,5 +5,6 @@ History before these docs were added is in `git log`.
 ## Unreleased
 
 ### Added
-- Painted portrait for Brindle on her hero card, with a tap-to-view full picture.
+- Painted portraits for all eight heroes, with a tap-to-view full picture.
+- Anime chibi sprites for the miners in the mine.
 - AI handoff documentation (`AGENTS.md`, `docs/`).

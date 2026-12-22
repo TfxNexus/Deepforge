@@ -28,13 +28,13 @@ const MS=[10,25,50,100,150,200,250,300,400,500,600,700,800,900,1000];
 // Characters: b = base cost, r = ore per second each. Milestones at 10/25/50/100 owned double a hero's output.
 const HEROES=[
   {id:'brindle',art:true,n:'Brindle',role:'Digger',b:15,r:.2,c:'#e0a458',q:'Toughens your hands: +0.5 ore per tap per level.'},
-  {id:'moss',n:'Moss',role:'Scout',b:120,r:1.5,c:'#58d6c4',q:'Spots lucky veins: each level shortens the wait by 3%.'},
-  {id:'tamsin',n:'Tamsin',role:'Blaster',b:1100,r:9,c:'#ff7a3d',q:'Believes every wall is a door.'},
-  {id:'orrin',n:'Orrin',role:'Smith',b:12e3,r:60,c:'#9fb4c8',q:'Forges tools out of scrap and spite.'},
-  {id:'vex',n:'Vex',role:'Rift Walker',b:130e3,r:420,c:'#b28dff',q:'Walks between layers of stone.'},
-  {id:'iris',n:'Iris',role:'Star Caller',b:1.4e6,r:3000,c:'#ffe29a',q:'Calls down starlight to do the digging.'},
-  {id:'kael',n:'Kael',role:'Crystal Singer',b:15e6,r:22e3,c:'#7ff0ff',q:'Hums at the stone until it cracks.'},
-  {id:'nyx',n:'Nyx',role:'Heart Delver',b:2.2e8,r:18e4,c:'#ff6fa3',q:'Digs where the world still beats.'}
+  {id:'moss',art:true,n:'Moss',role:'Scout',b:120,r:1.5,c:'#58d6c4',q:'Spots lucky veins: each level shortens the wait by 3%.'},
+  {id:'tamsin',art:true,n:'Tamsin',role:'Blaster',b:1100,r:9,c:'#ff7a3d',q:'Believes every wall is a door.'},
+  {id:'orrin',art:true,n:'Orrin',role:'Smith',b:12e3,r:60,c:'#9fb4c8',q:'Forges tools out of scrap and spite.'},
+  {id:'vex',art:true,n:'Vex',role:'Rift Walker',b:130e3,r:420,c:'#b28dff',q:'Walks between layers of stone.'},
+  {id:'iris',art:true,n:'Iris',role:'Star Caller',b:1.4e6,r:3000,c:'#ffe29a',q:'Calls down starlight to do the digging.'},
+  {id:'kael',art:true,n:'Kael',role:'Crystal Singer',b:15e6,r:22e3,c:'#7ff0ff',q:'Hums at the stone until it cracks.'},
+  {id:'nyx',art:true,n:'Nyx',role:'Heart Delver',b:2.2e8,r:18e4,c:'#ff6fa3',q:'Digs where the world still beats.'}
 ];
 
 // Forge: one-time upgrades per run. t = what it boosts ('tap' or 'all' heroes).
