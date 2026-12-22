@@ -17,7 +17,7 @@ function rollRelic(){
 }
 function transcend(){
   const g=coreGain();
-  if(g<1||!confirm('Transcend for '+g+' Cores? This resets Starlight, its shop, ore, heroes and forge upgrades. Cores, relics and awards stay.'))return;
+  if(g<1||SET.confirm&&!confirm('Transcend for '+g+' Cores? This resets Starlight, its shop, ore, heroes and forge upgrades. Cores, relics and awards stay.'))return;
   S.cores=(S.cores||0)+g;S.cp=(S.cp||0)+g;S.sl=0;S.sp=0;S.asc=0;S.st={};S.ore=0;S.run=0;S.own={};S.forge={};
   rollRelic();toast('Transcended! +'+g+' Cores');save();
 }
@@ -28,7 +28,7 @@ function questTick(){
     S.q={d,l:pick.map(q=>({k:q.k,t:q.t,g:Math.ceil(q.g()),b:S[q.k]||0,done:0}))};
   }
   S.q.l.forEach(q=>{
-    if(!q.done&&(S[q.k]||0)-q.b>=q.g){q.done=1;const r=1e3+cps()*900;earn(r);rollRelic();toast('Quest done: '+q.t+' +'+fmt(r)+' ore')}
+    if(!q.done&&(S[q.k]||0)-q.b>=q.g){q.done=1;const r=1e3+steadyCps()*900;earn(r);rollRelic();toast('Quest done: '+q.t+' +'+fmt(r)+' ore')}
   });
 }
 addEventListener('DOMContentLoaded',()=>{

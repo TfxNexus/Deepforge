@@ -6,9 +6,9 @@ A phone-friendly idle mining game. Plain HTML, CSS and JavaScript, no build step
 - Detailed lit mine with timber tunnels, rails, crystals and drifting particles
 - Endless zones: 6 handcrafted, then new ones are generated forever
 - Two prestige layers: Ascension (Starlight) and Transcend (Cores)
-- Opt-in leaderboard (Ranks tab) by lifetime depth
+- Live leaderboard (Ranks tab) by lifetime depth; every account is listed and can hide itself
 - 12 collectible Relics and 3 daily Quests
-- Forge upgrades, lucky veins, the Overcharge ability and daily crates
+- Forge upgrades, lucky veins, four abilities (keys 1-4), daily crates and a Settings window
 - Ascension with a Starlight shop, plus 16 Awards worth +2% each
 - Sound effects with a mute toggle
 - Installable on phones (PWA), playable offline, optional accounts and cloud saves (Firebase free Spark plan)
@@ -25,13 +25,14 @@ Push to GitHub, then Settings, Pages, deploy from the `main` branch, root folder
 
 - `js/data.js`: zones, heroes, forge upgrades and the Starlight shop
 - `js/scene.js`: the mine scene, sprite animation and lighting
-- `js/fx.js`: sound, Overcharge and the daily crate
+- `js/fx.js`: sound and the daily crate
+- `js/abilities.js`, `js/settings.js`: ability bar and device preferences
 - `js/achievements.js`: Awards
 - `js/cloud.js` and `js/firebase-config.js`: accounts and cloud saves
 
 ## Art
 
-See `docs/ART.md` for the prompts, sprite sheet format and how to add a hero. Portraits are in `art/`, pixel fonts (DotGothic16 and Pixelify Sans, SIL OFL) in `fonts/`.
+See `docs/ART.md` for the prompts, sprite sheet format and how to add a hero. Portraits are in `art/`, fonts (Fredoka, Nunito and Jersey 15, SIL OFL) in `fonts/`.
 
 ## Expanding the game
 

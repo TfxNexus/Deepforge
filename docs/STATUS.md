@@ -15,6 +15,12 @@ _Last reviewed: 2026-12-22 (state of the default branch on that day)._
 - 16-bit UI kit, pixel portraits, and a camp board on screens 1280px and wider.
 - Checked in headless Chromium at 390, 1280, 1440 and 1871px wide, no script errors. Not tested on a real phone, other browsers, or with Firebase signed in.
 
+## Cache v18
+
+- Tested in headless Chromium with a stand-in for Firebase: auto listing, score refresh, hide/show, abilities.
+- Not tested against real Firebase, real Google sign-in, a real phone or other browsers.
+- New abilities speed up progress and are not covered by `tools/sim.js`.
+
 ## Known issues
 
 1. **Wrong Ascension text.** `js/game.js` shows the next Starlight at multiples of 2e6 ore and says 2M is needed, but `TUNE.starAt` is 5e7 (50M).

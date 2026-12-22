@@ -1,0 +1,20 @@
+'use strict';
+// Device preferences (not part of the save). Read SET anywhere; change them in the Settings window.
+const SET=Object.assign({font:'friendly',text:'normal',numbers:'short',volume:70,pops:true,toasts:true,shake:true,flash:true,parts:true,battery:false,confirm:true,camp:true},
+  JSON.parse(localStorage.getItem('df-set')||'{}'));
+function applySettings(){
+  const d=document.documentElement.dataset;
+  d.font=SET.font;d.text=SET.text;d.toasts=SET.toasts?'on':'off';d.camp=SET.camp?'on':'off';
+}
+applySettings();
+addEventListener('DOMContentLoaded',()=>{
+  const dlg=document.getElementById('settings');
+  dlg.querySelectorAll('[data-set]').forEach(el=>{
+    const k=el.dataset.set,box=el.type==='checkbox';
+    if(box)el.checked=SET[k];else el.value=SET[k];
+    el.addEventListener('input',()=>{SET[k]=box?el.checked:el.type==='range'?+el.value:el.value;localStorage.setItem('df-set',JSON.stringify(SET));applySettings()});
+  });
+  document.getElementById('gear').onclick=()=>dlg.showModal();
+  document.getElementById('setclose').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+});

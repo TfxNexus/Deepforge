@@ -90,7 +90,7 @@ const RELICS=[
 // Daily quests: 3 are picked each day. k = stat tracked, g = goal (a number or a function), t = text.
 const QUESTS=[
   {k:'taps',g:()=>300,t:'Tap the rock'},
-  {k:'all',g:()=>Math.max(5e3,cps()*1800),t:'Earn ore'},
+  {k:'all',g:()=>Math.max(5e3,steadyCps()*1800),t:'Earn ore'},
   {k:'oc',g:()=>3,t:'Use Overcharge'},
   {k:'veins',g:()=>2,t:'Grab lucky veins'},
   {k:'bought',g:()=>25,t:'Hire heroes'}

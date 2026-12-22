@@ -15,4 +15,4 @@ Suggested by a code review on 2026-12-22. The owner can reorder or delete anythi
 - [ ] GitHub Action that runs them.
 
 ## Ideas (not committed)
-Settings screen, number format option, more endless zone variety, server-side leaderboard validation.
+Ability balance in the simulator, more endless zone variety, server-side leaderboard validation.

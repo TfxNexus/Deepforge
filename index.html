@@ -8,11 +8,33 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=18">
 </head><body>
-<header><b>Deepforge</b><span id="zone"></span></header>
+<header><b>Deepforge</b><div class="head"><button id="crate" hidden><img src="art/ui/i-crate.png" alt="">Daily crate</button><span id="zone"></span><button id="gear" aria-label="Settings"><img src="art/ui/i-gear.png" alt=""><span>Settings</span></button></div></header>
 <div id="toast"></div>
 <dialog id="artview"><img alt=""></dialog>
+<dialog id="settings"><div class="sheet">
+  <div class="top"><h2>Settings</h2><button id="setclose">Done</button></div>
+  <h3>Sound</h3>
+    <button id="snd"></button>
+    <label>Volume<input type="range" min="0" max="100" step="10" data-set="volume"></label>
+  <h3>Reading</h3>
+    <label>Font<select data-set="font"><option value="friendly">Friendly</option><option value="pixel">Pixel</option></select></label>
+    <label>Text size<select data-set="text"><option value="normal">Normal</option><option value="large">Large</option></select></label>
+    <label>Big numbers<select data-set="numbers"><option value="short">Short: 4.20M</option><option value="sci">Scientific: 4.20e+6</option><option value="eng">Engineering: 4.20e6</option></select></label>
+  <h3>Effects</h3>
+    <label>Floating tap numbers<input type="checkbox" data-set="pops"></label>
+    <label>Pop-up messages<input type="checkbox" data-set="toasts"></label>
+    <label>Screen shake<input type="checkbox" data-set="shake"></label>
+    <label>Screen flashes<input type="checkbox" data-set="flash"></label>
+    <label>Floating particles<input type="checkbox" data-set="parts"></label>
+    <label>Battery saver (30 frames a second)<input type="checkbox" data-set="battery"></label>
+  <h3>Game</h3>
+    <label>Ask before Ascend and Transcend<input type="checkbox" data-set="confirm"></label>
+    <label>Show the camp board on wide screens<input type="checkbox" data-set="camp"></label>
+  <h3>Save data</h3>
+    <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
+</div></dialog>
 <div class="wrap">
   <div id="camp">
     <div class="box"><h2>Crew output</h2><div id="crew"></div><button id="best"></button></div>
@@ -30,9 +52,9 @@
       <div id="hint">Tap the rock to mine</div>
       <button id="vein" hidden>Lucky vein</button>
     </div>
-    <div id="tools"><button id="ovc">Overcharge ready</button><button id="crate" hidden>Daily crate</button><button id="snd">Sound: on</button></div>
     <div class="bar"><i id="zbar"></i></div>
     <div id="znext"></div><div id="lore"></div>
+    <div id="abil"><h2>Abilities</h2><div id="slots"></div></div>
   </div>
   <aside>
     <nav>
@@ -47,15 +69,14 @@
       <div class="card big"><div id="ai" class="pre"></div><button id="asc"></button></div>
       <h3>Starlight shop</h3><div id="sl"></div>
       <h3>Transcend</h3><div class="card big"><div id="ti" class="pre"></div><button id="tr"></button></div><div id="tl"></div>
-      <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
     </section>
     <section id="relics"><p id="rb" class="pre"></p><div id="rl"></div></section>
     <section id="quests"><div id="ql"></div></section>
     <section id="ranks">
       <div class="card big"><div id="rme" class="pre"></div></div>
-      <div id="rjoin"><input id="nk" maxlength="16" placeholder="Pick a leaderboard name"><div class="seg"><button id="nks">Join</button><button id="nkx">Leave</button><button id="rf">Refresh</button></div></div>
+      <div id="rjoin" hidden><input id="nk" maxlength="16" placeholder="Leaderboard name" aria-label="Leaderboard name"><div class="seg"><button id="nks">Change name</button><button id="nkx">Hide me</button></div></div>
       <div id="rtop"></div>
-      <p class="pre">Depth is based on your lifetime ore. Only players who join are listed.</p>
+      <p class="pre">Depth comes from your lifetime ore and updates by itself. Everyone with an account is listed.</p>
     </section>
     <section id="awards"><p id="ab" class="pre"></p><div id="al"></div></section>
     <section id="account">
@@ -64,7 +85,7 @@
         <input id="em" type="email" placeholder="Email" autocomplete="email">
         <input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
         <div class="seg"><button id="li">Log in</button><button id="su">Sign up</button></div>
-        <button id="gg">Continue with Google</button>
+        <button id="gg"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="20" height="20" onerror="this.remove()">Continue with Google</button>
       </div>
       <div id="cacc" hidden><button id="sy">Sync now</button><button id="lo">Log out</button></div>
       <button id="inst" hidden>Install app on this device</button>
@@ -72,13 +93,15 @@
     </section>
   </aside>
 </div>
-<script src="js/data.js?v=17"></script>
-<script src="js/scene.js?v=17"></script>
-<script src="js/achievements.js?v=17"></script>
-<script src="js/layers.js?v=17"></script>
-<script src="js/game.js?v=17"></script>
-<script src="js/fx.js?v=17"></script>
-<script src="js/camp.js?v=17"></script>
-<script src="js/pwa.js?v=17"></script>
-<script type="module" src="js/cloud.js?v=17"></script>
+<script src="js/data.js?v=18"></script>
+<script src="js/settings.js?v=18"></script>
+<script src="js/scene.js?v=18"></script>
+<script src="js/achievements.js?v=18"></script>
+<script src="js/layers.js?v=18"></script>
+<script src="js/game.js?v=18"></script>
+<script src="js/fx.js?v=18"></script>
+<script src="js/camp.js?v=18"></script>
+<script src="js/abilities.js?v=18"></script>
+<script src="js/pwa.js?v=18"></script>
+<script type="module" src="js/cloud.js?v=18"></script>
 </body></html>

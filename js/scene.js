@@ -192,7 +192,11 @@ function sceneTap(){
   shake=5;
   for(let i=0;i<8;i++)chips.push({x:144,y:182,vx:Math.random()*4-2,vy:-Math.random()*3-.8,l:24,s:Math.random()<.5?2:3});
 }
+function sceneBlast(){for(let i=0;i<5;i++)sceneTap();shake=12;flash=1}
+let lastDraw=0;
 function sceneFrame(ms){
+  if(SET.battery&&ms-lastDraw<32){requestAnimationFrame(sceneFrame);return} // about 30 frames a second
+  lastDraw=ms;
   const t=ms/1e3,zn=zone(),z=ZONES[zn],x=fx;
   x.imageSmoothingEnabled=false;x.drawImage(bg,0,0);
   if(zn%6===2){x.globalAlpha=.5+.3*Math.sin(t*2);rect(x,'#ff7a3d',122,SH-8,44,8);x.globalAlpha=1}
@@ -205,7 +209,7 @@ function sceneFrame(ms){
         const q=(t*.45+k*2.3)%4,half=q%2,back=q>=2,mining=half>=1.3;
         const g=Math.min(half/1.3,1);f=back?1-g:g;dir=!back;
         const m=((half-1.3)/.6)%1; // one swing: slow wind-up, fast strike, short hold
-        fr=half>=1.9?((half*20|0)===39?12:13):mining?6+[.16,.27,.56,.62,.87,1].findIndex(v=>m<v):Math.floor(t*9+k*2)%6;
+        fr=half>=1.9?((half*20|0)===39?12:13):mining?6+[.16,.27,.56,.62,.87,1].findIndex(v=>m<v):Math.floor(t*(Date.now()<rallyUntil?18:9)+k*2)%6;
       }else{f=.5;dir=true;fr=13}
       const cx=Math.round(l[0]+24+f*64),floor=l[1]+62,c=chibi[h.id];
       x.save();x.translate(cx,floor);x.scale(dir?1:-1,1);
@@ -218,11 +222,15 @@ function sceneFrame(ms){
     const lx=l[0]+(i<4?81:30),step=Math.floor(t*6+i*3)%4; // lantern flicker
     x.globalAlpha=[.0,.25,.1,.35][step];rect(x,'#fff6c9',lx-2,l[1]+11,5,4);x.globalAlpha=1;
   });
-  parts.forEach(p=>{
+  if(Date.now()<rallyUntil)LANES.forEach(([a,b],i)=>{ // gold sparks in every room while the crew is rallying
+    if(!own(HEROES[i].id))return;
+    for(let k=0;k<4;k++){const q=(t*1.4+k*.27+i*.13)%1,px=a+14+((k*29+i*17)%84),py=b+58-q*44|0;rect(x,k%2?'#fff':'#ffd34d',px,py,1,5);rect(x,k%2?'#fff':'#ffd34d',px-2,py+2,5,1)}
+  });
+  if(SET.parts)parts.forEach(p=>{
     p.y+=DRIFT[zn%6]*p.v;p.x+=Math.sin(t+p.s)*.1;if(p.y<30)p.y=SH;if(p.y>SH)p.y=30;
     const s=Math.sin(t*1.5+p.s);if(s>-.3)rect(x,z.c[1],p.x|0,p.y|0,s>.7?2:1,s>.7?2:1);
   });
-  const o=shake>.6?Math.round((Math.random()*2-1)*shake):0;shake*=.8;
+  const o=SET.shake&&shake>.6?Math.round((Math.random()*2-1)*shake):0;shake*=.8;
   if(Date.now()<overUntil)for(let i=0;i<20;i++){
     const an=i/20*6.283+t*3,r=33+(i%2)*4;rect(x,i%2?'#fff':z.c[1],144+Math.cos(an)*r|0,182+Math.sin(an)*r*.85|0,3,3);
   }
@@ -231,6 +239,7 @@ function sceneFrame(ms){
   if(gl<3){const [a,b]=[[125,172],[149,169],[152,189]][Math.floor(t/3)%3],s=gl===1?3:1;rect(x,'#fff',a-s+o,b+o,s*2+1,1);rect(x,'#fff',a+o,b-s+o,1,s*2+1)}
   chips=chips.filter(c=>c.l>0);
   chips.forEach(c=>{c.x+=c.vx;c.y+=c.vy;c.vy+=.3;c.l--;rect(x,'#140b1e',c.x|0,c.y|0,c.s+1,c.s+1);rect(x,z.c[1],c.x|0,c.y|0,c.s,c.s)});
+  if(!SET.flash)flash=0;
   if(flash>.05){x.globalAlpha=Math.ceil(flash*4)/8;rect(x,'#fff',0,0,SW,SH);x.globalAlpha=1;flash*=.92}
   sx.imageSmoothingEnabled=false;sx.drawImage(fb,0,0,SW*4,SH*4);
   requestAnimationFrame(sceneFrame);

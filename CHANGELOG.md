@@ -2,6 +2,14 @@
 
 History before these docs were added is in `git log`.
 
+## Abilities and settings (cache v18)
+- Arms swing in the walk animation.
+- Ability bar: Overcharge, Crew Rally, Dynamite, Vein Finder.
+- Settings window; save export, import and reset moved there.
+- Leaderboard lists every account and updates by itself.
+- Google icon on the sign-in button; portraits open as the original paintings.
+- New fonts and frames.
+
 ## 16-bit pass (cache v17)
 - Fixed duplicated legs in the walk animation of seven heroes.
 - Fixed heroes overlapping tunnel ceilings.

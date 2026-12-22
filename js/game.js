@@ -2,11 +2,17 @@
 const $=s=>$$(s)[0],$$=s=>document.querySelectorAll(s),K='deepforge-v1';
 const fresh=()=>({ore:0,run:0,all:0,taps:0,own:{},forge:{},st:{},sl:0,sp:0,asc:0,t:Date.now()});
 let S=Object.assign(fresh(),JSON.parse(localStorage.getItem(K)||'{}'));
-let mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0;
+let mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0,rallyUntil=0;
 
 // ---------- helpers ----------
 const SUF=['','k','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
-const fmt=n=>{if(n<1e3)return n<10&&n%1?n.toFixed(1):Math.floor(n)+'';const i=Math.floor(Math.log10(n)/3);if(i>11||!isFinite(n))return n.toExponential(2);return (n/1e3**i).toFixed(2)+SUF[i]};
+const fmt=n=>{
+  if(n<1e3)return n<10&&n%1?n.toFixed(1):Math.floor(n)+'';
+  const i=Math.floor(Math.log10(n)/3);
+  if(SET.numbers==='sci'||!isFinite(n))return n.toExponential(2);
+  if(SET.numbers==='eng')return (n/1e3**i).toFixed(2)+'e'+i*3;
+  return i>11?n.toExponential(2):(n/1e3**i).toFixed(2)+SUF[i];
+};
 const lv=id=>S.st[id]||0,own=id=>S.own[id]||0;
 const earn=x=>{S.ore+=x;S.run+=x;S.all+=x};
 const zone=()=>{const L=ZONES.length-1,a=ZONES[L].at;return S.run<a?ZONES.reduce((x,z,i)=>S.run>=z.at?i:x,0):L+Math.floor(Math.log(S.run/a)/Math.log(100)+1e-9)};
@@ -14,8 +20,9 @@ const zmult=()=>1+(ZONES[zone()].m-1)*(1+.2*lv('s6')+.1*tl('t5'));
 const fmul=t=>FORGE.reduce((a,f)=>a*(S.forge[f.id]&&f.t===t?f.v:1),1);
 const smul=()=>(1+TUNE.starBonus*S.sl+achBonus())*coreMul()*relB('all');
 const ms=h=>2**MS.filter(n=>own(h.id)>=n).length;
-const heroRate=h=>h.r*TUNE.rate*own(h.id)*ms(h)*fmul('all')*smul()*zmult();
+const heroRate=h=>h.r*TUNE.rate*own(h.id)*ms(h)*fmul('all')*smul()*zmult()*(Date.now()<rallyUntil?3:1);
 const cps=()=>HEROES.reduce((a,h)=>a+heroRate(h),0);
+const steadyCps=()=>cps()/(Date.now()<rallyUntil?3:1); // income without the Crew Rally boost
 const tap=()=>((1+.5*own('brindle'))*fmul('tap')*(1+.5*lv('s4'))+cps()*.005)*smul()*zmult()*(Date.now()<overUntil?10:1)*relB('tap');
 const disc=()=>Math.max(.2,1-.03*lv('s2')-relA('cost'));
 const costN=(h,n)=>Math.ceil(h.b*1.15**own(h.id)*(1.15**n-1)/.15*disc());
@@ -36,6 +43,7 @@ function applyZone(quiet){
   $('#lore').textContent=z.l;sceneBg();if(!quiet)toast('Entered '+z.n);
 }
 function pop(e,txt){
+  if(!SET.pops)return;
   const r=$('#scene').getBoundingClientRect(),p=document.createElement('span');
   p.className='pop';p.textContent=txt;p.style.left=(e.clientX-r.left)+'px';p.style.top=(e.clientY-r.top)+'px';
   $('#scene').appendChild(p);setTimeout(()=>p.remove(),800);
@@ -52,7 +60,7 @@ $('#vein').onclick=()=>{
 };
 function ascend(){
   const g=gain();
-  if(g<1||!confirm('Ascend for '+g+' Starlight? Ore, heroes and forge upgrades reset.'))return;
+  if(g<1||SET.confirm&&!confirm('Ascend for '+g+' Starlight? Ore, heroes and forge upgrades reset.'))return;
   S.sl+=g;S.sp+=g;S.asc++;S.ore=1e3*lv('s1');S.run=0;S.own={};S.forge={};
   rollRelic();toast('Ascended! +'+g+' Starlight');save();
 }
@@ -71,7 +79,7 @@ $('#heroes').addEventListener('click',e=>{
 });
 
 // ---------- hero art ----------
-function showArt(h){const d=$('#artview'),i=d.querySelector('img');i.src='art/'+h.id+'-16.png';i.alt=h.n;d.showModal()}
+function showArt(h){const d=$('#artview'),i=d.querySelector('img');i.src='art/'+h.id+'.webp';i.alt=h.n;d.showModal()}
 $('#artview').onclick=()=>$('#artview').close();
 
 // ---------- build lists once ----------
@@ -133,7 +141,7 @@ function ui(){
 // ---------- main loop ----------
 function tick(){
   const n=Date.now();let dt=(n-S.t)/1e3;S.t=n;
-  if(dt>10){const g=cps()*Math.min(dt,28800+7200*tl('t4'))*(.5+.1*lv('s3')+relA('off'));earn(g);toast('Away '+(dt>3600?(dt/3600).toFixed(1)+'h':Math.round(dt/60)+'m')+': +'+fmt(g)+' ore')}
+  if(dt>10){rallyUntil=0;const g=cps()*Math.min(dt,28800+7200*tl('t4'))*(.5+.1*lv('s3')+relA('off'));earn(g);toast('Away '+(dt>3600?(dt/3600).toFixed(1)+'h':Math.round(dt/60)+'m')+': +'+fmt(g)+' ore')}
   else earn(cps()*dt);
   const z=zone();if(z!==zi){applyZone(zi<0||z<zi);zi=z}
   const v=$('#vein');

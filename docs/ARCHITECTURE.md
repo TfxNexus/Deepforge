@@ -13,7 +13,9 @@
 | `js/achievements.js` | Awards list and Awards tab |
 | `js/layers.js` | Transcend, relics, daily quests |
 | `js/game.js` | State `S`, formulas, actions, UI refresh, main loop |
-| `js/fx.js` | Sound, Overcharge, daily crate, banners |
+| `js/fx.js` | Sound, daily crate, banners |
+| `js/abilities.js` | Ability bar; cooldowns saved in `S.cd` |
+| `js/settings.js` | Preferences in `localStorage` key `df-set` (not part of the save) |
 | `js/pwa.js`, `sw.js`, `manifest.webmanifest` | Install and offline support |
 | `js/cloud.js` | Firebase auth, cloud save, leaderboard |
 | `js/firebase-config.js`, `firestore.rules` | Firebase setup and security |
@@ -32,4 +34,4 @@ One global object `S`, created by `fresh()` and merged over the saved JSON. Main
 | Transcend | the above plus Starlight and its shop | Cores = floor(sqrt(Starlight / `coreAt`)) |
 
 ## Cloud
-`cloud.js` loads Firebase 10.14.1 from gstatic at runtime. Collections: `users/{uid}` (save), `board/{uid}` (opt-in leaderboard, score = floor(log10(lifetime ore + 1) x 100)). If loading fails, the game keeps working locally.
+`cloud.js` loads Firebase 10.14.1 from gstatic at runtime. Collections: `users/{uid}` (save), `board/{uid}` (leaderboard; every signed-in player unless `S.hide`; writes at most every 30s; live listener while Ranks is open; score = floor(log10(lifetime ore + 1) x 100)). If loading fails, the game keeps working locally.
