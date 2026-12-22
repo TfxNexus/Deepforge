@@ -2,7 +2,8 @@
 
 A phone-friendly idle mining game. Plain HTML, CSS and JavaScript, no build step.
 
-- Lit mine scene with 8 walking heroes and drifting particles
+- Anime pixel style: eight anime miners with painted portraits, chibi sprites, pixel fonts and UI
+- Detailed lit mine with timber tunnels, rails, crystals and drifting particles
 - Endless zones: 6 handcrafted, then new ones are generated forever
 - Two prestige layers: Ascension (Starlight) and Transcend (Cores)
 - Opt-in leaderboard (Ranks tab) by lifetime depth
@@ -23,10 +24,14 @@ Push to GitHub, then Settings, Pages, deploy from the `main` branch, root folder
 ## Where things live
 
 - `js/data.js`: zones, heroes, forge upgrades and the Starlight shop
-- `js/scene.js`: the mine scene and lighting
+- `js/scene.js`: the mine scene, sprite animation and lighting
 - `js/fx.js`: sound, Overcharge and the daily crate
 - `js/achievements.js`: Awards
 - `js/cloud.js` and `js/firebase-config.js`: accounts and cloud saves
+
+## Art
+
+See `docs/ART.md` for the prompts, sprite sheet format and how to add a hero. Portraits are in `art/`, pixel fonts (DotGothic16 and Pixelify Sans, SIL OFL) in `fonts/`.
 
 ## Expanding the game
 

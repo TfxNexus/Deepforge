@@ -46,7 +46,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 
 1. **Script order matters.** Classic scripts share one global scope: `data, scene, achievements, layers, game, fx, pwa`, then `cloud.js` as a module. Changing the order can break startup.
 2. A new file must be added to `index.html` **and** the file list in `sw.js`.
-3. A 9th hero needs a new tunnel in `LANES` (`js/scene.js`) and a new hair/accessory variant in `heroSprite`, which currently wraps at 8.
+3. A 9th hero needs a new tunnel in `LANES` (`js/scene.js`) and three images in `art/` (see `docs/ART.md`).
 4. `tools/sim.js` **copies** formulas from `js/game.js`. Change both together.
 5. `firestore.rules` is not deployed by pushing. Publish it in the Firebase console. New saved or leaderboard fields must be allowed there.
 6. Cloud save data must stay under 20,000 characters (rule limit).

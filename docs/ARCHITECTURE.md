@@ -6,7 +6,7 @@
 | `index.html` | All markup and tabs, loads scripts |
 | `css/style.css` | Styling; zone colours come from CSS variables |
 | `js/data.js` | `TUNE`, zones, heroes, forge, shops, relics, quests |
-| `js/scene.js` | Canvas mine scene and pixel hero sprites |
+| `js/scene.js` | Canvas mine scene (8x scale), chibi sprite animation; code-drawn sprites are only a loading fallback |
 | `js/achievements.js` | Awards list and Awards tab |
 | `js/layers.js` | Transcend, relics, daily quests |
 | `js/game.js` | State `S`, formulas, actions, UI refresh, main loop |

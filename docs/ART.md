@@ -2,9 +2,14 @@
 
 AI-generated portraits, made with PixAI (model: Tsubaki 3.5). Seed not recorded.
 
-All eight heroes have three files in `art/`: `<id>-face.webp` (card, 288x336), `<id>.webp` (full view) and `<id>-chibi.webp` (mine sprite, two 144x176 walk frames).
+All eight heroes have three files in `art/`: `<id>-face.webp` (card, 288x336), `<id>.webp` (full view) and `<id>-chibi.webp` (mine sprite, two 48x60 walk frames).
 
-Chibis are composites: the head is cut from the portrait (rembg, `isnet-anime`) and set on a small flat-drawn body.
+## Style
+Anime, pixelated: painted portraits on cards, pixel chibis in the mine, pixel fonts and square-cornered pink and lavender UI.
+
+## Sprites
+Brindle is the reference: PixAI full-body pixel chibi, front and side view, plain white background, empty hands. Her sheet is 14 frames of 256x256: 6 side walk, 6 side mine, front blink, front idle. The pickaxe and sparks are added in post.
+The other seven still use code-drawn 48x60 two-frame sheets until their PixAI sprites are made.
 
 Before adding more, confirm the model's usage terms on its PixAI page.
 

@@ -25,4 +25,5 @@ M1 in `ROADMAP.md`: fix the Ascension text.
 |---|---|
 | 2026-12-22 | Added Brindle portrait art (see `ART.md`). |
 | 2026-12-22 | Added portraits and chibi mine sprites for all heroes. |
+| 2026-12-22 | Anime pixel UI, detailed mine, PixAI sprite for Brindle. Next: PixAI sprites for the other seven. |
 | 2026-12-22 | Added AI handoff documentation. No code changed. |
