@@ -14,6 +14,9 @@ Scenery: `art/bg-N.webp` (576x576 backdrop) and `art/tun-N.webp` (288x168 tunnel
 
 Before adding more, confirm the model's usage terms on its PixAI page.
 
+## Pixel versions
+After adding or changing a portrait, add the hero id in `tools/make_ui.py` and run it. It writes `<id>-face16.png` and `<id>-16.png`, which the game shows.
+
 ## Prompt (Brindle)
 ```
 anime key visual, cute adult woman miner, upper body portrait,

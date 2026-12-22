@@ -6,7 +6,10 @@
 | `index.html` | All markup and tabs, loads scripts |
 | `css/style.css` | Styling; zone colours come from CSS variables |
 | `js/data.js` | `TUNE`, zones, heroes, forge, shops, relics, quests |
-| `js/scene.js` | Canvas mine scene (8x scale), chibi sprite animation; code-drawn sprites are only a loading fallback |
+| `js/scene.js` | Canvas mine scene (288x304 grid scaled 4x), chibi sheets redrawn at scene resolution; code-drawn sprites are only a loading fallback |
+| `js/camp.js` | Camp board on wide screens: crew output, next hire, quests, records |
+| `art/ui/`, `tools/make_ui.py` | Generated frames, buttons, icons, wall tile and pixel portraits |
+| `tools/fix_walk.py` | Rebuilds walk frames for the rigged chibi sheets |
 | `js/achievements.js` | Awards list and Awards tab |
 | `js/layers.js` | Transcend, relics, daily quests |
 | `js/game.js` | State `S`, formulas, actions, UI refresh, main loop |

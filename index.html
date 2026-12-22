@@ -8,19 +8,24 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head><body>
 <header><b>Deepforge</b><span id="zone"></span></header>
 <div id="toast"></div>
 <dialog id="artview"><img alt=""></dialog>
 <div class="wrap">
+  <div id="camp">
+    <div class="box"><h2>Crew output</h2><div id="crew"></div><button id="best"></button></div>
+    <div class="box"><h2>Today's quests</h2><div id="cq"></div><h2>Next award</h2><small id="ca"></small></div>
+    <div class="box"><h2>Records</h2><div id="cr"></div></div>
+  </div>
   <div id="left">
     <div id="hud">
-      <div class="orebox"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path d="M8 1l6 5-6 9-6-9z" fill="var(--ac)"/><path d="M8 1l6 5H2z" fill="#fff5"/></svg><span id="ore">0</span></div>
+      <div class="orebox"><img src="art/ui/i-gem.png" alt=""><span id="ore">0</span></div>
       <div id="rate"></div>
     </div>
     <div id="scene">
-      <canvas id="sc" width="1152" height="1136"></canvas>
+      <canvas id="sc" width="1152" height="1216"></canvas>
       <div id="banner"></div>
       <div id="hint">Tap the rock to mine</div>
       <button id="vein" hidden>Lucky vein</button>
@@ -31,7 +36,7 @@
   </div>
   <aside>
     <nav>
-      <button data-t="heroes" class="on">Heroes</button><button data-t="forge">Forge</button><button data-t="ascend">Ascend</button><button data-t="relics">Relics</button><button data-t="quests">Quests</button><button data-t="ranks">Ranks</button><button data-t="awards">Awards</button><button data-t="account">Account</button>
+      <button data-t="heroes" class="on"><img src="art/ui/i-heroes.png" alt="">Heroes</button><button data-t="forge"><img src="art/ui/i-forge.png" alt="">Forge</button><button data-t="ascend"><img src="art/ui/i-ascend.png" alt="">Ascend</button><button data-t="relics"><img src="art/ui/i-relics.png" alt="">Relics</button><button data-t="quests"><img src="art/ui/i-quests.png" alt="">Quests</button><button data-t="ranks"><img src="art/ui/i-ranks.png" alt="">Ranks</button><button data-t="awards"><img src="art/ui/i-awards.png" alt="">Awards</button><button data-t="account"><img src="art/ui/i-account.png" alt="">Account</button>
     </nav>
     <section id="heroes" class="on">
       <div class="seg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Max</button></div>
@@ -67,12 +72,13 @@
     </section>
   </aside>
 </div>
-<script src="js/data.js?v=16"></script>
-<script src="js/scene.js?v=16"></script>
-<script src="js/achievements.js?v=16"></script>
-<script src="js/layers.js?v=16"></script>
-<script src="js/game.js?v=16"></script>
-<script src="js/fx.js?v=16"></script>
-<script src="js/pwa.js?v=16"></script>
-<script type="module" src="js/cloud.js?v=16"></script>
+<script src="js/data.js?v=17"></script>
+<script src="js/scene.js?v=17"></script>
+<script src="js/achievements.js?v=17"></script>
+<script src="js/layers.js?v=17"></script>
+<script src="js/game.js?v=17"></script>
+<script src="js/fx.js?v=17"></script>
+<script src="js/camp.js?v=17"></script>
+<script src="js/pwa.js?v=17"></script>
+<script type="module" src="js/cloud.js?v=17"></script>
 </body></html>

@@ -8,6 +8,13 @@ _Last reviewed: 2026-12-22 (state of the default branch on that day)._
 - `node tools/sim.js` runs.
 - Gameplay was **not** tested in a browser, and Firebase was not tested.
 
+## 16-bit pass (cache v17)
+
+- Walk frames of the seven rigged heroes rebuilt (`tools/fix_walk.py`); no more leftover legs.
+- Cave redrawn on a 288x304 pixel grid; heroes fit under the beams.
+- 16-bit UI kit, pixel portraits, and a camp board on screens 1280px and wider.
+- Checked in headless Chromium at 390, 1280, 1440 and 1871px wide, no script errors. Not tested on a real phone, other browsers, or with Firebase signed in.
+
 ## Known issues
 
 1. **Wrong Ascension text.** `js/game.js` shows the next Starlight at multiples of 2e6 ore and says 2M is needed, but `TUNE.starAt` is 5e7 (50M).

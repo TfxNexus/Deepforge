@@ -71,7 +71,7 @@ $('#heroes').addEventListener('click',e=>{
 });
 
 // ---------- hero art ----------
-function showArt(h){const d=$('#artview'),i=d.querySelector('img');i.src='art/'+h.id+'.webp';i.alt=h.n;d.showModal()}
+function showArt(h){const d=$('#artview'),i=d.querySelector('img');i.src='art/'+h.id+'-16.png';i.alt=h.n;d.showModal()}
 $('#artview').onclick=()=>$('#artview').close();
 
 // ---------- build lists once ----------
@@ -79,7 +79,7 @@ HEROES.forEach(h=>{
   const d=document.createElement('div');d.className='card';d.id='h-'+h.id;d.style.setProperty('--hc',h.c);
   d.innerHTML='<canvas width="24" height="28"></canvas><div><b>'+h.n+'</b> <span class="role">'+h.role+'</span><small>'+h.q+'</small><small class="st"></small></div><button></button>';
   if(h.art){ // painted portrait replaces the drawn one; tap it to see the full picture
-    const b=document.createElement('img');b.className='face';b.src='art/'+h.id+'-face.webp';b.alt=h.n+', '+h.role;b.tabIndex=0;b.setAttribute('role','button');
+    const b=document.createElement('img');b.className='face';b.src='art/'+h.id+'-face16.png';b.alt=h.n+', '+h.role;b.tabIndex=0;b.setAttribute('role','button');
     b.onclick=()=>showArt(h);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showArt(h)}};
     d.querySelector('canvas').replaceWith(b);
   }else avatar(d.querySelector('canvas'),h.c,h.id);

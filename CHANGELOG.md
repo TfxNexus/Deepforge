@@ -2,6 +2,12 @@
 
 History before these docs were added is in `git log`.
 
+## 16-bit pass (cache v17)
+- Fixed duplicated legs in the walk animation of seven heroes.
+- Fixed heroes overlapping tunnel ceilings.
+- New 16-bit cave, boulder, UI frames, icons, fonts sizing and portraits.
+- Added a camp board that fills wide screens.
+
 ## Unreleased
 
 ### Changed
