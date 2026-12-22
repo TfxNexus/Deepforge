@@ -27,7 +27,7 @@ const MS=[10,25,50,100,150,200,250,300,400,500,600,700,800,900,1000];
 
 // Characters: b = base cost, r = ore per second each. Milestones at 10/25/50/100 owned double a hero's output.
 const HEROES=[
-  {id:'brindle',n:'Brindle',role:'Digger',b:15,r:.2,c:'#e0a458',q:'Toughens your hands: +0.5 ore per tap per level.'},
+  {id:'brindle',art:true,n:'Brindle',role:'Digger',b:15,r:.2,c:'#e0a458',q:'Toughens your hands: +0.5 ore per tap per level.'},
   {id:'moss',n:'Moss',role:'Scout',b:120,r:1.5,c:'#58d6c4',q:'Spots lucky veins: each level shortens the wait by 3%.'},
   {id:'tamsin',n:'Tamsin',role:'Blaster',b:1100,r:9,c:'#ff7a3d',q:'Believes every wall is a door.'},
   {id:'orrin',n:'Orrin',role:'Smith',b:12e3,r:60,c:'#9fb4c8',q:'Forges tools out of scrap and spite.'},
