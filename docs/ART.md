@@ -9,7 +9,8 @@ Anime, pixelated: painted portraits on cards, pixel chibis in the mine, pixel fo
 
 ## Sprites
 Brindle is the reference: PixAI full-body pixel chibi, front and side view, plain white background, empty hands. Her sheet is 14 frames of 256x256: 6 side walk, 6 side mine, front blink, front idle. The pickaxe and sparks are added in post.
-The other seven still use code-drawn 48x60 two-frame sheets until their PixAI sprites are made.
+All eight now use this layout. The other seven were rigged from PixAI front and side images (arm, legs, blink, prop and effects added in post).
+Scenery: `art/bg-N.webp` (576x576 backdrop) and `art/tun-N.webp` (288x168 tunnel), N = zone 1-6.
 
 Before adding more, confirm the model's usage terms on its PixAI page.
 

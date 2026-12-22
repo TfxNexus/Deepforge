@@ -35,8 +35,10 @@ function heroSprite(x,col,f,k){
   for(let b=0;b<28;b++)for(let a=0;a<24;a++)if(!on(a,b)&&(on(a-1,b)||on(a+1,b)||on(a,b-1)||on(a,b+1)))R('#1d0f24',a,b,1,1);
 }
 function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+// Painted scenery, one pair per handcrafted zone (endless zones reuse them in order).
+const scenery=[1,2,3,4,5,6].map(n=>['bg','tun'].map(k=>{const i=new Image();i.onload=()=>{if(sx)sceneBg()};i.src='art/'+k+'-'+n+'.webp';return i}));
 function sceneInit(){
-  sx=$('#sc').getContext('2d');sx.setTransform(8,0,0,8,0,0);sx.imageSmoothingEnabled=false;bg=mk(SW*2,SH*2);lc=mk(SW,SH);lx=lc.getContext('2d');rockc=mk(24,24);
+  sx=$('#sc').getContext('2d');sx.setTransform(8,0,0,8,0,0);sx.imageSmoothingEnabled=false;bg=mk(SW*4,SH*4);lc=mk(SW,SH);lx=lc.getContext('2d');rockc=mk(24,24);
   HEROES.forEach((h,i)=>{sprites[h.id]=[0,1].map(f=>{const c=mk(24,28);heroSprite(c.getContext('2d'),h.c,f,i);return c})});
   // anime chibi sheets: two 48x60 pixel-art walk frames side by side; the drawn sprite shows until one loads
   HEROES.forEach(h=>{const i=new Image();i.src='art/'+h.id+'-chibi.webp';chibi[h.id]=i});
@@ -44,7 +46,8 @@ function sceneInit(){
 }
 function sceneBg(){
   const x=bg.getContext('2d'),z=ZONES[zone()],r=rockc.getContext('2d');
-  x.setTransform(2,0,0,2,0,0); // background is painted at twice the scene size for finer detail
+  x.setTransform(4,0,0,4,0,0); // background is painted at 4x the scene size to keep the art sharp
+  const [back,tun]=scenery[zone()%scenery.length],ready=i=>i.complete&&i.naturalWidth;
   const R=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
   const gem=(a,b,c)=>{R('#0008',a-2,b+1,6,1);R(c,a,b-3,2,4);R(c,a-2,b-1,1.5,2);R(c,a+2.5,b-2,1.5,3);R('#fff',a,b-2.5,.5,2)};
   R(z.c[2],0,0,SW,SH);
@@ -56,6 +59,7 @@ function sceneBg(){
   }
   noise.forEach((n,i)=>{if(n<.08)R('#0004',i%SW,i/SW|0,.5,.5);else if(n>.97)R('#fff2',i%SW,i/SW|0,.5,.5)});
   R('#0005',0,0,SW,SH);
+  if(ready(back)){x.drawImage(back,0,0,SW,SH);R('#0003',0,0,SW,SH)}
   // surface: night sky, stars, hills, cabin and grass
   R('#1a1440',0,0,SW,10);R('#3b2a6b',0,6,SW,4);
   for(let i=0;i<28;i++)R(rn[i+40]>.6?'#fff':'#ffd1e0',rn[i]*SW,rn[i+90]*6,.5,.5);
@@ -65,7 +69,7 @@ function sceneBg(){
   R('#3f8f66',0,9.5,SW,1.5);for(let i=1;i<SW;i+=3)R('#72c98c',i,9-rn[i],.5,1.5);
   [8,42,103,118,137].forEach(a=>{R('#ff8fb1',a,8,1,1);R('#fff',a+.5,8.5,.5,.5)});
   // shaft with rails, ladder and hanging rope
-  R(z.c[0],68,10,8,7);R('#0006',52,16,40,SH-18);R(z.c[0]+'cc',54,16,36,SH-18);
+  R(z.c[0],68,10,8,7);R('#0004',52,16,40,SH-18);R(z.c[0]+(ready(back)?'40':'cc'),54,16,36,SH-18);
   for(const a of [52,90]){R('#6b4430',a,16,2,SH-18);R('#a5714a',a,16,.5,SH-18)}
   for(const a of [68,75])R('#8a6040',a,96,1,SH-96);
   for(let y=98;y<SH-2;y+=4)R('#a5714a',68,y,8,1);
@@ -75,11 +79,14 @@ function sceneBg(){
     const [a,b]=l;
     R(z.c[0],a,b,48,28);R('#0004',a,b,48,6);
     for(let k=0;k<10;k++){const n=rn[i*17+k];R('#ffffff0c',a+n*42,b+5+rn[i*31+k]*16,4,2.5)}
-    for(const p of [a+1,a+23,a+45]){R('#5a3826',p,b,2,27);R('#8a5c3c',p,b,.5,27);R('#2a1830',p+2,b,1,27)}
-    R('#6b4430',a,b,48,2.5);R('#a5714a',a,b,48,.5);for(const p of [a+1,a+23,a+45]){R('#c9d3e0',p+.5,b+1,.5,.5)}
+    const art=ready(tun),posts=art?[a,a+46]:[a+1,a+23,a+45];
+    if(art){x.drawImage(tun,a,b,48,28);R('#0004',a,b,48,28)} // darkened so the miners stand out
+    for(const p of posts){R('#5a3826',p,b,2,27);R('#8a5c3c',p,b,.5,27);R('#2a1830',p+2,b,1,27)}
+    R('#6b4430',a,b,48,2.5);R('#a5714a',a,b,48,.5);for(const p of posts){R('#c9d3e0',p+.5,b+1,.5,.5)}
     R('#7a5034',a,b+27,48,2.5);R('#b47e52',a,b+27,48,.5);
     for(let p=a+2;p<a+48;p+=6)R('#3a2230',p,b+27.5,.5,2);
     R('#9aa3b8',a,b+26,48,.5);
+    if(art)return;
     if(i%2){R('#6b4430',a+5,b+21,6,5);R('#a5714a',a+5,b+21,6,.5);R('#4a2c22',a+7.5,b+21,.5,5)}
     else{R('#59607a',a+33,b+21,9,4);R(z.c[1],a+34,b+20,7,1.5);R('#222',a+34,b+25,2,1.5);R('#222',a+39,b+25,2,1.5)}
     gem(a+15+rn[i]*4,b+26,z.c[1]);
