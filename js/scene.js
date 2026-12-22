@@ -1,6 +1,6 @@
 'use strict';
 // The mine cutaway: lit tunnels, working heroes, drifting particles and the big rock.
-const SW=144,SH=142,LANES=[[4,14],[4,46],[4,78],[4,110],[92,14],[92,46],[92,78],[92,110]]; // tunnel [x, top y] per hero
+const SW=144,SH=116,LANES=[[4,20],[4,44],[4,68],[4,92],[92,20],[92,44],[92,68],[92,92]]; // tunnel [x, top y] per hero
 const noise=Array.from({length:SW*SH},Math.random),rn=Array.from({length:576},Math.random);
 const DRIFT=[.04,-.03,-.14,0,-.02,-.07];
 const parts=Array.from({length:40},()=>({x:Math.random()*SW,y:Math.random()*SH,s:Math.random()*6.28,v:.4+Math.random()}));
@@ -38,7 +38,7 @@ function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;r
 function sceneInit(){
   sx=$('#sc').getContext('2d');sx.setTransform(4,0,0,4,0,0);sx.imageSmoothingEnabled=false;bg=mk(SW,SH);lc=mk(SW,SH);lx=lc.getContext('2d');rockc=mk(24,24);
   HEROES.forEach((h,i)=>{sprites[h.id]=[0,1].map(f=>{const c=mk(24,28);heroSprite(c.getContext('2d'),h.c,f,i);return c})});
-  // anime chibi sheets: two 48x60 pixel-art walk frames side by side; the drawn sprite shows until one loads
+  // anime chibi sheets: two 144x176 walk frames side by side; the drawn sprite shows until one loads
   HEROES.forEach(h=>{const i=new Image();i.src='art/'+h.id+'-chibi.webp';chibi[h.id]=i});
   sceneBg();requestAnimationFrame(sceneFrame);
 }
@@ -46,12 +46,12 @@ function sceneBg(){
   const x=bg.getContext('2d'),z=ZONES[zone()],r=rockc.getContext('2d'),px=(c,i,j)=>{x.fillStyle=c;x.fillRect(i,j,1,1)};
   x.fillStyle=z.c[2];x.fillRect(0,0,SW,SH);
   noise.forEach((n,i)=>{const a=i%SW,b=i/SW|0;if(n<.18)px('#0003',a,b);else if(n>.985)px(z.c[1],a,b);else if(n>.93)px('#fff1',a,b)});
-  for(let y=24;y<SH;y+=16){x.fillStyle='#0002';x.fillRect(0,y,SW,1)}
+  for(let y=24;y<SH;y+=14){x.fillStyle='#0002';x.fillRect(0,y,SW,1)}
   x.fillStyle='#0006';x.fillRect(0,0,SW,SH);
   x.fillStyle=z.c[0];x.fillRect(0,0,SW,10);x.fillStyle=z.c[1]+'33';x.fillRect(0,0,SW,10);
   x.fillStyle=z.c[1];x.fillRect(0,9,SW,1);
-  x.fillStyle=z.c[0];x.fillRect(68,10,8,7);x.fillRect(52,16,40,SH-20);
-  LANES.forEach(l=>{x.fillStyle=z.c[0];x.fillRect(l[0],l[1],48,28);x.fillStyle='#ffffff18';x.fillRect(l[0],l[1]+27,48,1)});
+  x.fillStyle=z.c[0];x.fillRect(68,10,8,7);x.fillRect(52,16,40,92);
+  LANES.forEach(l=>{x.fillStyle=z.c[0];x.fillRect(l[0],l[1],48,12);x.fillStyle='#ffffff18';x.fillRect(l[0],l[1]+11,48,1)});
   r.clearRect(0,0,24,24);
   for(let j=0;j<24;j++)for(let i=0;i<24;i++){
     const k=j*24+i,n=rn[k],d=((i-11.5)/10)**2+((j-12.5)/9)**2;if(d>1+n*.12)continue;
@@ -61,29 +61,29 @@ function sceneBg(){
 }
 function sceneTap(){
   shake=2.5;
-  for(let i=0;i<5;i++)chips.push({x:72,y:76,vx:Math.random()*2-1,vy:-Math.random()*1.6-.4,l:22});
+  for(let i=0;i<5;i++)chips.push({x:72,y:58,vx:Math.random()*2-1,vy:-Math.random()*1.6-.4,l:22});
 }
 function sceneFrame(ms){
-  const t=ms/1e3,zn=zone(),z=ZONES[zn],L=[[72,78,34],[72,6,26]];
+  const t=ms/1e3,zn=zone(),z=ZONES[zn],L=[[72,60,34],[72,6,26]];
   sx.drawImage(bg,0,0);
-  if(zn===2){sx.fillStyle='rgba(255,122,61,'+(.5+.3*Math.sin(t*2))+')';sx.fillRect(52,SH-12,40,4)}
+  if(zn===2){sx.fillStyle='rgba(255,122,61,'+(.5+.3*Math.sin(t*2))+')';sx.fillRect(52,104,40,4)}
   HEROES.forEach((h,i)=>{
     const u=own(h.id),l=LANES[i];if(!l)return;
     sx.globalAlpha=u?1:.55;
-    for(let k=0;k<(u?Math.min(u,2):1);k++){
+    for(let k=0;k<(u?Math.min(u,3):1);k++){
       const p=(t*(.5+i*.06+k*.09)+k*.4)%2,f=p<1?p:2-p,dir=p<1||!u;
-      const px=Math.round((u?l[0]+f*24:l[0]+12)*2)/2,py=l[1]-2-(u&&Math.sin(t*8+k)>0?1:0);
+      const px=u?l[0]+1+f*28:l[0]+15,py=l[1]-10-(u&&Math.sin(t*8+k)>0?1:0);
       const fr=u?(t*6+k|0)%2:0,c=chibi[h.id];
-      sx.save();sx.translate(px+(dir?0:24),py);sx.scale(dir?1:-1,1);
-      if(c.complete&&c.naturalWidth){sx.drawImage(c,fr*48,0,48,60,0,0,24,30)}
-      else sx.drawImage(sprites[h.id][fr],6,16,12,14);
+      sx.save();sx.translate(px+(dir?0:18),py);sx.scale(dir?1:-1,1);
+      if(c.complete&&c.naturalWidth){sx.imageSmoothingEnabled=true;sx.imageSmoothingQuality='high';sx.drawImage(c,fr*144,0,144,176,0,0,18,22)}
+      else sx.drawImage(sprites[h.id][fr],3,8,12,14);
       sx.restore();
-      if(u)L.push([px+12,py+16,22]);
+      if(u)L.push([px+9,py+11,18]);
     }
     sx.globalAlpha=1;
     const qx=l[0]+(i<4?1:44),fl=Math.sin(t*9+i);
-    sx.fillStyle=fl>-.3?'#ffd27a':z.c[1];sx.fillRect(qx,l[1]+10,2,3);
-    L.push([qx+1,l[1]+11,26+3*fl]);
+    sx.fillStyle=fl>-.3?'#ffd27a':z.c[1];sx.fillRect(qx,l[1]+4,2,3);
+    L.push([qx+1,l[1]+5,26+3*fl]);
   });
   parts.forEach(p=>{
     p.y+=DRIFT[zn%6]*p.v;p.x+=Math.sin(t+p.s)*.05;if(p.y<0)p.y=SH;if(p.y>SH)p.y=0;
@@ -92,11 +92,11 @@ function sceneFrame(ms){
   sx.globalAlpha=1;
   const o=shake>.1?(Math.random()*2-1)*shake:0;shake*=.8;
   if(Date.now()<overUntil){
-    const g=sx.createRadialGradient(72,78,2,72,78,28);g.addColorStop(0,z.c[1]+'bb');g.addColorStop(1,z.c[1]+'00');
-    sx.fillStyle=g;sx.fillRect(40,48,64,60);
+    const g=sx.createRadialGradient(72,60,2,72,60,28);g.addColorStop(0,z.c[1]+'bb');g.addColorStop(1,z.c[1]+'00');
+    sx.fillStyle=g;sx.fillRect(40,30,64,60);
   }
-  sx.fillStyle='#0006';sx.fillRect(62,90,20,2);
-  sx.drawImage(rockc,60+o,66+o);
+  sx.fillStyle='#0006';sx.fillRect(62,72,20,2);
+  sx.drawImage(rockc,60+o,48+o);
   chips=chips.filter(c=>c.l>0);
   sx.fillStyle=z.c[1];
   chips.forEach(c=>{c.x+=c.vx;c.y+=c.vy;c.vy+=.15;c.l--;sx.fillRect(c.x|0,c.y|0,1,1)});

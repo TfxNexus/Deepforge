@@ -2,9 +2,9 @@
 
 AI-generated portraits, made with PixAI (model: Tsubaki 3.5). Seed not recorded.
 
-All eight heroes have three files in `art/`: `<id>-face.webp` (card, 288x336), `<id>.webp` (full view) and `<id>-chibi.webp` (mine sprite, two 48x60 walk frames).
+All eight heroes have three files in `art/`: `<id>-face.webp` (card, 288x336), `<id>.webp` (full view) and `<id>-chibi.webp` (mine sprite, two 144x176 walk frames).
 
-Chibis are original pixel art, 48x60 per frame, drawn at 2x in the 144x142 scene. The portraits are not used to make them.
+Chibis are composites: the head is cut from the portrait (rembg, `isnet-anime`) and set on a small flat-drawn body.
 
 Before adding more, confirm the model's usage terms on its PixAI page.
 
