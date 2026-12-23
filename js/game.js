@@ -183,7 +183,7 @@ STARS.forEach(s=>{
 
 // ---------- per-frame UI ----------
 function ui(){
-  const zn=zone(),z=ZONES[zn],nx=ZONES[zn+1];
+  const zn=zone(),z=ZONES[zn],nx=ZONES[zn+1],income=steadyCps(),wait=c=>{const t=eta(c,S.ore,income);return t?'<small class="eta">in '+t+'</small>':''};
   $('#zone').textContent=z.n+' x'+fmt(zmult());
   $('#ore').textContent=fmt(S.ore)+' ore';
   $('#rate').textContent=fmt(cps())+'/s · '+fmt(tap())+' per tap';
@@ -194,7 +194,7 @@ function ui(){
     const d=$('#h-'+h.id),u=own(h.id),n=qty(h),c=costN(h,n),m=MS.find(k=>k>u);
     d.hidden=!(u||S.all>=h.b*.5);
     d.querySelector('.st').textContent='Lv '+u+(m?' · x2 at '+m:'')+' · '+fmt(heroRate(h))+'/s';
-    const b=d.querySelector('button'),label='Buy '+n+'<br>'+fmt(c);
+    const b=d.querySelector('button'),label='Buy '+n+'<br>'+fmt(c)+wait(c);
     if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label} // only redraw on change, so a tap isn't lost
     b.disabled=S.ore<c;
   });
@@ -202,11 +202,13 @@ function ui(){
   let shown=0;
   FORGE.forEach(f=>{
     const d=$('#f-'+f.id);d.hidden=!!S.forge[f.id]||S.all<f.b*.3;if(!d.hidden)shown++;
-    const b=d.querySelector('button');b.textContent=fmt(f.b);b.disabled=S.ore<f.b;
+    const b=d.querySelector('button'),label=fmt(f.b)+wait(f.b);
+    if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label}
+    b.disabled=S.ore<f.b;
   });
   $('#fe').textContent=shown?'':'Nothing to forge yet. Keep mining.';
   const g=gain();
-  $('#ai').textContent='Starlight: '+fmt(S.sp)+' to spend ('+fmt(S.sl)+' earned, +'+fmt(S.sl*TUNE.starBonus*100)+'% to everything)\nAscensions: '+S.asc+'\nOre this run: '+fmt(S.run)+'\nNext Starlight at '+fmt(oreForStars(g+1))+' ore'+(g?'':'\nFirst Ascension needs '+fmt(oreForStars(1))+' ore this run');
+  $('#ai').textContent='Starlight: '+fmt(S.sp)+' to spend ('+fmt(S.sl)+' earned, +'+fmt(S.sl*TUNE.starBonus*100)+'% to everything)\nAscensions: '+S.asc+'\nOre this run: '+fmt(S.run)+'\nNext Starlight at '+fmt(oreForStars(g+1))+' ore'+(income>0?' (in '+eta(oreForStars(g+1),S.run,income)+')':'')+(g?'':'\nFirst Ascension needs '+fmt(oreForStars(1))+' ore this run');
   const a=$('#asc');a.textContent='Ascend +'+fmt(g);a.disabled=g<1;
   STARS.forEach(s=>{
     const d=$('#s-'+s.id),l=lv(s.id),b=d.querySelector('button');

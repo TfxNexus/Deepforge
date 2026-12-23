@@ -1,10 +1,11 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v28)._
+_Last reviewed: 2026-12-23 (cache v29)._
 
-## Verified (v28)
-- `node --test`: 24 tests pass.
-- Tutorial: finished, skipped and replayed in headless Chromium at 360 and 1366 px; the bubble never covered its target.
+## Verified (v29)
+- `node --test`: 25 tests pass.
+- Time to afford (v29): shown, updating and hidden when affordable, in headless Chromium at 360 px.
+- Tutorial (v28): finished, skipped and replayed in headless Chromium at 360 and 1366 px; the bubble never covered its target.
 - Headless Chromium (v27): all tabs at 320, 360, 768, 1100, 1366 and 1920 px wide with no script errors or sideways scrolling; offline reload works.
 - The guardian strip takes no layout space on desktop or phone sizes; win, loss, reset mid-fight and old saves behave.
 - Music is off by default, starts after a tap, and goes silent on mute, volume 0 and toggle off.
@@ -16,7 +17,7 @@ _Last reviewed: 2026-12-23 (cache v28)._
 - M6: walk frames.
 
 ## Not tested
-v28 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
+v29 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
 
 ## Known issues
 1. **Saves made before v26** keep everything but earn more slowly, and next hero levels cost more.
@@ -27,12 +28,13 @@ v28 on a real phone or with real Firebase. The new icons have not been seen inst
 6. The leaderboard can be cheated (D-005/D-007).
 
 ## Next up
-M17: time to afford.
+M18: help book.
 
 ## Session log
 
 | Date | What happened |
 |---|---|
+| 2026-12-23 | Time to afford (M17), v29. |
 | 2026-12-23 | New roadmap; icons (M15) and Brindle's guide (M16), v28. |
 | 2026-12-23 | Audit and bug fixes (v27), all documents updated. |
 | 2026-12-23 | Slower, more idle pacing (M5) and zone guardians (M14), v26. |

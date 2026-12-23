@@ -68,6 +68,13 @@ const guardHit=(f,damage,now)=>{if(now>f.end)return 'lose';f.hp=Math.max(0,f.hp-
 // Which of two saves is further ahead (positive = a). Cores come first, because Transcend sets Starlight back to 0.
 const cmpSave=(a,b)=>(a.cores||0)-(b.cores||0)||(a.sl||0)-(b.sl||0)||(a.all||0)-(b.all||0);
 
+// "how long until I can pay": '' when already affordable or nothing is coming in. Crew income only, without Rally or taps.
+const eta=(cost,have,rate)=>{
+  if(have>=cost||!(rate>0))return '';
+  const s=Math.ceil((cost-have)/rate),m=Math.ceil(s/60),h=Math.floor(m/60),d=Math.floor(h/24);
+  return s<60?s+'s':m<60?m+'m':h<24?h+'h '+m%60+'m':d<100?d+'d '+h%24+'h':'99d+';
+};
+
 // costs and rewards
 const disc=()=>Math.max(.2,1-.03*lv('s2')-relA('cost'));
 const costN=(h,n)=>Math.ceil(h.b*TUNE.growth**own(h.id)*((TUNE.growth**n-1)/(TUNE.growth-1))*disc());

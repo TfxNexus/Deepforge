@@ -206,3 +206,10 @@ test('every guide step can be finished, and every tip has its own id',()=>{
     const tab=s.tab||s.open;if(tab)assert.ok(read('index.html').includes('data-t="'+tab+'"'),tab);
   }
 });
+
+test('time to afford: rounds up, and is empty when affordable or nothing comes in',()=>{
+  const {eta}=engine();
+  assert.equal(eta(100,100,5),'');assert.equal(eta(100,0,0),'');
+  assert.equal(eta(100,41,1),'59s');assert.equal(eta(61,0,1),'2m');
+  assert.equal(eta(3600,0,1),'1h 0m');assert.equal(eta(90000,0,1),'1d 1h');assert.equal(eta(1e30,0,1),'99d+');
+});

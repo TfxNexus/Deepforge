@@ -8,5 +8,5 @@ module.exports=function engine(random){
     S=fresh();
     ({get S(){return S},set S(v){S=v},set overUntil(v){overUntil=v},set rallyUntil(v){rallyUntil=v},
       ZONES,HEROES,STORIES,STORY_AT,bestLv,noteLevels,FORGE,STARS,TSHOP,RELICS,ACH,TUNE,MS,fresh,loadSave,lv,tl,own,earn,zone,zmult,relA,relChance,achBonus,coreMul,coreGain,coreCost,
-      smul,fmul,GUIDE_STEPS,GUIDE_TIPS,cmpSave,guardNext,guardFight,guardHit,zoneAt,steadyCps,rockHit,rockMult,rollRock,rockAvg,ms,heroRate,cps,tap,offlineGain,offlineCap,offlineRate,disc,costN,maxN,gain,oreForStars,starCost,veinDelay,rollRelic})`,ctx);
+      smul,fmul,GUIDE_STEPS,GUIDE_TIPS,eta,cmpSave,guardNext,guardFight,guardHit,zoneAt,steadyCps,rockHit,rockMult,rollRock,rockAvg,ms,heroRate,cps,tap,offlineGain,offlineCap,offlineRate,disc,costN,maxN,gain,oreForStars,starCost,veinDelay,rollRelic})`,ctx);
 };

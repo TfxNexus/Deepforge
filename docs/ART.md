@@ -33,6 +33,8 @@ Negative: `pixel art, realistic, 3d, bad hands, extra fingers, text, watermark`
 ## The guide
 Brindle's guide uses `art/brindle-face.webp`. A dedicated pose could replace it in `js/guide.js`.
 
+What to generate next is in `ART_REQUESTS.md`.
+
 ## Adding a hero
 Add all three images to `art/`, set `art:true` on the hero in `js/data.js`, add the files to `sw.js` and bump the version.
 For the next one, keep the style lines and change only hair, outfit colour and prop.

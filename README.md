@@ -11,6 +11,7 @@ Hire a crew of eight anime miners, let them dig while you are away, plan your up
 - **Zones:** six handcrafted, then new ones generated forever. Each new zone has an optional 30 second guardian fight for a relic.
 - **Progression:** Forge upgrades, Ascension (Starlight) and Transcend (Cores), 12 relics, 18 awards (+2% each), 3 daily quests and a daily crate.
 - **Abilities:** Overcharge, Crew Rally, Dynamite and Vein Finder (keys 1-4), plus lucky veins.
+- **Planning:** buttons show how long until you can afford them.
 - **Idle friendly:** offline earnings at 75% or more, for up to 8 hours (longer with Time Dilation), with a welcome back window.
 - **Sound:** effects, plus optional music and ambience for each zone (off by default).
 - **Online (optional):** accounts, cloud saves and a live leaderboard on the Firebase free plan.

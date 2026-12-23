@@ -2,6 +2,9 @@
 
 History before these docs were added is in `git log`.
 
+## Time to afford (cache v29)
+- Hero and Forge buttons, and the Ascend card, show how long your crew needs before you can pay. Taps and Crew Rally are not counted.
+
 ## Guide, icon and new roadmap (cache v28)
 - Brindle's tutorial for new players, one-off tips, and Settings controls to turn tips off or replay.
 - New app icons, including a browser tab icon, and a page description.
