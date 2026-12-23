@@ -86,6 +86,36 @@ $('#heroes').addEventListener('click',e=>{
   $$('#heroes [data-m]').forEach(x=>x.classList.toggle('on',x===b));
 });
 
+// ---------- hiring, with hold to repeat ----------
+const HOLD_WAIT=400,HOLD_EVERY=110,HOLD_SLOP=12; // ms before repeating, ms between hires, px of finger wobble allowed
+let held=null,swallow=false; // the hold in progress; swallow = skip the click that follows a repeat
+function hire(h){
+  const n=qty(h),c=costN(h,n);if(S.ore<c)return false;
+  S.ore-=c;S.own[h.id]=own(h.id)+n;S.bought=(S.bought||0)+n;return true;
+}
+function stopHold(){if(held){clearTimeout(held.timer);held=null}}
+function holdToHire(b,h){
+  b.title='Hold to keep hiring';
+  b.addEventListener('pointerdown',e=>{
+    stopHold();swallow=false;if(e.button!==0||b.disabled)return;
+    const me=held={id:e.pointerId,x:e.clientX,y:e.clientY};
+    const again=()=>{
+      if(held!==me)return;
+      if(!hire(h)){stopHold();return}
+      swallow=true;beep(520,.08,'triangle',.05,1.6);ui();me.timer=setTimeout(again,HOLD_EVERY);
+    };
+    me.timer=setTimeout(again,HOLD_WAIT);
+  });
+  b.addEventListener('contextmenu',e=>e.preventDefault()); // a long press must not open the browser menu
+  b.addEventListener('click',e=>{const skip=swallow&&e.detail>0;swallow=false;if(!skip)hire(h)}); // detail 0 = keyboard
+}
+// the button can turn disabled mid-hold, so the ways of letting go are watched on the whole window
+for(const type of ['pointerup','pointercancel'])addEventListener(type,e=>{if(held&&e.pointerId===held.id)stopHold()});
+addEventListener('pointermove',e=>{if(held&&e.pointerId===held.id&&Math.hypot(e.clientX-held.x,e.clientY-held.y)>HOLD_SLOP)stopHold()});
+for(const type of ['scroll','wheel','keydown'])addEventListener(type,stopHold,{capture:true,passive:true});
+addEventListener('blur',stopHold); // the window itself losing focus
+document.addEventListener('visibilitychange',stopHold);
+
 // ---------- hero art ----------
 function showArt(h){const d=$('#artview'),i=d.querySelector('img');i.src='art/'+h.id+'.webp';i.alt=h.n;d.showModal()}
 $('#artview').onclick=()=>$('#artview').close();
@@ -99,7 +129,7 @@ HEROES.forEach(h=>{
     b.onclick=()=>showArt(h);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showArt(h)}};
     d.querySelector('canvas').replaceWith(b);
   }else avatar(d.querySelector('canvas'),h.c,h.id);
-  d.querySelector('button').onclick=()=>{const n=qty(h),c=costN(h,n);if(S.ore>=c){S.ore-=c;S.own[h.id]=own(h.id)+n;S.bought=(S.bought||0)+n}};
+  holdToHire(d.querySelector('button'),h);
   $('#hl').appendChild(d);
 });
 FORGE.forEach(f=>{
@@ -128,7 +158,9 @@ function ui(){
     const d=$('#h-'+h.id),u=own(h.id),n=qty(h),c=costN(h,n),m=MS.find(k=>k>u);
     d.hidden=!(u||S.all>=h.b*.5);
     d.querySelector('.st').textContent='Lv '+u+(m?' · x2 at '+m:'')+' · '+fmt(heroRate(h))+'/s';
-    const b=d.querySelector('button');b.innerHTML='Buy '+n+'<br>'+fmt(c);b.disabled=S.ore<c;
+    const b=d.querySelector('button'),label='Buy '+n+'<br>'+fmt(c);
+    if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label} // only redraw on change, so a tap isn't lost
+    b.disabled=S.ore<c;
   });
   let shown=0;
   FORGE.forEach(f=>{

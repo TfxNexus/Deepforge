@@ -2,6 +2,10 @@
 
 History before these docs were added is in `git log`.
 
+## Hold to hire (cache v22)
+- Holding a hero's Buy button keeps hiring until you let go, scroll or run out of ore.
+- Buy buttons only redraw when their label changes, so quick taps are not lost.
+
 ## Welcome back (cache v21)
 - After a minute or more away, a window shows how long you were gone and the ore your crew earned. Shorter gaps still get a one-line message.
 
