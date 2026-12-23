@@ -25,7 +25,7 @@ new MutationObserver(()=>{
   if(t.startsWith('Award'))chime([660,880,1320]);
   else if(t.startsWith('Ascended'))chime([440,660,880,1320]);
   else if(t.startsWith('Lucky')||t.startsWith('Daily'))chime([880,1175]);
-  else if(t.startsWith('Rock'))chime([196,392,784]);
+  else if(t.includes('shattered!'))chime([196,392,784]);
   else if(t.startsWith('Entered'))beep(110,.5,'sawtooth',.06,2.5);
 }).observe($('#toast'),{childList:true,characterData:true,subtree:true});
 

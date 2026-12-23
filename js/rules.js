@@ -9,9 +9,14 @@ const lv=id=>S.st[id]||0,own=id=>S.own[id]||0;
 const tl=id=>(S.tst&&S.tst[id])||0;
 const earn=x=>{S.ore+=x;S.run+=x;S.all+=x};
 // The boulder wears down with each hit. When it shatters it pays a bonus worth rockPay taps and starts again.
+// S.kind is the rock on the ledge now: '' (plain) or a key of TUNE.rare.
+const rockMult=kind=>TUNE.rare[kind]?TUNE.rare[kind].mult:1;
+const rollRock=()=>{let x=Math.random();for(const [kind,r] of Object.entries(TUNE.rare)){if(x<r.odds)return kind;x-=r.odds}return ''};
+const rockAvg=()=>Object.values(TUNE.rare).reduce((a,r)=>a+r.odds*(r.mult-1),1); // average payout, in plain rocks
 const rockHit=()=>{
   S.rock=(S.rock||0)+1;if(S.rock<TUNE.rockHits)return 0;
-  S.rock=0;S.broken=(S.broken||0)+1;const g=tap()*TUNE.rockPay;earn(g);return g;
+  S.rock=0;S.broken=(S.broken||0)+1;if(TUNE.rare[S.kind])S.rare=(S.rare||0)+1;
+  const g=tap()*TUNE.rockPay*rockMult(S.kind);earn(g);S.kind=rollRock();return g;
 };
 const zone=()=>{const L=ZONES.length-1,a=ZONES[L].at;return S.run<a?ZONES.reduce((x,z,i)=>S.run>=z.at?i:x,0):L+Math.floor(Math.log(S.run/a)/Math.log(100)+1e-9)};
 const zmult=()=>1+(ZONES[zone()].m-1)*(1+.2*lv('s6')+.1*tl('t5'));

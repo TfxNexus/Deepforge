@@ -21,7 +21,9 @@ function genZone(i,t){
 const ZONES=new Proxy(BASE_ZONES,{get(t,p,r){return typeof p==='string'&&/^\d+$/.test(p)&&+p>=t.length?genZone(+p,t):Reflect.get(t,p,r)}});
 
 // Tuning knobs. Change these first when the game feels too fast or too slow (run tools/sim.js to check pacing).
-const TUNE={rate:.05,starAt:5e7,starBonus:.1,coreAt:20000,corePow:.5,rockHits:100,rockPay:25};
+const TUNE={rate:.05,starAt:5e7,starBonus:.1,coreAt:20000,corePow:.5,rockHits:100,rockPay:25,
+  // rare boulders: odds = chance that a new rock is this kind, mult = how much more it pays than a plain one
+  rare:{gold:{odds:.08,mult:4},gem:{odds:.02,mult:10}}};
 // Hero milestones: owning this many doubles that hero's output.
 const MS=[10,25,50,100,150,200,250,300,400,500,600,700,800,900,1000];
 

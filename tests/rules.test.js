@@ -66,6 +66,18 @@ test('the boulder shatters on the last hit, pays once and starts over',()=>{
   assert.equal(E.S.rock,0);assert.equal(E.S.broken,1);assert.equal(E.S.ore,pay);
 });
 
+test('a rare boulder pays its multiple once, then a new rock is rolled',()=>{
+  for(const [roll,next] of [[0,'gold'],[.0799,'gold'],[.0801,'gem'],[.0999,'gem'],[.1001,''],[.99,'']]){
+    const E=engine(()=>roll);assert.equal(E.rollRock(),next,'roll '+roll);
+  }
+  const E=engine(()=>.99),n=E.TUNE.rockHits,plain=E.tap()*E.TUNE.rockPay;
+  E.S.kind='gem';E.S.rock=n-1;
+  assert.equal(E.rockHit(),plain*E.TUNE.rare.gem.mult);
+  assert.equal(E.S.kind,'');assert.equal(E.S.rare,1);
+  E.S.kind='something-old';assert.equal(E.rockMult(E.S.kind),1); // an unknown kind in a save is just a plain rock
+  assert.ok(Math.abs(E.rockAvg()-(1+.08*3+.02*9))<1e-12);
+});
+
 test('offline gains are capped at 8 hours plus Time Dilation',()=>{
   const E=engine();E.S.own={moss:5};
   assert.equal(E.offlineGain(1e9),E.offlineGain(8*3600));

@@ -2,6 +2,10 @@
 
 History before these docs were added is in `git log`.
 
+## Rare boulders (cache v23)
+- A new rock is sometimes a gold rock (8%, pays 4x) or a gem rock (2%, pays 10x), each with its own look.
+- Records show how many rare rocks you have broken.
+
 ## Hold to hire (cache v22)
 - Holding a hero's Buy button keeps hiring until you let go, scroll or run out of ore.
 - Buy buttons only redraw when their label changes, so quick taps are not lost.

@@ -4,6 +4,7 @@ const $=s=>$$(s)[0],$$=s=>document.querySelectorAll(s),K='deepforge-v1';
 let S;
 try{S=loadSave(localStorage.getItem(K))}
 catch(e){localStorage.setItem(K+'-broken',localStorage.getItem(K));S=fresh();setTimeout(()=>toast('Your save could not be read. A copy was kept.'),500)}
+const ROCK_NAMES={gold:'Gold rock',gem:'Gem rock'};
 let mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0,rallyUntil=0;
 
 // ---------- helpers ----------
@@ -61,7 +62,11 @@ $('#scene').addEventListener('pointerdown',e=>{
   if(e.target.id==='vein')return;
   let t=tap();const crit=Math.random()<.05;if(crit)t*=5;
   earn(t);S.taps++;pop(e,'+'+fmt(t)+(crit?'!':''));sceneTap();
-  const bonus=rockHit();if(bonus){sceneShatter();toast('Rock shattered! +'+fmt(bonus)+' ore')}
+  const broke=S.kind,bonus=rockHit();
+  if(bonus){
+    sceneShatter(broke);toast((ROCK_NAMES[broke]||'Rock')+' shattered! +'+fmt(bonus)+' ore');
+    if(ROCK_NAMES[S.kind])banner(ROCK_NAMES[S.kind]+'!'); // announce the new rock
+  }
 });
 $('#vein').onclick=()=>{
   const g=Math.max(cps()*60,tap()*30);earn(g);S.veins=(S.veins||0)+1;if(Math.random()<relChance())rollRelic();$('#vein').hidden=true;veinAt=Date.now()+veinDelay();toast('Lucky vein! +'+fmt(g)+' ore');

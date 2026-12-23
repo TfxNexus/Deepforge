@@ -7,7 +7,7 @@ const rn=Array.from({length:4096},Math.random),R4=i=>rn[((i%4096)+4096)%4096];
 const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
 const DRIFT=[.16,-.12,-.56,0,-.08,-.28];
 const parts=Array.from({length:70},()=>({x:Math.random()*SW,y:Math.random()*SH,s:Math.random()*6.28,v:.4+Math.random()}));
-let sx,fx,fb,bg,rockc,cracks=[],shake=0,flash=0,chips=[],bgQueued=false;const sprites={},chibi={},smallArt=new Map();
+let sx,fx,fb,bg,rockc,rockKind='',cracks=[],shake=0,flash=0,chips=[],bgQueued=false;const sprites={},chibi={},smallArt=new Map();
 
 const HAIR=['#ff8a4c','#7ed0a0','#f6d365','#5b6ee1','#ff6f9c','#a9e4ff','#d9534f','#c9a7ff'],EYE=['#2e9e6b','#8a5a2b','#3b82f6','#f2a900','#7c3aed','#e0487a','#2bb3b3','#d6336c'];
 const mix=(c,m,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-t)+m*t).toString(16).padStart(2,'0')).join('');
@@ -206,9 +206,16 @@ function room(x,l,i,z,tun){
   crystal(x,at(22,false),b+115,z.c[1],-1);
   lantern(x,left?a+156:a+54,b+14);
 }
+// Rare rocks have their own colours in every zone, so they can't be mistaken for a plain one.
+const RARE_LOOK={
+  gold:{stone:'#d99a2b',accent:'#ffe566',gems:['#ffe566','#ffd23a','#fff3a8']},
+  gem:{stone:'#3b2d6e',accent:'#ff8fd0',gems:['#ff5f98','#4fd6ff','#7dea7a','#c58bff']}
+};
+const rockLook=(z,kind)=>RARE_LOOK[kind]||{stone:mix2(z.c[2],'#2a2438',.34),accent:z.c[1],gems:[z.c[1]]};
 // A heavy boulder: many lit facets, crevices, ore seams and crystals.
 function boulder(z){
-  const x=rockc.getContext('2d'),W=ROCKW,H=ROCKH,cx=63.5,cy=62,base=mix2(z.c[2],'#2a2438',.34);
+  rockKind=S.kind||'';const look=rockLook(z,rockKind),gem=n=>look.gems[n%look.gems.length];
+  const x=rockc.getContext('2d'),W=ROCKW,H=ROCKH,cx=63.5,cy=62,base=look.stone;
   const dk='#160c26',ramp=[mix2(base,dk,.8),mix2(base,dk,.64),mix2(base,dk,.48),mix2(base,dk,.3),mix2(base,dk,.13),base,mix2(base,'#fff2dc',.2),mix2(base,'#fff2dc',.4),mix2(base,'#fff2dc',.66)];
   const inside=(i,j)=>{const u=(i-cx)/60,v=(j-cy)/(j>cy?47:56),an=Math.atan2(v,u);return Math.hypot(u,v)<.91+.06*Math.sin(an*5+1)+.04*Math.sin(an*9+2)+.025*Math.sin(an*17)};
   // facet seeds on a jittered grid; each gets its own tilt on a dome
@@ -249,31 +256,39 @@ function boulder(z){
     else{rect(x,ramp[0],i,j,3,2);rect(x,ramp[0],i+1,j-1);rect(x,ramp[6],i,j+2,3,1)}
   }
   // glittering ore seams
-  const ore=shades(z.c[1]);
+  
   [[20,58,1,.45],[62,34,1,.8],[50,88,1,-.25],[84,66,1,.5]].forEach(([a,b,dx,dy],n)=>{
-    let p=a,q=b;
+    let p=a,q=b;const ore=shades(gem(n));
     for(let t=0;t<20;t++){
       p+=dx;q+=dy+(R4(n*31+t)-.5)*1.6;const i=p|0,j=q|0;if(!inside(i,j+3))break;
       rect(x,ramp[0],i,j-1,1,4);rect(x,ore[2],i,j,1,2);rect(x,ore[t%6<2?4:3],i,j);
     }
   });
   // warm rim of light from the ore below
-  for(let j=60;j<H;j++)for(let i=40;i<W;i++)if(inside(i,j)&&inside(i+1,j+1)&&!inside(i+3,j+3)&&BAYER[(j%4)*4+i%4]<.6)rect(x,mix2(z.c[1],base,.4),i,j);
+  for(let j=60;j<H;j++)for(let i=40;i<W;i++)if(inside(i,j)&&inside(i+1,j+1)&&!inside(i+3,j+3)&&BAYER[(j%4)*4+i%4]<.6)rect(x,mix2(look.accent,base,.4),i,j);
   // crystal clusters pushing out of the rock
-  const c=z.c[1],socket=(a,b,w)=>{
+  const socket=(a,b,w)=>{
     for(let n=-w;n<=w;n+=5){
       const h=4+(R4(a+n*3)*5|0),q=b+3,p=a+n,pt=[[p-5,q],[p-2+(R4(n+b)*4|0),q-h],[p+5,q-1],[p+2,q+3]];
       poly(x,ramp[3],pt);poly(x,ramp[6],[pt[0],pt[1],[p,q]]);loop(x,OUT,pt);
     }
   };
-  for(const [p,q,r] of [[31,30,19],[96,29,14],[92,72,17],[39,82,13]]){ // crystal light spilling onto the rock
-    x.globalCompositeOperation='source-atop';x.globalAlpha=.16;dot(x,c,p,q,r);dot(x,c,p,q,r*.6|0);x.globalAlpha=1;x.globalCompositeOperation='source-over';
-  }
-  prism(x,22,45,-12,24,5,c);prism(x,32,42,0,30,6,c);prism(x,40,47,9,18,4,c);socket(31,45,12);
-  prism(x,92,40,3,20,4,c);prism(x,101,45,13,22,5,c);socket(96,43,9);
-  prism(x,82,86,-5,17,4,c);prism(x,93,85,7,26,6,c);prism(x,102,88,12,14,4,c);socket(92,87,12);
-  prism(x,33,94,-9,15,4,c);prism(x,42,95,2,20,5,c);socket(39,95,10);
-  prism(x,62,61,2,13,3,c);prism(x,68,62,7,9,3,c);socket(64,62,6);
+  [[31,30,19],[96,29,14],[92,72,17],[39,82,13]].forEach(([p,q,r],n)=>{ // crystal light spilling onto the rock
+    const c=gem(n);x.globalCompositeOperation='source-atop';x.globalAlpha=.16;dot(x,c,p,q,r);dot(x,c,p,q,r*.6|0);x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  });
+  // each row is a cluster of crystals [x, base, lean, length, width] and the rubble around its foot [x, base, width]
+  [[[[22,45,-12,24,5],[32,42,0,30,6],[40,47,9,18,4]],[31,45,12]],
+   [[[92,40,3,20,4],[101,45,13,22,5]],[96,43,9]],
+   [[[82,86,-5,17,4],[93,85,7,26,6],[102,88,12,14,4]],[92,87,12]],
+   [[[33,94,-9,15,4],[42,95,2,20,5]],[39,95,10]],
+   [[[62,61,2,13,3],[68,62,7,9,3]],[64,62,6]]
+  ].forEach(([crystals,foot],n)=>{
+    crystals.forEach(([a,b,lean,len,w],k)=>prism(x,a,b,lean,len,w,gem(n+k)));socket(...foot);
+  });
+  if(rockKind==='gem')[[60,24,-2,17,4,1],[16,70,-9,15,4,2],[110,66,9,14,3,0],[66,98,3,15,4,3]].forEach(([a,b,lean,len,w,n])=>{prism(x,a,b,lean,len,w,gem(n));socket(a,b,6)});
+  if(rockKind==='gold')[[56,28,6],[75,52,8],[20,66,7],[48,76,9],[108,70,5],[72,98,6],[80,24,4]].forEach(([a,b,r])=>{ // nuggets
+    const c=shades('#ffcf3a');dot(x,OUT,a,b,r+1);dot(x,c[1],a,b,r);dot(x,c[2],a-1,b-1,r-1);dot(x,c[3],a-2,b-2,r>>1);rect(x,'#fff',a-(r>>1)-1,b-(r>>1)-1,3,2);
+  });
   [[47,22],[24,66],[70,43],[104,66],[58,101]].forEach(([i,j])=>{rect(x,'#fff',i-1,j,4,1);rect(x,'#fff',i,j-1,2,3)});
   // crack paths, revealed as the rock is worn down (see sceneFrame)
   cracks=[[-1,-.8],[1,-.35],[-.75,.75],[.35,1],[.1,-1],[1,.55],[-1,.1]].map(([dx,dy],n)=>{
@@ -351,12 +366,14 @@ function sceneBg(){
   light(x,L);
   boulder(z);
 }
-function burst(n,power){
-  for(let i=0;i<n;i++)chips.push({x:288+Math.random()*40-20,y:364+Math.random()*30-15,vx:(Math.random()*8-4)*power,vy:(-Math.random()*6-1.6)*power,l:26+(Math.random()*16|0),s:3+(Math.random()*3|0),ore:Math.random()<.4});
+function burst(n,power,look=rockLook(ZONES[zone()],rockKind)){
+  for(let i=0;i<n;i++)chips.push({x:288+Math.random()*40-20,y:364+Math.random()*30-15,vx:(Math.random()*8-4)*power,vy:(-Math.random()*6-1.6)*power,l:26+(Math.random()*16|0),s:3+(Math.random()*3|0),
+    c:Math.random()<.4?look.gems[Math.random()*look.gems.length|0]:look.stone});
 }
 function sceneTap(){shake=9;burst(8,1)}
 function sceneBlast(){for(let i=0;i<5;i++)sceneTap();shake=24;flash=1}
-function sceneShatter(){burst(60,1.5);shake=22;flash=.6}
+// kind = the rock that broke; rare ones throw more pieces
+function sceneShatter(kind){burst(RARE_LOOK[kind]?110:60,RARE_LOOK[kind]?1.8:1.5,rockLook(ZONES[zone()],kind));shake=22;flash=.6}
 let lastDraw=0;
 function sceneFrame(ms){
   if(SET.battery&&ms-lastDraw<32){requestAnimationFrame(sceneFrame);return} // about 30 frames a second
@@ -397,8 +414,11 @@ function sceneFrame(ms){
     if(s>-.3){rect(x,z.c[1],p.x|0,p.y|0,2,2);if(s>.8){rect(x,z.c[1],(p.x|0)-2,p.y|0,6,2);rect(x,'#fff',p.x|0,p.y|0,2,2)}}
   });
   const o=SET.shake&&shake>1.2?Math.round((Math.random()*2-1)*shake):0;shake*=.8;
-  // a soft pulse around the rock
-  x.globalAlpha=.09+.04*Math.sin(t*2);dot(x,z.c[1],288,362,70);dot(x,z.c[1],288,362,54);x.globalAlpha=1;
+  if((S.kind||'')!==rockKind)boulder(z); // a new rock rolled, or a save was loaded
+  const look=rockLook(z,rockKind),rare=!!RARE_LOOK[rockKind];
+  // a soft pulse around the rock, stronger for a rare one
+  const halo=rockKind==='gem'?look.gems[Math.floor(t*1.5)%look.gems.length]:look.accent;
+  x.globalAlpha=(rare?.2:.09)+(rare?.08:.04)*Math.sin(t*(rare?4:2));dot(x,halo,288,362,rare?78:70);dot(x,halo,288,362,54);x.globalAlpha=1;
   if(Date.now()<overUntil)for(let i=0;i<28;i++){
     const an=i/28*6.283+t*3,r=72+(i%2)*7,px=288+Math.cos(an)*r|0,py=362+Math.sin(an)*r*.85|0,c=i%2?'#fff':z.c[1];
     rect(x,c,px-1,py-4,3,9);rect(x,c,px-4,py-1,9,3);
@@ -414,10 +434,14 @@ function sceneFrame(ms){
     const [a,b]=[[32,13],[113,23],[99,60],[44,76],[64,49]][Math.floor(t/3)%5],s=[2,4,7,4,2][gl],p=ROCKX+a+o,q=ROCKY+b+o;
     rect(x,'#fff',p-s,q,s*2+2,2);rect(x,'#fff',p,q-s,2,s*2+2);rect(x,'#fff',p-1,q-1,4,4);
   }
+  if(rare)for(let i=0;i<7;i++){ // twinkles drifting around a rare rock
+    const q=(t*.9+i*.37)%1,an=i*2.4+Math.floor(t*.9+i*.37),r=Math.sin(q*Math.PI)*5|0,p=288+Math.cos(an)*(48+i*4)|0,v=360+Math.sin(an)*(40+i*3)|0;
+    if(r){rect(x,look.gems[i%look.gems.length],p-r,v,r*2+2,2);rect(x,look.gems[i%look.gems.length],p,v-r,2,r*2+2);rect(x,'#fff',p,v,2,2)}
+  }
   chips=chips.filter(c=>c.l>0);
   chips.forEach(c=>{
     c.x+=c.vx;c.y+=c.vy;c.vy+=.6;c.l--;const a=c.x|0,b=c.y|0,n=c.s;
-    rect(x,OUT,a-1,b,n+2,n);rect(x,OUT,a,b-1,n,n+2);rect(x,c.ore?z.c[1]:z.c[2],a,b,n,n);rect(x,c.ore?'#fff':mix2(z.c[2],'#ffffff',.4),a,b,n-1,1);
+    rect(x,OUT,a-1,b,n+2,n);rect(x,OUT,a,b-1,n,n+2);rect(x,c.c,a,b,n,n);rect(x,mix2(c.c,'#ffffff',.55),a,b,n-1,1);
   });
   if(!SET.flash)flash=0;
   if(flash>.05){x.globalAlpha=Math.ceil(flash*4)/8;rect(x,'#fff',0,0,SW,SH);x.globalAlpha=1;flash*=.92}
