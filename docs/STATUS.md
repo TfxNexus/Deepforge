@@ -1,12 +1,13 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v24)._
+_Last reviewed: 2026-12-23 (cache v25)._
 
 ## Verified
-- `node --test`: 17 tests pass.
+- `node --test`: 18 tests pass.
 - Cache v20 in headless Chrome at 360, 390, 1100, 1366 and 1440 px wide: no script errors, no sideways scrolling; shatter, reload and offline load work.
 - Welcome back window (v21): checked with old timestamps and a simulated hidden tab in headless Chrome; not yet on a real phone.
 - Hold to hire (v22): checked with mouse, keyboard and emulated touch in headless Chrome; not yet on a real phone.
+- Music (v25): in headless Chromium it is off by default, starts after a tap, changes with each zone, and goes silent on mute, volume 0 and toggle off. Nobody has listened to it yet, and it is not tried on a real phone.
 - `node tools/sim.js`: 150 h with no overflow (seeds 1, 7, 99).
 - Headless Chromium: loads with no script errors at phone and desktop widths; old, damaged and new saves load.
 - Leaderboard auto listing, refresh and hide were checked with a stand-in for Firebase (cache v18).
@@ -27,6 +28,7 @@ M4 in `ROADMAP.md`: deploy and check on real devices.
 
 | Date | What happened |
 |---|---|
+| 2026-12-23 | Music and ambience, M13 (v25), plus small sound, settings and offline cache fixes. |
 | 2026-12-23 | Hero stories, M12 (v24). Story text is a first draft for the owner to edit. |
 | 2026-12-23 | Rare boulders, M11 (v23). |
 | 2026-12-23 | Hold to hire, M10 (v22). |

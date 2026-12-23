@@ -148,3 +148,14 @@ test('the classic scripts can share one global scope (no name is declared twice)
   const all=files.map(f=>read(f).replace(/^'use strict';/,'')).join('\n;\n');
   assert.doesNotThrow(()=>new vm.Script(all));
 });
+
+test('there is one song per handcrafted zone, and music is off by default',()=>{
+  const E=engine(),ctx=vm.createContext({SET:{},AC:null,document:{addEventListener(){}},addEventListener(){},setInterval(){}});
+  const songs=vm.runInContext(read('js/music.js').replace(/^'use strict';/,'')+';SONGS',ctx);
+  assert.equal(songs.length,E.ZONES.length);
+  for(const s of songs){
+    assert.equal(s.tune.length,16);
+    for(const n of s.tune)assert.ok(n===null||(Number.isInteger(n)&&n>=0));
+  }
+  assert.match(read('js/settings.js'),/music:false/);
+});

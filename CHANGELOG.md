@@ -2,6 +2,10 @@
 
 History before these docs were added is in `git log`.
 
+## Music and ambience (cache v25)
+- A quiet loop for each zone, made with WebAudio (no sound files). Turn it on under Settings, Sound. It is off by default and follows the mute button and volume.
+- Fixed: Transcend played no sound; volume 0 still played faintly; a damaged settings entry stopped the game; the offline cache could store error pages.
+
 ## Hero stories (cache v24)
 - Each hero has three short chapters in her picture view, opening at levels 25, 100 and 250. They stay open after Ascension.
 
@@ -43,7 +47,7 @@ History before these docs were added is in `git log`.
 - New 16-bit cave, boulder, UI frames, icons, fonts sizing and portraits.
 - Added a camp board that fills wide screens.
 
-## Unreleased
+## Art and docs (up to cache v16)
 
 ### Changed
 - PixAI sprites with walk and work animations for the other seven miners.

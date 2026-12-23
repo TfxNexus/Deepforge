@@ -4,7 +4,7 @@ const AC=window.AudioContext||window.webkitAudioContext;
 let muted=localStorage.getItem('df-mute')==='1',actx=null,readyAt=0,lastZ=zone(),lastTap=0;
 
 function beep(f,d,type,v,m){
-  if(muted||!AC)return;
+  if(muted||!AC||!SET.volume)return;
   actx=actx||new AC();if(actx.state==='suspended')actx.resume();
   const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
   o.type=type||'square';o.frequency.setValueAtTime(f,t);if(m)o.frequency.exponentialRampToValueAtTime(f*m,t+d);
@@ -23,7 +23,7 @@ document.addEventListener('click',e=>{
 new MutationObserver(()=>{
   const t=$('#toast').textContent;
   if(t.startsWith('Award'))chime([660,880,1320]);
-  else if(t.startsWith('Ascended'))chime([440,660,880,1320]);
+  else if(t.startsWith('Ascended')||t.startsWith('Transcended'))chime([440,660,880,1320]);
   else if(t.startsWith('Lucky')||t.startsWith('Daily'))chime([880,1175]);
   else if(t.includes('shattered!'))chime([196,392,784]);
   else if(t.startsWith('Entered'))beep(110,.5,'sawtooth',.06,2.5);

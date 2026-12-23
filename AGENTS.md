@@ -44,7 +44,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 
 ## 5. Gotchas
 
-1. **Script order matters.** Classic scripts share one global scope: `data, settings, rules, scene, achievements, layers, game, fx, camp, abilities, pwa`, then `cloud.js` as a module. Changing the order can break startup.
+1. **Script order matters.** Classic scripts share one global scope: `data, settings, rules, scene, achievements, layers, game, fx, music, camp, abilities, pwa`, then `cloud.js` as a module. Changing the order can break startup.
 2. A new file must be added to `index.html` **and** the file list in `sw.js`.
 3. A 9th hero needs a new tunnel in `LANES` (`js/scene.js`) and three images in `art/` (see `docs/ART.md`).
 4. Game formulas live in `js/rules.js`, with no screen code. The simulator and tests load that file, so don't copy formulas elsewhere.
