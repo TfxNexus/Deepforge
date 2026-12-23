@@ -3,12 +3,12 @@
 // at = lifetime ore needed to unlock, cd = cooldown in ms, use() returns false if it could not fire.
 const ABIL=[
   {id:'oc',n:'Overcharge',at:0,cd:()=>Math.max(2e4,6e4-4e3*lv('s7')),dur:()=>1e4+2e3*lv('s7'),
-    d:'Taps hit 10 times harder',until:()=>overUntil,
-    use(n){overUntil=n+this.dur();S.oc=(S.oc||0)+1;toast('Overcharge! Taps x10');beep(300,.4,'sawtooth',.06,3)}},
+    d:'Taps hit '+TUNE.overTap+' times harder',until:()=>overUntil,
+    use(n){overUntil=n+this.dur();S.oc=(S.oc||0)+1;toast('Overcharge! Taps x'+TUNE.overTap);beep(300,.4,'sawtooth',.06,3)}},
   {id:'rally',n:'Crew Rally',at:1e3,cd:()=>12e4,d:'Heroes work 3 times faster for 15s',until:()=>rallyUntil,dur:()=>15e3,
     use(n){rallyUntil=n+15e3;toast('Crew Rally! Heroes x3');[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.12,'square',.04),i*80))}},
   {id:'blast',n:'Dynamite',at:5e4,cd:()=>18e4,d:'Get 2 minutes of crew ore plus 20 taps at once',
-    use(){const g=steadyCps()*120+tap()*20;earn(g);sceneBlast();toast('Dynamite! +'+fmt(g)+' ore');beep(90,.6,'sawtooth',.1,.3)}},
+    use(){const g=steadyCps()*120+tap()*20;earn(g);sceneBlast();toast('Dynamite! +'+fmt(g)+' ore');strike(g);beep(90,.6,'sawtooth',.1,.3)}},
   {id:'vein',n:'Vein Finder',at:5e5,cd:()=>15e4,d:'Uncover a lucky vein right now',
     use(){if(!$('#vein').hidden){toast('A vein is already showing. Tap it!');return false}veinAt=0;toast('Vein Finder: tap the vein!');beep(880,.2,'triangle',.06,1.5)}}
 ];

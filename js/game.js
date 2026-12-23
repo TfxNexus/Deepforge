@@ -5,7 +5,7 @@ let S;
 try{S=loadSave(localStorage.getItem(K))}
 catch(e){localStorage.setItem(K+'-broken',localStorage.getItem(K));S=fresh();setTimeout(()=>toast('Your save could not be read. A copy was kept.'),500)}
 const ROCK_NAMES={gold:'Gold rock',gem:'Gem rock'};
-let mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0,rallyUntil=0;
+let fight=null,mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0,rallyUntil=0;
 
 // ---------- helpers ----------
 const SUF=['','k','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
@@ -57,11 +57,31 @@ function pop(e,txt){
   $('#scene').appendChild(p);setTimeout(()=>p.remove(),800);
 }
 
+// ---------- zone guardians ----------
+// The fight is not saved: leaving or reloading simply ends it, at no cost.
+function strike(damage){
+  if(!fight)return;
+  const result=guardHit(fight,damage,Date.now());if(!result)return;
+  const z=ZONES[fight.zone];fight=null;
+  if(result==='lose'){toast('The guardian held. Nothing lost, try again when ready.');return}
+  rollRelic();toast('Guardian beaten! '+$('#toast').textContent);sceneShatter('gem');banner(z.n+' is yours');save();
+}
+$('#gfight').onclick=()=>{if(!fight&&guardNext()){fight=guardFight(Date.now());drawGuard()}};
+function drawGuard(){
+  if(fight&&guardNext()!==fight.zone)fight=null; // the run was reset, or another save was loaded
+  const next=fight?fight.zone:guardNext(),box=$('#guard');box.hidden=!next;if(!next)return;
+  $('#gname').textContent='Guardian of '+ZONES[next].n;
+  $('#ginfo').textContent=fight?Math.max(0,Math.ceil((fight.end-Date.now())/1e3))+'s left':'Win a relic. Your crew does the fighting, so save Crew Rally or Dynamite for it.';
+  $('#ghp').parentElement.hidden=!fight;if(fight)$('#ghp').style.width=fight.hp/fight.max*100+'%';
+  const b=$('#gfight'),label=fight?'Fighting':'Fight ('+TUNE.guardSecs+'s)';
+  if(b.textContent!==label)b.textContent=label;b.disabled=!!fight;
+}
+
 // ---------- actions ----------
 $('#scene').addEventListener('pointerdown',e=>{
   if(e.target.id==='vein')return;
   let t=tap();const crit=Math.random()<.05;if(crit)t*=5;
-  earn(t);S.taps++;pop(e,'+'+fmt(t)+(crit?'!':''));sceneTap();
+  earn(t);S.taps++;pop(e,'+'+fmt(t)+(crit?'!':''));sceneTap();strike(t);
   const broke=S.kind,bonus=rockHit();
   if(bonus){
     sceneShatter(broke);toast((ROCK_NAMES[broke]||'Rock')+' shattered! +'+fmt(bonus)+' ore');
@@ -69,7 +89,7 @@ $('#scene').addEventListener('pointerdown',e=>{
   }
 });
 $('#vein').onclick=()=>{
-  const g=Math.max(cps()*60,tap()*30);earn(g);S.veins=(S.veins||0)+1;if(Math.random()<relChance())rollRelic();$('#vein').hidden=true;veinAt=Date.now()+veinDelay();toast('Lucky vein! +'+fmt(g)+' ore');
+  const g=Math.max(cps()*TUNE.veinSecs,tap()*30);earn(g);S.veins=(S.veins||0)+1;if(Math.random()<relChance())rollRelic();$('#vein').hidden=true;veinAt=Date.now()+veinDelay();toast('Lucky vein! +'+fmt(g)+' ore');
 };
 function ascend(){
   const g=gain();
@@ -198,13 +218,13 @@ function ui(){
 // ---------- main loop ----------
 function tick(){
   const n=Date.now();let dt=(n-S.t)/1e3;S.t=n;
-  if(dt>10){rallyUntil=0;cameBack(dt)}
-  else earn(cps()*dt);
+  if(dt>10){rallyUntil=0;fight=null;cameBack(dt)}
+  else{const g=cps()*dt;earn(g);strike(g)}
   const z=zone();if(z!==zi){applyZone(zi<0||z<zi);zi=z}
   const v=$('#vein');
   if(!v.hidden&&n>veinOff){v.hidden=true;veinAt=n+veinDelay()}
   else if(v.hidden&&n>=veinAt){v.style.left=(10+Math.random()*70)+'%';v.style.top=(10+Math.random()*60)+'%';v.hidden=false;veinOff=n+12e3}
-  ui();
+  drawGuard();ui();
 }
 sceneInit();
 veinAt=Date.now()+veinDelay();

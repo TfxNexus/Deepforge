@@ -2,6 +2,10 @@
 
 History before these docs were added is in `git log`.
 
+## Slower pacing and zone guardians (cache v26)
+- Much slower for active players, quicker to get going without tapping. Tapping, Overcharge, lucky veins and boulder bonuses are weaker; hero levels cost more; Starlight and zone bonuses are smaller; offline earnings are higher (75%).
+- Each new zone has an optional guardian: a 30 second fight won with your crew and a well-timed ability, for one relic. Losing costs nothing.
+
 ## Music and ambience (cache v25)
 - A quiet loop for each zone, made with WebAudio (no sound files). Turn it on under Settings, Sound. It is off by default and follows the mute button and volume.
 - Fixed: Transcend played no sound; volume 0 still played faintly; a damaged settings entry stopped the game; the offline cache could store error pages.

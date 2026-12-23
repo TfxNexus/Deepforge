@@ -3,11 +3,11 @@ const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),p
 const engine=require('../tools/engine');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 
-test('hero cost grows 15% per level, and buying ten costs the sum of ten buys',()=>{
+test('hero cost grows by TUNE.growth per level, and buying ten costs the sum of ten buys',()=>{
   const E=engine(),h=E.HEROES[0];
   assert.equal(E.costN(h,1),h.b);
   E.S.own[h.id]=10;
-  assert.equal(E.costN(h,1),Math.ceil(h.b*1.15**10));
+  assert.equal(E.costN(h,1),Math.ceil(h.b*E.TUNE.growth**10));
   const ten=E.costN(h,10);let sum=0;
   for(let i=0;i<10;i++){sum+=E.costN(h,1);E.S.own[h.id]++}
   assert.ok(Math.abs(ten-sum)<=10);
@@ -52,11 +52,11 @@ test('Cores need 20,000 Starlight for the first one',()=>{
 test('tap power counts the multipliers once (guards against the runaway economy)',()=>{
   const E=engine();
   const before=E.tap();
-  E.S.sl=1000;                                   // Starlight multiplies everything by 101
-  assert.ok(Math.abs(E.tap()/before-101)<1e-9);  // not by 101 squared
+  E.S.sl=1000;                                   // a big Starlight multiplier on everything
+  const x=1+E.TUNE.starBonus*1000;assert.ok(Math.abs(E.tap()/before-x)<1e-9);  // not squared
   E.S.own={tamsin:100};
   const hand=E.smul()*E.zmult();
-  assert.ok(Math.abs(E.tap()-(hand+E.cps()*.005))<1e-6*E.tap());
+  assert.ok(Math.abs(E.tap()-(hand+E.cps()*E.TUNE.tapShare))<1e-6*E.tap());
 });
 
 test('the boulder shatters on the last hit, pays once and starts over',()=>{
@@ -158,4 +158,29 @@ test('there is one song per handcrafted zone, and music is off by default',()=>{
     for(const n of s.tune)assert.ok(n===null||(Number.isInteger(n)&&n>=0));
   }
   assert.match(read('js/settings.js'),/music:false/);
+});
+
+test('guardians are fought one zone at a time, and losing costs nothing',()=>{
+  const E=engine();E.S.own={moss:10};
+  assert.equal(E.guardNext(),0);
+  E.S.run=E.ZONES[3].at;assert.equal(E.guardNext(),1);
+  const lost=E.guardFight(0),before=JSON.stringify(E.S);
+  assert.equal(E.guardHit(lost,lost.hp,E.TUNE.guardSecs*1e3+1),'lose');
+  assert.equal(JSON.stringify(E.S),before);
+  const f=E.guardFight(0);
+  assert.equal(E.guardHit(f,f.hp/2,1000),'');assert.equal(E.guardHit(f,f.hp,2000),'win');
+  assert.equal(E.S.guard,1);assert.equal(E.guardNext(),2);
+});
+
+test('the crew alone is too slow, but one Crew Rally or Dynamite is enough',()=>{
+  const E=engine(),T=E.TUNE,crew=T.guardSecs;
+  assert.ok(crew<T.guardNeed);
+  assert.ok(crew+15*2>=T.guardNeed); // Rally: 15s at three times the speed
+  assert.ok(crew+120>=T.guardNeed);  // Dynamite: 2 minutes of crew work at once
+});
+
+test('an old save is not asked to fight for zones it already reached',()=>{
+  const E=engine();
+  E.S=E.loadSave(JSON.stringify({all:6e6,run:6e6}));assert.equal(E.S.guard,2);assert.equal(E.guardNext(),0);
+  E.S=E.loadSave(null);assert.equal(E.S.guard,0);
 });

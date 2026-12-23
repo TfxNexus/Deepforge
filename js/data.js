@@ -4,7 +4,7 @@
 // World: zones unlock by ore earned this run. c = [background, accent, rock]. m = ore multiplier.
 const BASE_ZONES=[
   {n:'Sunless Quarry',at:0,m:1,c:['#2b2a33','#e0a458','#8d8a99'],l:'Old tools hum in the dark. Every vein starts here.'},
-  {n:'Glowcap Caves',at:5e4,m:2,c:['#10283a','#58d6c4','#5f8fb4'],l:'Pale mushrooms light the way. Ore runs twice as rich.'},
+  {n:'Glowcap Caves',at:5e4,m:2,c:['#10283a','#58d6c4','#5f8fb4'],l:'Pale mushrooms light the way. Ore runs richer here.'},
   {n:'Magma Core',at:5e6,m:5,c:['#2e1410','#ff7a3d','#b5654d'],l:'The stone sweats. Mind where you swing.'},
   {n:'Void Rift',at:5e8,m:15,c:['#150f2b','#b28dff','#6e5aa8'],l:'Something far below is mining back.'},
   {n:'Crystal Vault',at:5e10,m:40,c:['#0b2a2e','#7ff0ff','#4aa3b0'],l:'Every wall sings. Every swing rings for miles.'},
@@ -21,7 +21,11 @@ function genZone(i,t){
 const ZONES=new Proxy(BASE_ZONES,{get(t,p,r){return typeof p==='string'&&/^\d+$/.test(p)&&+p>=t.length?genZone(+p,t):Reflect.get(t,p,r)}});
 
 // Tuning knobs. Change these first when the game feels too fast or too slow (run tools/sim.js to check pacing).
-const TUNE={rate:.05,starAt:5e7,starBonus:.1,coreAt:20000,corePow:.5,rockHits:100,rockPay:25,
+const TUNE={rate:.35,growth:1.22,   // hero output, and how much dearer each level gets
+  hand:.1,tapShare:.001,overTap:3,  // tapping: ore per Brindle level, share of crew output per tap, Overcharge multiplier
+  veinSecs:30,zonePow:.5,           // a lucky vein pays this many seconds of crew work; zone bonuses are softened by this power
+  starAt:1e8,starPow:.25,starBonus:.03,coreAt:100,corePow:.5,guardSecs:30,guardNeed:55, // zone guardians: time limit, and how many seconds of normal crew work they take
+  rockHits:100,rockPay:10,
   // rare boulders: odds = chance that a new rock is this kind, mult = how much more it pays than a plain one
   rare:{gold:{odds:.08,mult:4},gem:{odds:.02,mult:10}}};
 // Hero milestones: owning this many doubles that hero's output.
@@ -29,7 +33,7 @@ const MS=[10,25,50,100,150,200,250,300,400,500,600,700,800,900,1000];
 
 // Characters: b = base cost, r = ore per second each. Milestones at 10/25/50/100 owned double a hero's output.
 const HEROES=[
-  {id:'brindle',art:true,n:'Brindle',role:'Digger',b:15,r:.2,c:'#e0a458',q:'Toughens your hands: +0.5 ore per tap per level.'},
+  {id:'brindle',art:true,n:'Brindle',role:'Digger',b:15,r:.2,c:'#e0a458',q:'Toughens your hands: +0.1 ore per tap per level.'},
   {id:'moss',art:true,n:'Moss',role:'Scout',b:120,r:1.5,c:'#58d6c4',q:'Spots lucky veins: each level shortens the wait by 3%.'},
   {id:'tamsin',art:true,n:'Tamsin',role:'Blaster',b:1100,r:9,c:'#ff7a3d',q:'Believes every wall is a door.'},
   {id:'orrin',art:true,n:'Orrin',role:'Smith',b:12e3,r:60,c:'#9fb4c8',q:'Forges tools out of scrap and spite.'},
@@ -100,7 +104,7 @@ const FORGE=[
 const STARS=[
   {id:'s1',n:'Head Start',d:'Begin each run with +1k ore per level',b:1,g:1.8,max:20},
   {id:'s2',n:'Bargain Hunter',d:'Hero costs -3% per level',b:2,g:1.9,max:10},
-  {id:'s3',n:'Deep Memory',d:'Offline gains +10% per level',b:3,g:2,max:5},
+  {id:'s3',n:'Deep Memory',d:'Offline gains +5% per level',b:3,g:2,max:5},
   {id:'s4',n:'Star Tapper',d:'Tap power +50% per level',b:3,g:1.9,max:10},
   {id:'s5',n:'Vein Seeker',d:'Lucky veins arrive 10% sooner per level',b:5,g:2.1,max:5},
   {id:'s6',n:'Zone Echo',d:'Zone bonuses +20% per level',b:8,g:2.2,max:10},

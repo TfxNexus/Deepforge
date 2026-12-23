@@ -41,3 +41,8 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 - **Decision:** Replaces the grid size in D-006. The cave is drawn at 576x608; UI art is drawn at one art pixel per CSS pixel.
 - **Why:** The owner found the cave, boxes, icons and boulder much less detailed than the hero sprites.
 - **Also:** The boulder shatter adds `TUNE.rockHits` and `TUNE.rockPay` (about +25% to tap income) and the save fields `rock` and `broken`.
+
+## D-010: Slower pacing that favours idling and planning
+- **Decision:** Owner asked for a slower game where clicking matters less. New values are in `TUNE`; offline rate is 75% plus 5% per Deep Memory level.
+- **Why:** The simulator's active player passed 1e47 lifetime ore in 10 hours while an idle one had about 1e8.
+- **Also:** Guardians add the save field `guard`. Older saves start at the zone their lifetime ore would reach.

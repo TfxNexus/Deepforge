@@ -24,7 +24,7 @@ async function sync(){
       if(!S.nick&&r.nick)S.nick=r.nick;   // keep the leaderboard name and choice from your other device
       if(r.hide)S.hide=1;
       if(c>0){
-        if(confirm('Your cloud save is further ahead. Load it on this device?')){S=Object.assign(fresh(),r);save();hold=false}
+        if(confirm('Your cloud save is further ahead. Load it on this device?')){S=loadSave(snap.data().data);save();hold=false}
         else{hold=true;say('Kept this device. Cloud save not changed. Press Sync now to choose again.');return}
       }
     }

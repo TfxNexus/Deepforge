@@ -55,6 +55,7 @@ button:disabled{border-image-source:url(../art/ui/btn-off.png);color:#9e93c4;cur
 
 .bar{height:20px;width:var(--sw);margin:8px auto 4px;border-style:solid;border-width:6px;border-image:url(../art/ui/bar.png) 6 fill/6px/0 stretch}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(#fff9 0 2px,#fff3 2px 4px,#0000 4px 6px,#0006 6px),repeating-linear-gradient(90deg,var(--ac) 0 10px,#0007 10px 11px,#0000 11px 12px),var(--ac)}
+#guard{width:var(--sw);margin:6px auto}#guard .bar{width:100%;margin:4px 0 0}
 #znext,#lore{width:var(--sw);margin-inline:auto;color:var(--dim);display:none;text-shadow:2px 2px 0 var(--night)}
 
 /* right panel */
