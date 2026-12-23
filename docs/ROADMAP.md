@@ -20,7 +20,7 @@ Reviewed 2026-12-23. The owner can reorder or delete anything.
 ## New features (proposed, in suggested order)
 Each one reuses a part of the screen that already exists, to keep it uncluttered.
 
-- [ ] **M9: Welcome back.** A small window after time away, replacing the one-line message. **Done when:** it shows time away and ore earned, and closes with one tap.
+- [x] **M9: Welcome back.** A small window after time away, replacing the one-line message. **Done when:** it shows time away and ore earned, and closes with one tap.
 - [ ] **M10: Hold to hire.** **Done when:** holding a Buy button repeats the purchase, and stops on release, scroll or when ore runs out.
 - [ ] **M11: Rare ore boulders.** Some new rocks are gold or gem rocks that pay more when shattered. **Done when:** they look different, the odds live in `TUNE`, and `tools/sim.js` includes them.
 - [ ] **M12: Hero stories.** Tapping a portrait shows a short story that unlocks at hero levels 25, 100 and 250, inside the existing picture view. **Done when:** all eight heroes have three entries in `data.js`.

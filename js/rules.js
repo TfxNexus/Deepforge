@@ -35,7 +35,9 @@ const cps=()=>HEROES.reduce((a,h)=>a+heroRate(h),0);
 const steadyCps=()=>cps()/(Date.now()<rallyUntil?3:1); // income without the Crew Rally boost
 // Your hand gets the multipliers once. The 0.5% crew share already includes them.
 const tap=()=>((1+.5*own('brindle'))*fmul('tap')*(1+.5*lv('s4'))*smul()*zmult()+cps()*.005)*(Date.now()<overUntil?10:1)*relB('tap');
-const offlineGain=seconds=>cps()*Math.min(seconds,28800+7200*tl('t4'))*(.5+.1*lv('s3')+relA('off'));
+const offlineCap=()=>28800+7200*tl('t4'); // longest time away that pays, in seconds
+const offlineRate=()=>.5+.1*lv('s3')+relA('off'); // share of normal crew speed while away
+const offlineGain=seconds=>cps()*Math.min(seconds,offlineCap())*offlineRate();
 
 // costs and rewards
 const disc=()=>Math.max(.2,1-.03*lv('s2')-relA('cost'));

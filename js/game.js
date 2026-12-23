@@ -17,6 +17,29 @@ const fmt=n=>{
 };
 const qty=h=>Math.max(1,mode==='max'?maxN(h):mode);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3000)}
+// ---------- welcome back ----------
+const WELCOME_AFTER=60; // shorter gaps only get the one-line message
+let away=null; // time and ore not yet shown to the player
+const span=s=>{const m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);const two=(a,b,u)=>b?a+' '+b+u:a; // leaves out a zero second part
+  return d?two(d+'d',h%24,'h'):h?two(h+'h',m%60,'m'):m+'m'};
+function welcome(){
+  if(!away||document.hidden)return; // wait until someone is looking
+  const d=$('#away');
+  $('#awaytime').textContent='You were away for '+span(away.time);
+  $('#awayore').textContent='+'+fmt(away.ore)+' ore';
+  $('#awaynote').textContent='Your crew worked at '+Math.round(offlineRate()*100)+'% speed'+(away.capped?', for up to '+span(offlineCap())+' of it.':'.');
+  if(!d.open)d.showModal();
+}
+$('#away').onclick=()=>$('#away').close(); // a tap anywhere closes it
+$('#away').onclose=()=>{away=null};
+function cameBack(seconds){
+  const g=offlineGain(seconds);earn(g);
+  if(g<=0)return;
+  if(seconds<WELCOME_AFTER&&!away){toast('Away '+Math.round(seconds)+'s: +'+fmt(g)+' ore');return}
+  // gaps that pile up before the window is closed are added together
+  away={time:(away?away.time:0)+seconds,ore:(away?away.ore:0)+g,capped:(away&&away.capped)||seconds>offlineCap()};
+  welcome();
+}
 const save=()=>{if(wipe)return;S.t=Date.now();localStorage.setItem(K,JSON.stringify(S))};
 
 // ---------- art ----------
@@ -126,7 +149,7 @@ function ui(){
 // ---------- main loop ----------
 function tick(){
   const n=Date.now();let dt=(n-S.t)/1e3;S.t=n;
-  if(dt>10){rallyUntil=0;const g=offlineGain(dt);earn(g);toast('Away '+(dt>3600?(dt/3600).toFixed(1)+'h':Math.round(dt/60)+'m')+': +'+fmt(g)+' ore')}
+  if(dt>10){rallyUntil=0;cameBack(dt)}
   else earn(cps()*dt);
   const z=zone();if(z!==zi){applyZone(zi<0||z<zi);zi=z}
   const v=$('#vein');
@@ -138,5 +161,5 @@ sceneInit();
 veinAt=Date.now()+veinDelay();
 setInterval(tick,100);setInterval(save,3000);
 addEventListener('beforeunload',save);
-document.addEventListener('visibilitychange',save);
+document.addEventListener('visibilitychange',()=>{save();welcome()});
 tick();

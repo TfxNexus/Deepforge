@@ -1,10 +1,11 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v20)._
+_Last reviewed: 2026-12-23 (cache v21)._
 
 ## Verified
 - `node --test`: 14 tests pass.
 - Cache v20 in headless Chrome at 360, 390, 1100, 1366 and 1440 px wide: no script errors, no sideways scrolling; shatter, reload and offline load work.
+- Welcome back window (v21): checked with old timestamps and a simulated hidden tab in headless Chrome; not yet on a real phone.
 - `node tools/sim.js`: 150 h with no overflow (seeds 1, 7, 99).
 - Headless Chromium: loads with no script errors at phone and desktop widths; old, damaged and new saves load.
 - Leaderboard auto listing, refresh and hide were checked with a stand-in for Firebase (cache v18).
@@ -25,6 +26,7 @@ M4 in `ROADMAP.md`: deploy and check on real devices.
 
 | Date | What happened |
 |---|---|
+| 2026-12-23 | Welcome back window, M9 (v21). |
 | 2026-12-23 | Detail pass on cave and UI, boulder shatter, roadmap M9 to M14 (v20). |
 | 2026-12-22 | Added sprites for the other seven heroes and zone scenery (cache v16). |
 | 2026-12-22 | Added Brindle portrait art (see `ART.md`). |

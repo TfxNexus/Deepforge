@@ -16,7 +16,7 @@ header b,h2,h3,#banner,.card b,#ore,.slot b{font-family:var(--head);font-weight:
 p,small{color:var(--dim)}
 
 /* frames: big windows use panel.png (slice 28), small plates use plate.png (slice 14) */
-aside,#camp .box,#settings .sheet{border-style:solid;border-width:20px;border-image:url(../art/ui/panel.png) 28 fill/28px/0 round}
+aside,#camp .box,#settings .sheet,#away .sheet{border-style:solid;border-width:20px;border-image:url(../art/ui/panel.png) 28 fill/28px/0 round}
 .orebox,#rate,#abil,#zone,#toast,#hint{border-style:solid;border-width:10px;border-image:url(../art/ui/plate.png) 14 fill/14px/0 round}
 
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:2200px;margin:auto;padding:10px 16px}
@@ -244,3 +244,14 @@ input{font:inherit;width:100%;padding:8px 10px;border:3px solid var(--night);box
   #rate{font-size:10px}
   aside nav button{border-width:3px;font-size:9px}
 }
+
+/* welcome back window */
+#away{padding:0;border:0;background:none;width:min(340px,92vw);color:var(--ink);text-align:center}
+#away::backdrop{background:#000b}
+#away .sheet{padding:4px 10px 8px;outline:0}
+#away h2{margin:0;color:var(--gold);font-size:calc(26px*var(--fs));text-shadow:2px 2px 0 var(--night)}
+#away p{margin:6px 0}
+#away .haul{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0}
+#away .haul img{width:32px;height:32px}
+#away .haul b{font:700 calc(30px*var(--fs))/1.1 var(--head);color:var(--gold);text-shadow:2px 2px 0 var(--night)}
+#away button{width:100%;margin-top:6px;padding:4px}

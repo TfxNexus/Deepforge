@@ -71,6 +71,8 @@ test('offline gains are capped at 8 hours plus Time Dilation',()=>{
   assert.equal(E.offlineGain(1e9),E.offlineGain(8*3600));
   E.S.tst={t4:2};
   assert.equal(E.offlineGain(1e9),E.offlineGain(12*3600));
+  assert.equal(E.offlineCap(),12*3600); // the welcome back window quotes these two
+  assert.ok(Math.abs(E.offlineGain(3600)-E.cps()*3600*E.offlineRate())<1e-9);
 });
 
 test('an old save loads, keeps its progress and gets defaults for new fields',()=>{

@@ -2,6 +2,9 @@
 
 History before these docs were added is in `git log`.
 
+## Welcome back (cache v21)
+- After a minute or more away, a window shows how long you were gone and the ore your crew earned. Shorter gaps still get a one-line message.
+
 ## Detail pass (cache v20)
 - Cave redrawn at twice the resolution: timber, rock walls, props, sky and cabin.
 - New faceted boulder with crystals. It cracks as you hit it and shatters every 100 hits for a bonus.
