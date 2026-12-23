@@ -44,7 +44,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 
 ## 5. Gotchas
 
-1. **Script order matters.** Classic scripts share one global scope: `data, settings, rules, scene, achievements, layers, game, fx, music, camp, abilities, pwa`, then `cloud.js` as a module. Changing the order can break startup.
+1. **Script order matters.** Classic scripts share one global scope: `data, settings, rules, scene, achievements, layers, game, fx, music, camp, abilities, guide, pwa`, then `cloud.js` as a module. Changing the order can break startup.
 2. A new file must be added to `index.html` **and** the file list in `sw.js`.
 3. A 9th hero needs a new tunnel in `LANES` (`js/scene.js`) and three images in `art/` (see `docs/ART.md`).
 4. Game formulas live in `js/rules.js`, with no screen code. The simulator and tests load that file, so don't copy formulas elsewhere.
@@ -56,6 +56,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 10. The `border-image` slice numbers in `css/style.css` must match the frame sizes in `tools/make_ui.py`.
 11. `#guard` and `#vein` sit inside `#scene`. Taps on them must not count as mining (see the `pointerdown` handlers in `game.js` and `fx.js`).
 12. Compare saves with `cmpSave` in `rules.js`. Starlight alone is wrong, because Transcend resets it.
+13. The guide points at elements by selector (`GUIDE_STEPS`, `GUIDE_TIPS` in `data.js`). Renaming an id or tab breaks a step.
 
 ## 6. How to work on a task
 

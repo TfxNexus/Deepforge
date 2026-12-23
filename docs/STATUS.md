@@ -1,10 +1,11 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v27)._
+_Last reviewed: 2026-12-23 (cache v28)._
 
-## Verified (v27)
-- `node --test`: 22 tests pass.
-- Headless Chromium: all tabs at 320, 360, 768, 1100, 1366 and 1920 px wide with no script errors or sideways scrolling; offline reload works.
+## Verified (v28)
+- `node --test`: 24 tests pass.
+- Tutorial: finished, skipped and replayed in headless Chromium at 360 and 1366 px; the bubble never covered its target.
+- Headless Chromium (v27): all tabs at 320, 360, 768, 1100, 1366 and 1920 px wide with no script errors or sideways scrolling; offline reload works.
 - The guardian strip takes no layout space on desktop or phone sizes; win, loss, reset mid-fight and old saves behave.
 - Music is off by default, starts after a tap, and goes silent on mute, volume 0 and toggle off.
 - Clock set backwards no longer reduces ore.
@@ -15,23 +16,24 @@ _Last reviewed: 2026-12-23 (cache v27)._
 - M6: walk frames.
 
 ## Not tested
-v27 on a real phone or with real Firebase. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
+v28 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
 
 ## Known issues
 1. **Saves made before v26** keep everything but earn more slowly, and next hero levels cost more.
 2. **Old saves with much Starlight get far more Cores** from their next Transcend (about 14 times), because `coreAt` went from 20,000 to 100.
-3. **Offline earnings can exceed 100%** with high Echo Stone or Eternal Hourglass levels.
+3. Offline earnings can exceed 100% with high relic levels. This is intended (D-012).
 4. **Reset keeps the cloud copy.** While signed in, the game offers it again after a reset.
 5. Tap power on advanced saves dropped in v19, when a double multiplier was fixed.
 6. The leaderboard can be cheated (D-005/D-007).
 
 ## Next up
-Playtest v27. See the open questions in `ROADMAP.md`.
+M17: time to afford.
 
 ## Session log
 
 | Date | What happened |
 |---|---|
+| 2026-12-23 | New roadmap; icons (M15) and Brindle's guide (M16), v28. |
 | 2026-12-23 | Audit and bug fixes (v27), all documents updated. |
 | 2026-12-23 | Slower, more idle pacing (M5) and zone guardians (M14), v26. |
 | 2026-12-23 | Music and ambience, M13 (v25), plus small sound, settings and offline cache fixes. |

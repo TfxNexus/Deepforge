@@ -16,6 +16,8 @@
 | `js/music.js` | Zone music and ambience (WebAudio, shares the `fx.js` audio context) |
 | `js/camp.js` | Camp board on wide screens: crew output, next hire, quests, records |
 | `js/abilities.js` | Ability bar; cooldowns saved in `S.cd` |
+| `js/guide.js` | Tutorial and tips: the bubble and highlight ring; steps are data in `data.js` |
+| `tools/make_icons.py`, `icons/`, `favicon.ico` | App icons, built from Brindle's portrait |
 | `js/pwa.js`, `sw.js`, `manifest.webmanifest` | Install and offline support |
 | `js/cloud.js` | Firebase auth, cloud save, leaderboard |
 | `js/firebase-config.js`, `firestore.rules` | Firebase setup and security |
@@ -35,6 +37,7 @@ One global object `S`, created by `fresh()` and merged over the saved JSON by `l
 | `rel`, `ach`, `q` | Relics, awards, today's quests |
 | `taps`, `rock`, `kind`, `broken`, `rare` | Boulder progress and counts |
 | `guard` | Deepest zone whose guardian is beaten |
+| `tut`, `tips` | Tutorial step (99 = finished) and tips already seen |
 | `cd`, `t`, `day`, `streak`, `nick`, `hide` | Cooldowns, last tick, daily crate, leaderboard |
 
 ## Loop
@@ -42,6 +45,9 @@ One global object `S`, created by `fresh()` and merged over the saved JSON by `l
 
 ## Guardians
 `guardNext()` names the next unbeaten zone already reached. A fight lasts `TUNE.guardSecs` and has health equal to `TUNE.guardNeed` seconds of crew work. Crew income, taps and Dynamite damage it. Fights are not saved. Saves older than guardians start at the zone their lifetime ore would reach.
+
+## Guide
+`guide.js` shows `GUIDE_STEPS[S.tut]` until the list ends, then any unseen tip in `GUIDE_TIPS`. It never blocks input and hides while a dialog is open. Saves with progress and no `tut` field start as finished.
 
 ## Reset layers
 | Layer | Resets | Gives |

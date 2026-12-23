@@ -2,7 +2,7 @@
 // Device preferences (not part of the save). Read SET anywhere; change them in the Settings window.
 // A damaged settings entry falls back to the defaults instead of stopping the game.
 const storedSettings=()=>{try{return JSON.parse(localStorage.getItem('df-set')||'{}')}catch(e){return {}}};
-const SET=Object.assign({font:'friendly',text:'normal',numbers:'short',volume:70,music:false,pops:true,toasts:true,shake:true,flash:true,parts:true,battery:false,confirm:true,camp:true},
+const SET=Object.assign({font:'friendly',text:'normal',numbers:'short',volume:70,music:false,pops:true,toasts:true,shake:true,flash:true,parts:true,guide:true,battery:false,confirm:true,camp:true},
   storedSettings());
 function applySettings(){
   const d=document.documentElement.dataset;

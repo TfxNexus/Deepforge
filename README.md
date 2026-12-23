@@ -16,6 +16,8 @@ Hire a crew of eight anime miners, let them dig while you are away, plan your up
 - **Online (optional):** accounts, cloud saves and a live leaderboard on the Firebase free plan.
 - **Installable:** works as a PWA and offline.
 
+A guide, Brindle, walks new players through the first minutes and gives a tip when something new appears. Turn tips off or replay the tutorial in Settings.
+
 ## How to play
 
 1. Tap the rock until you can hire Brindle. After that your crew earns on its own.
@@ -55,6 +57,8 @@ Pacing lives in `TUNE` at the top of `js/data.js`.
 | `js/game.js` | Actions, screen updates, guardians, main loop |
 | `js/scene.js` | Mine scene, sprites and lighting |
 | `js/fx.js`, `js/music.js` | Sound, daily crate, zone loops |
+| `js/guide.js` | Tutorial and tips (words are in `data.js`) |
+| `tools/make_icons.py` | Builds the app icons |
 | `js/abilities.js`, `js/settings.js` | Ability bar, device preferences |
 | `js/achievements.js`, `js/layers.js`, `js/camp.js` | Awards; Transcend, relics and quests; camp board |
 | `js/cloud.js`, `js/firebase-config.js` | Accounts, cloud saves, leaderboard |
@@ -63,7 +67,7 @@ Full details are in `docs/ARCHITECTURE.md`. AI assistants should start with `AGE
 
 ## Art
 
-See `docs/ART.md`. Portraits are in `art/`, fonts (Fredoka, Nunito and Jersey 15, SIL OFL) in `fonts/`.
+See `docs/ART.md`. The plan is in `docs/ROADMAP.md`. Portraits are in `art/`, fonts (Fredoka, Nunito and Jersey 15, SIL OFL) in `fonts/`.
 
 ## Adding content
 

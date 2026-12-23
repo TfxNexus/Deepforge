@@ -1,8 +1,36 @@
 # Roadmap
 
-Reviewed 2026-12-23. The owner can reorder or delete anything.
+Reviewed 2026-12-23. The owner can reorder or delete anything. One milestone at a time, in order.
 
-**M1 to M14 are all done.** Nothing is committed next.
+## Phase 1: First impression
+- [x] **M15: Icon.** A real browser tab, home screen and install icon. **Done when:** the tab shows it and the manifest has a separate maskable icon.
+- [x] **M16: Brindle's guide.** A tutorial and one-off tips. **Done when:** a new player is led from the first tap to Quests, can skip or replay it, and existing players are not interrupted.
+- [ ] **M17: Time to afford.** Each Buy button and the Ascend card say how long until you can pay. **Done when:** it updates with income and hides when already affordable.
+- [ ] **M18: Help book.** Brindle's explanations of every tab, readable any time. **Done when:** every tab has a short entry.
+
+## Phase 2: Idle and planning
+- [ ] **M19: Foreman.** Pick one hero to lead; each gives a different bonus. **Done when:** switching has a cooldown and the choice is saved.
+- [ ] **M20: Expeditions.** Send a hero away for 1, 4 or 8 hours for ore and relic chances. **Done when:** they finish while the game is closed.
+- [ ] **M21: Auto-hire.** A late unlock that buys the best hire for you. **Done when:** it can be switched off and keeps a reserve you choose.
+- [ ] **M22: Offline report.** Welcome back also shows quests, expeditions and what you can now afford.
+
+## Phase 3: Characters and world
+- [ ] **M23: Crew chatter.** Heroes say short lines in the mine. **Done when:** it can be turned off.
+- [ ] **M24: Crew bonds.** Pairs of heroes give a bonus when both reach a level.
+- [ ] **M25: New zone scenery and names** for the endless depths (needs art from the owner).
+- [ ] **M26: Outfits.** Alternative hero looks earned through awards (needs art).
+- [ ] **M27: Ninth hero** (needs art).
+
+## Phase 4: Reasons to return
+- [ ] **M28: Goals board.** Long targets with rewards, showing the next three.
+- [ ] **M29: Statistics page.** Lifetime numbers and a chart of depth over time.
+- [ ] **M30: Weekend events** with one rule change, worked out from the date so no server is needed.
+- [ ] **M31: Share card.** An image of your depth and crew, plus a link preview for the site.
+
+## Phase 5: Care
+- [ ] **M32: Save safety.** Backup reminder, and Reset can also delete the cloud copy.
+- [ ] **M33: Notifications** when expeditions finish, only if the player allows them.
+- [ ] **M34: Accessibility pass.** Keyboard order, screen reader labels and contrast.
 
 ## Done
 - [x] **M1: Accuracy fixes.** The Ascend tab shows the real requirement; README says 18 awards.
@@ -21,9 +49,5 @@ Reviewed 2026-12-23. The owner can reorder or delete anything.
 - [x] **M13: Music and ambience.** Quiet loop per zone made with WebAudio (no files). **Done when:** it has its own toggle in Settings and is off by default.
 - [x] **M14: Zone guardians.** An optional timed rock fight when a new zone opens, rewarding one relic. **Done when:** losing costs nothing and old saves are not asked to fight for zones already reached.
 
-## Open questions for the owner
-- Should offline earnings be capped at 100%? High relic levels push them above online income.
-- Is a first Ascension after about 45 minutes slow enough? If not, raise `starAt`.
-
 ## Ideas (not committed)
-More endless zone names and scenery. Server-side leaderboard validation (needs paid Firebase, which `PROJECT_SCOPE.md` rules out).
+Server-side leaderboard validation (needs paid Firebase, which `PROJECT_SCOPE.md` rules out).

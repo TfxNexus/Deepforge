@@ -277,3 +277,17 @@ input{font:inherit;width:100%;padding:8px 10px;border:3px solid var(--night);box
   #artview img{height:44dvh;margin:0 auto 8px}
   #story{width:auto;max-height:none;overflow:visible}
 }
+
+/* Brindle's guide: a bubble, and a ring round what she points at. The ring never blocks taps. */
+#guide{position:fixed;z-index:7;width:min(340px,calc(100% - 16px));display:flex;gap:8px;padding:8px;background:var(--plum);border:3px solid var(--gold);box-shadow:0 0 0 3px var(--night),0 8px 20px #000a}
+#guide[hidden],#gring[hidden]{display:none}
+#guide img{width:66px;height:77px;flex:none;border:2px solid var(--night)}
+#guide>div{flex:1;min-width:0}
+#guide b{font-family:var(--head);color:var(--gold)}
+#guide p{margin:2px 0 6px;font-size:calc(14px*var(--fs));line-height:1.35}
+#guide .row{display:flex;justify-content:space-between;gap:6px}
+#guide button{border-width:6px;font-size:calc(13px*var(--fs))}
+#gskip{border-image-source:url(../art/ui/btn-blue.png);color:var(--ink)}
+#gnext{margin-left:auto}
+#gring{position:fixed;z-index:6;pointer-events:none;border:3px solid var(--gold);box-shadow:0 0 0 9999px #0000007a}
+#toast{pointer-events:none}

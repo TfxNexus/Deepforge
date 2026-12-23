@@ -13,6 +13,7 @@ PLAYER=notap node tools/sim.js          # stops tapping after the first hire (al
 GitHub runs the tests on every push. Then check by hand:
 - [ ] Tap, buy a hero, buy a forge upgrade
 - [ ] Refresh: progress is kept
+- [ ] In a private window: finish the tutorial once, then replay it from Settings and skip it
 - [ ] Export then import a save code
 - [ ] Reach a new zone: fight its guardian, once losing and once with Crew Rally or Dynamite
 - [ ] Music: turn it on in Settings, then mute

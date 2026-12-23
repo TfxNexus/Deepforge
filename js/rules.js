@@ -6,6 +6,8 @@ const fresh=()=>({ore:0,run:0,all:0,taps:0,own:{},forge:{},st:{},sl:0,sp:0,asc:0
 const loadSave=text=>{const v=JSON.parse(text||'{}');if(!v||typeof v!=='object'||Array.isArray(v))throw new Error('not a save');const s=Object.assign(fresh(),v);
   // saves from before guardians existed are not asked to fight for zones they may already have reached
   if(s.guard===undefined)s.guard=zoneAt(s.all);
+  // someone who has already played is not put through the tutorial (99 = finished)
+  if(s.tut===undefined)s.tut=v.all||v.taps?99:0;
   return s};
 
 const lv=id=>S.st[id]||0,own=id=>S.own[id]||0;

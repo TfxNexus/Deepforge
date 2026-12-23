@@ -146,3 +146,27 @@ const QUESTS=[
   {k:'veins',g:()=>2,t:'Grab lucky veins'},
   {k:'bought',g:()=>25,t:'Hire heroes'}
 ];
+
+// Brindle's tutorial, in order (js/guide.js). at = what to point at, tab = panel to open for this step.
+// A step moves on by its button (next), when done() is true, or when the panel named in open is showing.
+const GUIDE_STEPS=[
+  {say:"Hi, I'm Brindle! Welcome to Deepforge. I'll show you around. It only takes a minute.",next:'Show me'},
+  {say:'Tap the rock to dig some ore. You need 15 to hire me.',at:'#scene',done:()=>own('brindle')>0||S.ore>=15},
+  {say:'That will do. Press Buy to hire me.',at:'#h-brindle button',tab:'heroes',done:()=>own('brindle')>0},
+  {say:'Your crew digs on its own, even while you are away. This shows how fast.',at:'#rate',next:'Nice'},
+  {say:'Now get me to level 2. Holding Buy keeps buying, and each hero doubles their work at level 10.',at:'#h-brindle button',tab:'heroes',done:()=>own('brindle')>=2},
+  {say:'The Forge sells one-time upgrades. Open it.',at:'aside nav [data-t=forge]',open:'forge'},
+  {say:'Abilities are strongest when you save them for the right moment. Tap one, or press 1 to 4.',at:'#abil',next:'Got it'},
+  {say:'When progress slows, Ascend: you start again with permanent boosts. Open Ascend to see how far off it is.',at:'aside nav [data-t=ascend]',open:'ascend'},
+  {say:'Quests give ore and relics every day. Have a look.',at:'aside nav [data-t=quests]',open:'quests'},
+  {say:"That's the basics. I'll pop up when something new happens. You can replay this from Settings.",next:'Start digging'}
+];
+// One-off tips after the tutorial: each shows the first time when() is true.
+const GUIDE_TIPS=[
+  {id:'guard',at:'#guard',when:()=>guardNext()>0,say:'A guardian! Your crew is too slow alone, so start the fight when Rally or Dynamite is ready. Losing costs nothing.'},
+  {id:'vein',at:'#vein',when:()=>!$('#vein').hidden,say:'A lucky vein! Tap it before it disappears.'},
+  {id:'asc',at:'aside nav [data-t=ascend]',when:()=>!S.asc&&gain()>=1,say:'You can Ascend now. Ore, heroes and forge reset, and the Starlight you gain stays forever. There is no rush.'},
+  {id:'star',at:'aside nav [data-t=ascend]',when:()=>S.asc>0&&S.sp>=1,say:'You have Starlight to spend. The shop is under the Ascend button.'},
+  {id:'crate',at:'#crate',when:()=>!$('#crate').hidden,say:'Your daily crate is here. Come back each day to keep the streak.'},
+  {id:'core',at:'aside nav [data-t=ascend]',when:()=>!S.cores&&coreGain()>=1,say:'You can Transcend for Cores. It also resets Starlight, so read the card first.'}
+];

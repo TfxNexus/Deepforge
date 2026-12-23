@@ -27,6 +27,12 @@ simple dark background, mobile gacha game character art
 ```
 Negative: `pixel art, realistic, 3d, bad hands, extra fingers, text, watermark`
 
+## App icons
+`python tools/make_icons.py` builds `favicon.ico` and everything in `icons/` from Brindle's portrait. Bump the cache version afterwards.
+
+## The guide
+Brindle's guide uses `art/brindle-face.webp`. A dedicated pose could replace it in `js/guide.js`.
+
 ## Adding a hero
 Add all three images to `art/`, set `art:true` on the hero in `js/data.js`, add the files to `sw.js` and bump the version.
 For the next one, keep the style lines and change only hair, outfit colour and prop.

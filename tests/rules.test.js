@@ -190,3 +190,19 @@ test('a save made after Transcend counts as further ahead than the one before it
   assert.ok(E.cmpSave(after,before)>0);assert.ok(E.cmpSave(before,after)<0);
   assert.ok(E.cmpSave({sl:2},{sl:1,all:9})>0);assert.equal(E.cmpSave(before,{...before}),0);
 });
+
+test('new players get the tutorial and existing players do not',()=>{
+  const E=engine();
+  assert.equal(E.loadSave(null).tut,0);
+  assert.ok(E.loadSave(JSON.stringify({all:500,taps:40})).tut>=E.GUIDE_STEPS.length);
+  assert.equal(E.loadSave(JSON.stringify({tut:3,all:500})).tut,3);
+});
+
+test('every guide step can be finished, and every tip has its own id',()=>{
+  const E=engine();
+  for(const s of E.GUIDE_STEPS)assert.ok(s.say&&(s.next||s.done||s.open));
+  assert.equal(new Set(E.GUIDE_TIPS.map(t=>t.id)).size,E.GUIDE_TIPS.length);
+  for(const s of [...E.GUIDE_STEPS,...E.GUIDE_TIPS]){
+    const tab=s.tab||s.open;if(tab)assert.ok(read('index.html').includes('data-t="'+tab+'"'),tab);
+  }
+});

@@ -2,6 +2,12 @@
 
 History before these docs were added is in `git log`.
 
+## Guide, icon and new roadmap (cache v28)
+- Brindle's tutorial for new players, one-off tips, and Settings controls to turn tips off or replay.
+- New app icons, including a browser tab icon, and a page description.
+- Pop-up messages no longer block taps on what is under them.
+- New roadmap, M15 to M34.
+
 ## Bug fixes (cache v27)
 - Fixed: a device clock set backwards could drive ore negative.
 - Fixed: after Transcend, an older cloud save could be offered as further ahead.

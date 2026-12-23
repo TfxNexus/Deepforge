@@ -4,11 +4,14 @@
 <title>Deepforge</title>
 <meta name="theme-color" content="#2b2a33">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="Deepforge is a free idle mining game. Hire a crew of anime miners, plan your upgrades and dig deeper.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
-<link rel="stylesheet" href="css/style.css?v=27">
+<link rel="stylesheet" href="css/style.css?v=28">
 </head><body>
 <header><b>Deepforge</b><div class="head"><button id="crate" hidden><img src="art/ui/i-crate.png" alt="">Daily crate</button><span id="zone"></span><button id="gear" aria-label="Settings"><img src="art/ui/i-gear.png" alt=""><span>Settings</span></button></div></header>
 <div id="toast"></div>
@@ -47,6 +50,9 @@
   <h3>Game</h3>
     <label>Ask before Ascend and Transcend<input type="checkbox" data-set="confirm"></label>
     <label>Show the camp board on wide screens<input type="checkbox" data-set="camp"></label>
+  <h3>Guide</h3>
+    <label>Tips from Brindle<input type="checkbox" data-set="guide"></label>
+    <button id="replay">Replay tutorial</button>
   <h3>Save data</h3>
     <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
 </div></dialog>
@@ -109,17 +115,18 @@
     </section>
   </aside>
 </div>
-<script src="js/data.js?v=27"></script>
-<script src="js/settings.js?v=27"></script>
-<script src="js/rules.js?v=27"></script>
-<script src="js/scene.js?v=27"></script>
-<script src="js/achievements.js?v=27"></script>
-<script src="js/layers.js?v=27"></script>
-<script src="js/game.js?v=27"></script>
-<script src="js/fx.js?v=27"></script>
-<script src="js/music.js?v=27"></script>
-<script src="js/camp.js?v=27"></script>
-<script src="js/abilities.js?v=27"></script>
-<script src="js/pwa.js?v=27"></script>
-<script type="module" src="js/cloud.js?v=27"></script>
+<script src="js/data.js?v=28"></script>
+<script src="js/settings.js?v=28"></script>
+<script src="js/rules.js?v=28"></script>
+<script src="js/scene.js?v=28"></script>
+<script src="js/achievements.js?v=28"></script>
+<script src="js/layers.js?v=28"></script>
+<script src="js/game.js?v=28"></script>
+<script src="js/fx.js?v=28"></script>
+<script src="js/music.js?v=28"></script>
+<script src="js/camp.js?v=28"></script>
+<script src="js/abilities.js?v=28"></script>
+<script src="js/guide.js?v=28"></script>
+<script src="js/pwa.js?v=28"></script>
+<script type="module" src="js/cloud.js?v=28"></script>
 </body></html>

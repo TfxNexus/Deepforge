@@ -51,3 +51,10 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 ## D-011: Guardian strip inside the mine view
 - **Decision:** The guardian panel overlays the top of the scene instead of sitting under it.
 - **Why:** Under the scene it pushed the ability bar off screen on desktop.
+
+## D-012: Offline earnings stay uncapped
+- **Decision:** Owner chose not to cap the offline rate, even when relics push it above 100%.
+
+## D-013: Brindle is the guide
+- **Decision:** The tutorial character is an existing hero with her existing portrait. It points and talks but never blocks play.
+- **Why:** The owner asked for a pop-up guide; this needs no new art and fits the crew.
