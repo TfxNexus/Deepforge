@@ -50,10 +50,12 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 4. Game formulas live in `js/rules.js`, with no screen code. The simulator and tests load that file, so don't copy formulas elsewhere.
 5. `firestore.rules` is not deployed by pushing. Publish it in the Firebase console. New saved or leaderboard fields must be allowed there.
 6. Cloud save data must stay under 20,000 characters (rule limit).
-7. `fx.js` picks sounds by the **start of the toast text** (`Award`, `Ascended`, `Lucky`, `Daily`, `Entered`). Rewording a toast can silence it.
+7. `fx.js` picks sounds by the **start of the toast text** (`Award`, `Ascended`, `Transcended`, `Guardian beaten`, `Lucky`, `Daily`, `Entered`) or by `shattered!` anywhere in it. Rewording a toast can silence it.
 8. `js/firebase-config.js` values are public by design. Security comes from the Firestore rules.
 9. All classic scripts share names: `disc` and `crate` are already taken. `node --test` catches duplicates.
-10. The slice numbers in `css/style.css` (`border-image ... 28 fill`, `14 fill`) must match the frame sizes in `tools/make_ui.py`.
+10. The `border-image` slice numbers in `css/style.css` must match the frame sizes in `tools/make_ui.py`.
+11. `#guard` and `#vein` sit inside `#scene`. Taps on them must not count as mining (see the `pointerdown` handlers in `game.js` and `fx.js`).
+12. Compare saves with `cmpSave` in `rules.js`. Starlight alone is wrong, because Transcend resets it.
 
 ## 6. How to work on a task
 

@@ -2,6 +2,13 @@
 
 History before these docs were added is in `git log`.
 
+## Bug fixes (cache v27)
+- Fixed: a device clock set backwards could drive ore negative.
+- Fixed: after Transcend, an older cloud save could be offered as further ahead.
+- Fixed: a waiting guardian pushed the ability bar off screen on desktop. It is now a strip at the top of the mine.
+- Lucky veins appear lower, clear of that strip.
+- All documents brought up to date; roadmap M6 marked done.
+
 ## Slower pacing and zone guardians (cache v26)
 - Much slower for active players, quicker to get going without tapping. Tapping, Overcharge, lucky veins and boulder bonuses are weaker; hero levels cost more; Starlight and zone bonuses are smaller; offline earnings are higher (75%).
 - Each new zone has an optional guardian: a 30 second fight won with your crew and a well-timed ability, for one relic. Losing costs nothing.

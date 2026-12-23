@@ -184,3 +184,9 @@ test('an old save is not asked to fight for zones it already reached',()=>{
   E.S=E.loadSave(JSON.stringify({all:6e6,run:6e6}));assert.equal(E.S.guard,2);assert.equal(E.guardNext(),0);
   E.S=E.loadSave(null);assert.equal(E.S.guard,0);
 });
+
+test('a save made after Transcend counts as further ahead than the one before it',()=>{
+  const E=engine(),before={sl:500,all:1e9},after={cores:2,sl:0,all:1e9};
+  assert.ok(E.cmpSave(after,before)>0);assert.ok(E.cmpSave(before,after)<0);
+  assert.ok(E.cmpSave({sl:2},{sl:1,all:9})>0);assert.equal(E.cmpSave(before,{...before}),0);
+});

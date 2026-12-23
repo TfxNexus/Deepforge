@@ -15,7 +15,7 @@ const chime=a=>a.forEach((f,i)=>setTimeout(()=>beep(f,.14,'triangle',.05),i*90))
 function banner(t){const b=$('#banner');b.textContent=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),2200)}
 
 $('#scene').addEventListener('pointerdown',e=>{
-  const n=Date.now();if(e.target.id!=='vein'&&n-lastTap>40){lastTap=n;beep(150+Math.random()*70,.07,'square',.035,.6)}
+  const n=Date.now();if(e.target.id!=='vein'&&!e.target.closest('#guard')&&n-lastTap>40){lastTap=n;beep(150+Math.random()*70,.07,'square',.035,.6)}
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('#hl button,#fl button,#sl button');if(b&&!b.disabled)beep(520,.1,'triangle',.06,1.6);

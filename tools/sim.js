@@ -1,6 +1,8 @@
 // Pacing simulator. Run: node tools/sim.js   (optional: node tools/sim.js '{"starAt":5e7}' 150)
 // Plays the real formulas from js/ with a very keen player: 2 taps a second without stopping, every ability
 // on cooldown, every lucky vein, all quests and the crate each day. A real player will be slower.
+// Other players: PLAYER=notap (stops tapping after the first hire) or PLAYER=idle (also no abilities or veins).
+// Guardians are not simulated.
 const engine=require('./engine');
 let seed=+process.env.SEED||1;
 const random=()=>(seed=(seed*48271)%2147483647)/2147483647; // repeatable runs

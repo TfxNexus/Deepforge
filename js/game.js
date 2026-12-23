@@ -70,16 +70,16 @@ $('#gfight').onclick=()=>{if(!fight&&guardNext()){fight=guardFight(Date.now());d
 function drawGuard(){
   if(fight&&guardNext()!==fight.zone)fight=null; // the run was reset, or another save was loaded
   const next=fight?fight.zone:guardNext(),box=$('#guard');box.hidden=!next;if(!next)return;
-  $('#gname').textContent='Guardian of '+ZONES[next].n;
-  $('#ginfo').textContent=fight?Math.max(0,Math.ceil((fight.end-Date.now())/1e3))+'s left':'Win a relic. Your crew does the fighting, so save Crew Rally or Dynamite for it.';
+  $('#gname').textContent=ZONES[next].n+' guardian';
+  $('#ginfo').textContent=fight?Math.max(0,Math.ceil((fight.end-Date.now())/1e3))+'s left':'Use Rally or Dynamite';
   $('#ghp').parentElement.hidden=!fight;if(fight)$('#ghp').style.width=fight.hp/fight.max*100+'%';
   const b=$('#gfight'),label=fight?'Fighting':'Fight ('+TUNE.guardSecs+'s)';
-  if(b.textContent!==label)b.textContent=label;b.disabled=!!fight;
+  if(b.textContent!==label)b.textContent=label;b.disabled=!!fight;b.title='Win a relic. Your crew does the fighting, so have Crew Rally or Dynamite ready.';
 }
 
 // ---------- actions ----------
 $('#scene').addEventListener('pointerdown',e=>{
-  if(e.target.id==='vein')return;
+  if(e.target.id==='vein'||e.target.closest('#guard'))return;
   let t=tap();const crit=Math.random()<.05;if(crit)t*=5;
   earn(t);S.taps++;pop(e,'+'+fmt(t)+(crit?'!':''));sceneTap();strike(t);
   const broke=S.kind,bonus=rockHit();
@@ -217,13 +217,13 @@ function ui(){
 
 // ---------- main loop ----------
 function tick(){
-  const n=Date.now();let dt=(n-S.t)/1e3;S.t=n;
+  const n=Date.now(),dt=Math.max(0,(n-S.t)/1e3);S.t=n; // a clock set backwards must not take ore away
   if(dt>10){rallyUntil=0;fight=null;cameBack(dt)}
   else{const g=cps()*dt;earn(g);strike(g)}
   const z=zone();if(z!==zi){applyZone(zi<0||z<zi);zi=z}
   const v=$('#vein');
   if(!v.hidden&&n>veinOff){v.hidden=true;veinAt=n+veinDelay()}
-  else if(v.hidden&&n>=veinAt){v.style.left=(10+Math.random()*70)+'%';v.style.top=(10+Math.random()*60)+'%';v.hidden=false;veinOff=n+12e3}
+  else if(v.hidden&&n>=veinAt){v.style.left=(10+Math.random()*70)+'%';v.style.top=(30+Math.random()*45)+'%';v.hidden=false;veinOff=n+12e3}
   drawGuard();ui();
 }
 sceneInit();

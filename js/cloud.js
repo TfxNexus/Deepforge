@@ -4,7 +4,6 @@ import {firebaseConfig} from './firebase-config.js';
 const B='https://www.gstatic.com/firebasejs/10.14.1/firebase-';
 const say=t=>{$('#cstat').textContent=t};
 let user=null,db,auth,A,F,hold=false,lastAll=-1,lastAsc=-1;
-const cmp=(a,b)=>(a.sl||0)-(b.sl||0)||(a.all||0)-(b.all||0);
 const err=e=>say({'auth/invalid-credential':'Wrong email or password.','auth/email-already-in-use':'That email already has an account. Try Log in.','auth/weak-password':'Password needs 6+ characters.','auth/invalid-email':'Enter a valid email.','auth/popup-closed-by-user':'Sign in cancelled.'}[e.code]||'Sign in failed: '+e.code);
 
 async function push(){
@@ -20,7 +19,7 @@ async function sync(){
   try{
     const snap=await F.getDoc(F.doc(db,'users',user.uid));
     if(snap.exists()){
-      const r=JSON.parse(snap.data().data),c=cmp(r,S);
+      const r=JSON.parse(snap.data().data),c=cmpSave(r,S);
       if(!S.nick&&r.nick)S.nick=r.nick;   // keep the leaderboard name and choice from your other device
       if(r.hide)S.hide=1;
       if(c>0){

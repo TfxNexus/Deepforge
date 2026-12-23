@@ -2,7 +2,7 @@
 
 AI-generated portraits, made with PixAI (model: Tsubaki 3.5). Seed not recorded.
 
-All eight heroes have three files in `art/`: `<id>-face.webp` (card, 288x336), `<id>.webp` (full view) and `<id>-chibi.webp` (mine sprite, two 48x60 walk frames).
+All eight heroes have three files in `art/`: `<id>-face.webp` (card, 288x336), `<id>.webp` (full view) and `<id>-chibi.webp` (mine sprite sheet, 14 frames of 256x256). The game shows `<id>-face16.png` (60x70) on cards, made from the portrait.
 
 ## Style
 Anime, pixelated: painted portraits on cards, pixel chibis in the mine, pixel fonts and square-cornered pink and lavender UI.
@@ -15,7 +15,7 @@ Scenery: `art/bg-N.webp` (576x576 backdrop) and `art/tun-N.webp` (288x168 tunnel
 Before adding more, confirm the model's usage terms on its PixAI page.
 
 ## Pixel versions
-After adding or changing a portrait, add the hero id in `tools/make_ui.py` and run it. It writes `<id>-face16.png` and `<id>-16.png`, which the game shows.
+After adding or changing a portrait, add the hero id in `tools/make_ui.py` and run it. It writes `<id>-face16.png`, which the game shows, and `<id>-16.png`, which it does not use at present.
 
 ## Prompt (Brindle)
 ```

@@ -2,46 +2,69 @@
 
 A phone-friendly idle mining game. Plain HTML, CSS and JavaScript, no build step.
 
-- Anime pixel style: eight anime miners with painted portraits, chibi sprites, pixel fonts and UI
-- Detailed lit mine with timber tunnels, rails, crystals and drifting particles
-- A boulder that cracks as you hit it and shatters for a bonus
-- Endless zones: 6 handcrafted, then new ones are generated forever
-- Two prestige layers: Ascension (Starlight) and Transcend (Cores)
-- Live leaderboard (Ranks tab) by lifetime depth; every account is listed and can hide itself
-- 12 collectible Relics and 3 daily Quests
-- Forge upgrades, lucky veins, four abilities (keys 1-4), daily crates and a Settings window
-- Ascension with a Starlight shop, plus 18 Awards worth +2% each
-- Sound effects with a mute toggle, and optional music and ambience for each zone
-- Installable on phones (PWA), playable offline, optional accounts and cloud saves (Firebase free Spark plan)
+Hire a crew of eight anime miners, let them dig while you are away, plan your upgrades and resets, and go deeper.
+
+## Features
+
+- **Crew:** eight heroes with painted portraits, chibi sprites and three unlockable story chapters each. Hold Buy to keep hiring.
+- **Mine:** a lit pixel cave with a boulder that cracks and shatters for a bonus, with rare gold and gem rocks.
+- **Zones:** six handcrafted, then new ones generated forever. Each new zone has an optional 30 second guardian fight for a relic.
+- **Progression:** Forge upgrades, Ascension (Starlight) and Transcend (Cores), 12 relics, 18 awards (+2% each), 3 daily quests and a daily crate.
+- **Abilities:** Overcharge, Crew Rally, Dynamite and Vein Finder (keys 1-4), plus lucky veins.
+- **Idle friendly:** offline earnings at 75% or more, for up to 8 hours (longer with Time Dilation), with a welcome back window.
+- **Sound:** effects, plus optional music and ambience for each zone (off by default).
+- **Online (optional):** accounts, cloud saves and a live leaderboard on the Firebase free plan.
+- **Installable:** works as a PWA and offline.
+
+## How to play
+
+1. Tap the rock until you can hire Brindle. After that your crew earns on its own.
+2. Spend ore on heroes and Forge upgrades. Every 10, 25, 50, 100 (and more) levels doubles a hero's output.
+3. When progress slows, **Ascend**: ore, heroes and Forge reset, and you gain Starlight for permanent boosts.
+4. Much later, **Transcend** for Cores, which also resets Starlight.
+5. For a guardian, have Crew Rally or Dynamite ready. Your crew alone is too slow, and losing costs nothing.
 
 ## Run locally
 
-Open the folder in VS Code and click Go Live (Live Server extension).
+Open the folder in VS Code and click **Go Live** (Live Server extension).
 
 ## Host it
 
-Push to GitHub, then Settings, Pages, deploy from the `main` branch, root folder.
+Push to GitHub, then Settings, Pages, deploy from the `main` branch, root folder. If you use your own Firebase project, see `docs/WORKFLOW.md`.
+
+## Saves
+
+Progress is stored in the browser. Use **Settings, Export save** to back it up. Signing in also keeps a cloud copy.
+**Reset** only deletes the save on this device. Log out first if you want a fresh start, or the game will offer your cloud save again.
+
+## Test and tune
+
+```bash
+node --test          # automated tests
+node tools/sim.js    # pacing estimate, 150 hours of play
+```
+
+Pacing lives in `TUNE` at the top of `js/data.js`.
 
 ## Where things live
 
-- `js/data.js`: zones, heroes, forge upgrades and the Starlight shop
-- `js/scene.js`: the mine scene, sprite animation and lighting
-- `js/rules.js`: game formulas (run `node --test` after changing them)
-- `js/fx.js`: sound and the daily crate
-- `js/music.js`: the zone loops
-- `js/abilities.js`, `js/settings.js`: ability bar and device preferences
-- `js/achievements.js`: Awards
-- `js/cloud.js` and `js/firebase-config.js`: accounts and cloud saves
+| Path | What it holds |
+|---|---|
+| `js/data.js` | Tuning, zones, heroes, stories, forge, shops, relics, quests |
+| `js/rules.js` | Game formulas and save loading |
+| `js/game.js` | Actions, screen updates, guardians, main loop |
+| `js/scene.js` | Mine scene, sprites and lighting |
+| `js/fx.js`, `js/music.js` | Sound, daily crate, zone loops |
+| `js/abilities.js`, `js/settings.js` | Ability bar, device preferences |
+| `js/achievements.js`, `js/layers.js`, `js/camp.js` | Awards; Transcend, relics and quests; camp board |
+| `js/cloud.js`, `js/firebase-config.js` | Accounts, cloud saves, leaderboard |
+
+Full details are in `docs/ARCHITECTURE.md`. AI assistants should start with `AGENTS.md`.
 
 ## Art
 
-See `docs/ART.md` for the prompts, sprite sheet format and how to add a hero. Portraits are in `art/`, fonts (Fredoka, Nunito and Jersey 15, SIL OFL) in `fonts/`.
+See `docs/ART.md`. Portraits are in `art/`, fonts (Fredoka, Nunito and Jersey 15, SIL OFL) in `fonts/`.
 
-## Expanding the game
+## Adding content
 
-Everything is data in `js/data.js`. To add content, add a row:
-- a zone, hero, forge upgrade or Starlight shop item (heroes beyond 8 also need a tunnel in `LANES` in `js/scene.js`)
-- a relic in `RELICS`, a Core shop item in `TSHOP`, or a daily quest in `QUESTS`
-- awards go in `js/achievements.js`
-
-Pacing lives in `TUNE` at the top of `data.js`. Run `node tools/sim.js` to estimate how long the game takes, and pass overrides like `node tools/sim.js "{rate:.03}"`.
+Add a row in `js/data.js` for a zone, hero, forge upgrade, shop item (`STARS`, `TSHOP`), relic (`RELICS`) or quest (`QUESTS`). Awards go in `js/achievements.js`. A ninth hero also needs a lane in `js/scene.js` (see `docs/ART.md`).

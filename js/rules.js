@@ -63,6 +63,9 @@ const guardFight=now=>{const hp=Math.max(steadyCps()*TUNE.guardNeed,tap()*20);re
 // Applies damage to a fight. Returns 'win', 'lose' (out of time) or '' while it goes on.
 const guardHit=(f,damage,now)=>{if(now>f.end)return 'lose';f.hp=Math.max(0,f.hp-damage);if(f.hp>0)return '';S.guard=f.zone;return 'win'};
 
+// Which of two saves is further ahead (positive = a). Cores come first, because Transcend sets Starlight back to 0.
+const cmpSave=(a,b)=>(a.cores||0)-(b.cores||0)||(a.sl||0)-(b.sl||0)||(a.all||0)-(b.all||0);
+
 // costs and rewards
 const disc=()=>Math.max(.2,1-.03*lv('s2')-relA('cost'));
 const costN=(h,n)=>Math.ceil(h.b*TUNE.growth**own(h.id)*((TUNE.growth**n-1)/(TUNE.growth-1))*disc());

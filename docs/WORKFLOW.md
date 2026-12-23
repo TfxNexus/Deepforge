@@ -7,12 +7,15 @@ Open the folder in VS Code and click **Go Live**. The service worker does not re
 ```bash
 node --test                             # automated tests (no install needed)
 node tools/sim.js                       # pacing estimate, 150 h (about a minute)
-node tools/sim.js "{starAt:1e8}"        # try an override
+node tools/sim.js "{starAt:3e8}"        # try an override
+PLAYER=notap node tools/sim.js          # stops tapping after the first hire (also: PLAYER=idle)
 ```
 GitHub runs the tests on every push. Then check by hand:
 - [ ] Tap, buy a hero, buy a forge upgrade
 - [ ] Refresh: progress is kept
 - [ ] Export then import a save code
+- [ ] Reach a new zone: fight its guardian, once losing and once with Crew Rally or Dynamite
+- [ ] Music: turn it on in Settings, then mute
 - [ ] Every tab opens, no console errors
 - [ ] Narrow (phone) layout is usable
 
@@ -23,6 +26,8 @@ GitHub runs the tests on every push. Then check by hand:
 
 ## New Firebase project
 Create a project (Spark), enable Email/Password and Google sign-in, create Firestore, publish `firestore.rules`, add your Pages domain to Authorized domains, and paste the web config into `js/firebase-config.js`.
+
+The `PLAYER=...` form is for macOS, Linux or Git Bash. In PowerShell use `$env:PLAYER="notap"; node tools/sim.js`.
 
 ## Commit messages
 

@@ -1,35 +1,38 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v26)._
+_Last reviewed: 2026-12-23 (cache v27)._
 
-## Verified
-- `node --test`: 21 tests pass.
-- Cache v20 in headless Chrome at 360, 390, 1100, 1366 and 1440 px wide: no script errors, no sideways scrolling; shatter, reload and offline load work.
-- Welcome back window (v21): checked with old timestamps and a simulated hidden tab in headless Chrome; not yet on a real phone.
-- Hold to hire (v22): checked with mouse, keyboard and emulated touch in headless Chrome; not yet on a real phone.
-- Guardians (v26): win with Crew Rally or Dynamite, loss, reset mid-fight and an old save checked in headless Chromium at 360 px.
-- M4 (sign-in, cloud save, Ranks, real phone) confirmed by the owner, before v25.
-- Music (v25): in headless Chromium it is off by default, starts after a tap, changes with each zone, and goes silent on mute, volume 0 and toggle off. Nobody has listened to it yet, and it is not tried on a real phone.
-- `node tools/sim.js`: 150 h with no overflow (seeds 1, 7, 99).
-- Headless Chromium: loads with no script errors at phone and desktop widths; old, damaged and new saves load.
-- Leaderboard auto listing, refresh and hide were checked with a stand-in for Firebase (cache v18).
+## Verified (v27)
+- `node --test`: 22 tests pass.
+- Headless Chromium: all tabs at 320, 360, 768, 1100, 1366 and 1920 px wide with no script errors or sideways scrolling; offline reload works.
+- The guardian strip takes no layout space on desktop or phone sizes; win, loss, reset mid-fight and old saves behave.
+- Music is off by default, starts after a tap, and goes silent on mute, volume 0 and toggle off.
+- Clock set backwards no longer reduces ore.
+- `node tools/sim.js`: 150 h with no overflow (checked in v26; formulas unchanged since).
+
+## Confirmed by the owner
+- M4: sign-in, cloud save, Ranks and a real phone (before v25).
+- M6: walk frames.
 
 ## Not tested
-v26 on a real phone or with real Firebase. The new pacing has only been simulated.
+v27 on a real phone or with real Firebase. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
 
 ## Known issues
 1. **Saves made before v26** keep everything but earn more slowly, and next hero levels cost more.
-2. **Tap power on advanced saves dropped** in v19, because the double multiplier was a bug. Ore, heroes and prestige are unchanged.
-3. The leaderboard can be cheated (D-005/D-007).
-4. Some walk frames show small repaint marks where the arm was cut out.
+2. **Old saves with much Starlight get far more Cores** from their next Transcend (about 14 times), because `coreAt` went from 20,000 to 100.
+3. **Offline earnings can exceed 100%** with high Echo Stone or Eternal Hourglass levels.
+4. **Reset keeps the cloud copy.** While signed in, the game offers it again after a reset.
+5. Tap power on advanced saves dropped in v19, when a double multiplier was fixed.
+6. The leaderboard can be cheated (D-005/D-007).
 
 ## Next up
-Playtest the v26 pacing and guardians, then M6 (art polish).
+Playtest v27. See the open questions in `ROADMAP.md`.
 
 ## Session log
 
 | Date | What happened |
 |---|---|
+| 2026-12-23 | Audit and bug fixes (v27), all documents updated. |
 | 2026-12-23 | Slower, more idle pacing (M5) and zone guardians (M14), v26. |
 | 2026-12-23 | Music and ambience, M13 (v25), plus small sound, settings and offline cache fixes. |
 | 2026-12-23 | Hero stories, M12 (v24). Story text is a first draft for the owner to edit. |
