@@ -59,6 +59,13 @@ test('tap power counts the multipliers once (guards against the runaway economy)
   assert.ok(Math.abs(E.tap()-(hand+E.cps()*.005))<1e-6*E.tap());
 });
 
+test('the boulder shatters on the last hit, pays once and starts over',()=>{
+  const E=engine(),n=E.TUNE.rockHits,pay=E.tap()*E.TUNE.rockPay;
+  for(let i=1;i<n;i++)assert.equal(E.rockHit(),0);
+  assert.equal(E.rockHit(),pay);
+  assert.equal(E.S.rock,0);assert.equal(E.S.broken,1);assert.equal(E.S.ore,pay);
+});
+
 test('offline gains are capped at 8 hours plus Time Dilation',()=>{
   const E=engine();E.S.own={moss:5};
   assert.equal(E.offlineGain(1e9),E.offlineGain(8*3600));
@@ -103,4 +110,10 @@ test('every script parses',()=>{
     const src=read('js/'+f).replace(/^import .*$/m,'').replace(/^export /gm,''); // two files are modules
     assert.doesNotThrow(()=>new vm.Script(src,{filename:f}),f);
   }
+});
+
+test('the classic scripts can share one global scope (no name is declared twice)',()=>{
+  const files=[...read('index.html').matchAll(/<script src="(js\/[^"?]+)/g)].map(m=>m[1]);
+  const all=files.map(f=>read(f).replace(/^'use strict';/,'')).join('\n;\n');
+  assert.doesNotThrow(()=>new vm.Script(all));
 });

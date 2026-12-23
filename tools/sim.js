@@ -30,7 +30,7 @@ function buy(){
 function extras(){ // taps, abilities, veins, quests, crate, awards
   const S=E.S,cps=E.cps();
   const overDur=10+2*E.lv('s7'),overCd=Math.max(20,60-4*E.lv('s7'));
-  const taps=2*DT*(1+9*overDur/overCd);
+  const taps=2*DT*(1+9*overDur/overCd)*(1+E.TUNE.rockPay/E.TUNE.rockHits); // includes the boulder shatter bonus
   S.taps+=2*DT;
   E.earn(taps*E.tap()+cps*DT);
   if(S.all>=1e3)E.earn(cps*DT*2*15/120);                                   // Crew Rally

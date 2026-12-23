@@ -36,7 +36,7 @@
     }).join('');
     const a=ACH.find(a=>!(S.ach||{})[a.id]);
     $('#ca').textContent=a?a.n+': '+a.d:'Every award earned.';
-    $('#cr').innerHTML=[['Ore this run',fmt(S.run)],['Ore all time',fmt(S.all)],['Taps',fmt(S.taps)],['Lucky veins',S.veins||0],['Overcharges',S.oc||0],['Heroes hired',fmt(S.bought||0)],['Crate streak',(S.streak||0)+' days'],['Starlight',fmt(S.sl)],['Cores',fmt(S.cores||0)],['Ascensions',S.asc],
+    $('#cr').innerHTML=[['Ore this run',fmt(S.run)],['Ore all time',fmt(S.all)],['Taps',fmt(S.taps)],['Lucky veins',S.veins||0],['Overcharges',S.oc||0],['Heroes hired',fmt(S.bought||0)],['Rocks shattered',fmt(S.broken||0)],['Crate streak',(S.streak||0)+' days'],['Starlight',fmt(S.sl)],['Cores',fmt(S.cores||0)],['Ascensions',S.asc],
       ['Relics',Object.keys(S.rel||{}).length+'/'+RELICS.length],['Awards',Object.keys(S.ach||{}).length+'/'+ACH.length]]
       .map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
   }

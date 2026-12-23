@@ -4,6 +4,7 @@ A phone-friendly idle mining game. Plain HTML, CSS and JavaScript, no build step
 
 - Anime pixel style: eight anime miners with painted portraits, chibi sprites, pixel fonts and UI
 - Detailed lit mine with timber tunnels, rails, crystals and drifting particles
+- A boulder that cracks as you hit it and shatters for a bonus
 - Endless zones: 6 handcrafted, then new ones are generated forever
 - Two prestige layers: Ascension (Starlight) and Transcend (Cores)
 - Live leaderboard (Ranks tab) by lifetime depth; every account is listed and can hide itself

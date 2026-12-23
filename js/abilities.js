@@ -29,7 +29,7 @@ function drawAbilities(){
 }
 ABIL.forEach((a,i)=>{
   const b=document.createElement('button');b.id='ab-'+a.id;b.title=a.d+' (key '+(i+1)+')';
-  b.innerHTML='<span class="ico"><img src="art/ui/i-'+a.id+'.png" alt=""><kbd>'+(i+1)+'</kbd></span><b>'+a.n+'</b><small></small>';
+  b.innerHTML='<span class="ico"><img src="art/ui/i-'+a.id+'48.png" alt=""><kbd>'+(i+1)+'</kbd></span><b>'+a.n+'</b><small></small>';
   b.onclick=()=>useAbility(a);$('#slots').appendChild(b);
 });
 addEventListener('keydown',e=>{

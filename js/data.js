@@ -21,7 +21,7 @@ function genZone(i,t){
 const ZONES=new Proxy(BASE_ZONES,{get(t,p,r){return typeof p==='string'&&/^\d+$/.test(p)&&+p>=t.length?genZone(+p,t):Reflect.get(t,p,r)}});
 
 // Tuning knobs. Change these first when the game feels too fast or too slow (run tools/sim.js to check pacing).
-const TUNE={rate:.05,starAt:5e7,starBonus:.1,coreAt:20000,corePow:.5};
+const TUNE={rate:.05,starAt:5e7,starBonus:.1,coreAt:20000,corePow:.5,rockHits:100,rockPay:25};
 // Hero milestones: owning this many doubles that hero's output.
 const MS=[10,25,50,100,150,200,250,300,400,500,600,700,800,900,1000];
 
@@ -39,14 +39,14 @@ const HEROES=[
 
 // Forge: one-time upgrades per run. t = what it boosts ('tap' or 'all' heroes).
 const FORGE=[
-  {id:'f1',n:'Iron Pick',d:'Taps x2',b:100,t:'tap',v:2},
-  {id:'f2',n:'Lantern Oil',d:'All heroes +25%',b:1e4,t:'all',v:1.25},
-  {id:'f3',n:'Steel Pick',d:'Taps x3',b:5e4,t:'tap',v:3},
-  {id:'f4',n:'Minecarts',d:'All heroes +50%',b:3e5,t:'all',v:1.5},
-  {id:'f5',n:'Rune Anvil',d:'All heroes x2',b:2e7,t:'all',v:2},
-  {id:'f6',n:'Star Pick',d:'Taps x5',b:5e8,t:'tap',v:5},
-  {id:'f7',n:'Void Lens',d:'All heroes x2',b:5e9,t:'all',v:2},
-  {id:'f8',n:'World Anvil',d:'All heroes x3',b:5e11,t:'all',v:3}
+  {id:'f1',n:'Iron Pick',d:'Taps x2',b:100,t:'tap',v:2,i:'pick'},
+  {id:'f2',i:'lamp',n:'Lantern Oil',d:'All heroes +25%',b:1e4,t:'all',v:1.25},
+  {id:'f3',i:'pick',n:'Steel Pick',d:'Taps x3',b:5e4,t:'tap',v:3},
+  {id:'f4',i:'cart',n:'Minecarts',d:'All heroes +50%',b:3e5,t:'all',v:1.5},
+  {id:'f5',i:'anvil',n:'Rune Anvil',d:'All heroes x2',b:2e7,t:'all',v:2},
+  {id:'f6',i:'pick',n:'Star Pick',d:'Taps x5',b:5e8,t:'tap',v:5},
+  {id:'f7',i:'lens',n:'Void Lens',d:'All heroes x2',b:5e9,t:'all',v:2},
+  {id:'f8',i:'globe',n:'World Anvil',d:'All heroes x3',b:5e11,t:'all',v:3}
 ];
 
 // Starlight shop: permanent. Cost = b * g^level.
@@ -73,18 +73,18 @@ const TSHOP=[
 // Relics: permanent collectibles. Duplicates level them up. type: all, tap, cost, off, vein, crate (v = bonus per level, softened by level^0.8).
 // w = drop weight. Add a row to add a relic.
 const RELICS=[
-  {id:'r1',n:'Cracked Lantern',r:'Common',w:60,type:'all',v:.03,d:'All ore +3%'},
-  {id:'r2',n:'Rusty Pick Head',r:'Common',w:60,type:'tap',v:.10,d:'Tap power +10%'},
-  {id:'r3',n:'Dull Gemstone',r:'Common',w:60,type:'crate',v:.10,d:'Daily crates +10%'},
-  {id:'r4',n:'Miner\'s Charm',r:'Rare',w:28,type:'cost',v:.01,d:'Hero costs -1%'},
-  {id:'r5',n:'Glowcap Spore',r:'Rare',w:28,type:'vein',v:.03,d:'Lucky veins 3% sooner'},
-  {id:'r6',n:'Echo Stone',r:'Rare',w:28,type:'off',v:.04,d:'Offline gains +4%'},
-  {id:'r7',n:'Smith\'s Anvil Shard',r:'Rare',w:28,type:'all',v:.06,d:'All ore +6%'},
-  {id:'r8',n:'Magma Heart',r:'Epic',w:10,type:'all',v:.12,d:'All ore +12%'},
-  {id:'r9',n:'Void Compass',r:'Epic',w:10,type:'tap',v:.40,d:'Tap power +40%'},
-  {id:'r10',n:'Starforged Crown',r:'Epic',w:10,type:'cost',v:.02,d:'Hero costs -2%'},
-  {id:'r11',n:'World Seed',r:'Legendary',w:2,type:'all',v:.30,d:'All ore +30%'},
-  {id:'r12',n:'Eternal Hourglass',r:'Legendary',w:2,type:'off',v:.15,d:'Offline gains +15%'}
+  {id:'r1',i:'lantern-old',n:'Cracked Lantern',r:'Common',w:60,type:'all',v:.03,d:'All ore +3%'},
+  {id:'r2',i:'pickhead',n:'Rusty Pick Head',r:'Common',w:60,type:'tap',v:.10,d:'Tap power +10%'},
+  {id:'r3',i:'dullgem',n:'Dull Gemstone',r:'Common',w:60,type:'crate',v:.10,d:'Daily crates +10%'},
+  {id:'r4',i:'charm',n:'Miner\'s Charm',r:'Rare',w:28,type:'cost',v:.01,d:'Hero costs -1%'},
+  {id:'r5',i:'spore',n:'Glowcap Spore',r:'Rare',w:28,type:'vein',v:.03,d:'Lucky veins 3% sooner'},
+  {id:'r6',i:'echo',n:'Echo Stone',r:'Rare',w:28,type:'off',v:.04,d:'Offline gains +4%'},
+  {id:'r7',i:'shard',n:'Smith\'s Anvil Shard',r:'Rare',w:28,type:'all',v:.06,d:'All ore +6%'},
+  {id:'r8',i:'heart',n:'Magma Heart',r:'Epic',w:10,type:'all',v:.12,d:'All ore +12%'},
+  {id:'r9',i:'compass',n:'Void Compass',r:'Epic',w:10,type:'tap',v:.40,d:'Tap power +40%'},
+  {id:'r10',i:'crown',n:'Starforged Crown',r:'Epic',w:10,type:'cost',v:.02,d:'Hero costs -2%'},
+  {id:'r11',i:'seed',n:'World Seed',r:'Legendary',w:2,type:'all',v:.30,d:'All ore +30%'},
+  {id:'r12',i:'hourglass',n:'Eternal Hourglass',r:'Legendary',w:2,type:'off',v:.15,d:'Offline gains +15%'}
 ];
 
 // Daily quests: 3 are picked each day. k = stat tracked, g = goal (a number or a function), t = text.

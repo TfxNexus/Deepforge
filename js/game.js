@@ -38,6 +38,7 @@ $('#scene').addEventListener('pointerdown',e=>{
   if(e.target.id==='vein')return;
   let t=tap();const crit=Math.random()<.05;if(crit)t*=5;
   earn(t);S.taps++;pop(e,'+'+fmt(t)+(crit?'!':''));sceneTap();
+  const bonus=rockHit();if(bonus){sceneShatter();toast('Rock shattered! +'+fmt(bonus)+' ore')}
 });
 $('#vein').onclick=()=>{
   const g=Math.max(cps()*60,tap()*30);earn(g);S.veins=(S.veins||0)+1;if(Math.random()<relChance())rollRelic();$('#vein').hidden=true;veinAt=Date.now()+veinDelay();toast('Lucky vein! +'+fmt(g)+' ore');
@@ -79,8 +80,8 @@ HEROES.forEach(h=>{
   $('#hl').appendChild(d);
 });
 FORGE.forEach(f=>{
-  const d=document.createElement('div');d.className='card f';d.id='f-'+f.id;
-  d.innerHTML='<div><b>'+f.n+'</b><small>'+f.d+'</small></div><button></button>';
+  const d=document.createElement('div');d.className='card f ic';d.id='f-'+f.id;
+  d.innerHTML='<img src="art/ui/i-'+f.i+'.png" alt=""><div><b>'+f.n+'</b><small>'+f.d+'</small></div><button></button>';
   d.querySelector('button').onclick=()=>{if(!S.forge[f.id]&&S.ore>=f.b){S.ore-=f.b;S.forge[f.id]=1}};
   $('#fl').appendChild(d);
 });

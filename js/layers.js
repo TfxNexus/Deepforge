@@ -25,8 +25,8 @@ function questTick(){
 addEventListener('DOMContentLoaded',()=>{
   const cls={Common:'rc',Rare:'rr',Epic:'re',Legendary:'rl'};
   RELICS.forEach(r=>{
-    const d=document.createElement('div');d.className='card f '+cls[r.r];d.id='rl-'+r.id;
-    d.innerHTML='<div><b>'+r.n+'</b> <span class="role">'+r.r+'</span><small>'+r.d+' per level</small></div><span class="lvl"></span>';
+    const d=document.createElement('div');d.className='card f ic '+cls[r.r];d.id='rl-'+r.id;
+    d.innerHTML='<img src="art/ui/i-'+r.i+'.png" alt=""><div><b>'+r.n+'</b> <span class="role">'+r.r+'</span><small>'+r.d+' per level</small></div><span class="lvl"></span>';
     $('#rl').appendChild(d);
   });
   TSHOP.forEach(s=>{

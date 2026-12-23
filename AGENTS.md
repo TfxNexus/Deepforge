@@ -52,6 +52,8 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 6. Cloud save data must stay under 20,000 characters (rule limit).
 7. `fx.js` picks sounds by the **start of the toast text** (`Award`, `Ascended`, `Lucky`, `Daily`, `Entered`). Rewording a toast can silence it.
 8. `js/firebase-config.js` values are public by design. Security comes from the Firestore rules.
+9. All classic scripts share names: `disc` and `crate` are already taken. `node --test` catches duplicates.
+10. The slice numbers in `css/style.css` (`border-image ... 28 fill`, `14 fill`) must match the frame sizes in `tools/make_ui.py`.
 
 ## 6. How to work on a task
 

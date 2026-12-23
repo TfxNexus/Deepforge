@@ -36,3 +36,8 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 - **Decision:** `tap()` multiplies only the hand part by Starlight, Cores, relics, awards and zone. The crew share already has them.
 - **Why:** The old formula squared them and the economy overflowed. `TUNE` was not changed.
 - **Also:** Formulas moved from `game.js`, `layers.js` and `achievements.js` to `rules.js` so tests and the simulator use the same code. A save that cannot be read is copied to `deepforge-v1-broken`.
+
+## D-009: Finer pixel grid to match the miners
+- **Decision:** Replaces the grid size in D-006. The cave is drawn at 576x608; UI art is drawn at one art pixel per CSS pixel.
+- **Why:** The owner found the cave, boxes, icons and boulder much less detailed than the hero sprites.
+- **Also:** The boulder shatter adds `TUNE.rockHits` and `TUNE.rockPay` (about +25% to tap income) and the save fields `rock` and `broken`.

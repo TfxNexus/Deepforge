@@ -2,6 +2,13 @@
 
 History before these docs were added is in `git log`.
 
+## Detail pass (cache v20)
+- Cave redrawn at twice the resolution: timber, rock walls, props, sky and cabin.
+- New faceted boulder with crystals. It cracks as you hit it and shatters every 100 hits for a bonus.
+- New frames, buttons, ability slots and hand-shaded 32px and 48px icons; icons for forge upgrades and relics.
+- Sharper, larger hero portraits.
+- Records show rocks shattered. Roadmap extended.
+
 ## Balance and tests (cache v19)
 - Fixed tap power applying multipliers twice, which made the economy overflow.
 - Fixed the Ascend tab showing 2M instead of 50M; large Starlight numbers are now shortened.
