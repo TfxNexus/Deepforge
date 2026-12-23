@@ -8,11 +8,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=24">
 </head><body>
 <header><b>Deepforge</b><div class="head"><button id="crate" hidden><img src="art/ui/i-crate.png" alt="">Daily crate</button><span id="zone"></span><button id="gear" aria-label="Settings"><img src="art/ui/i-gear.png" alt=""><span>Settings</span></button></div></header>
 <div id="toast"></div>
-<dialog id="artview"><img alt=""></dialog>
+<dialog id="artview" aria-labelledby="storyname"><div class="view">
+  <img alt="">
+  <div id="story" tabindex="-1" autofocus>
+    <h2 id="storyname"></h2><span id="storyrole" class="role"></span>
+    <div id="chapters"></div>
+    <button id="artclose">Close</button>
+  </div>
+</div></dialog>
 <dialog id="away" aria-labelledby="awayhead"><div class="sheet" tabindex="-1" autofocus>
   <h2 id="awayhead">Welcome back</h2>
   <p id="awaytime"></p>
@@ -100,16 +107,16 @@
     </section>
   </aside>
 </div>
-<script src="js/data.js?v=23"></script>
-<script src="js/settings.js?v=23"></script>
-<script src="js/rules.js?v=23"></script>
-<script src="js/scene.js?v=23"></script>
-<script src="js/achievements.js?v=23"></script>
-<script src="js/layers.js?v=23"></script>
-<script src="js/game.js?v=23"></script>
-<script src="js/fx.js?v=23"></script>
-<script src="js/camp.js?v=23"></script>
-<script src="js/abilities.js?v=23"></script>
-<script src="js/pwa.js?v=23"></script>
-<script type="module" src="js/cloud.js?v=23"></script>
+<script src="js/data.js?v=24"></script>
+<script src="js/settings.js?v=24"></script>
+<script src="js/rules.js?v=24"></script>
+<script src="js/scene.js?v=24"></script>
+<script src="js/achievements.js?v=24"></script>
+<script src="js/layers.js?v=24"></script>
+<script src="js/game.js?v=24"></script>
+<script src="js/fx.js?v=24"></script>
+<script src="js/camp.js?v=24"></script>
+<script src="js/abilities.js?v=24"></script>
+<script src="js/pwa.js?v=24"></script>
+<script type="module" src="js/cloud.js?v=24"></script>
 </body></html>

@@ -78,6 +78,23 @@ test('a rare boulder pays its multiple once, then a new rock is rolled',()=>{
   assert.ok(Math.abs(E.rockAvg()-(1+.08*3+.02*9))<1e-12);
 });
 
+test('every hero has a chapter for each story level',()=>{
+  const E=engine();
+  for(const h of E.HEROES){
+    assert.equal(E.STORIES[h.id].length,E.STORY_AT.length,h.id);
+    for(const s of E.STORIES[h.id])assert.ok(s.t&&s.x,h.id);
+  }
+});
+
+test('a story opens once and stays open after the hero is reset',()=>{
+  const E=engine();
+  E.S.own={moss:24};assert.equal(E.noteLevels().length,0);
+  E.S.own.moss=30;assert.equal(E.noteLevels()[0].id,'moss');
+  assert.equal(E.noteLevels().length,0);
+  E.S.own={};E.noteLevels();assert.equal(E.bestLv('moss'),30);
+  E.S.own={moss:26};assert.equal(E.noteLevels().length,0); // re-hiring is not news
+});
+
 test('offline gains are capped at 8 hours plus Time Dilation',()=>{
   const E=engine();E.S.own={moss:5};
   assert.equal(E.offlineGain(1e9),E.offlineGain(8*3600));

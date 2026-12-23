@@ -39,6 +39,51 @@ const HEROES=[
   {id:'nyx',art:true,n:'Nyx',role:'Heart Delver',b:2.2e8,r:18e4,c:'#ff6fa3',q:'Digs where the world still beats.'}
 ];
 
+// Hero stories, shown with the portrait. Chapter i opens when that hero has reached level STORY_AT[i].
+const STORY_AT=[25,100,250];
+const STORIES={
+  brindle:[
+    {t:'Blisters',x:'Brindle still keeps her first pickaxe, the one with the handle wrapped in tape. It gave her blisters for a month. "Good," she says. "Now my hands know something." She checks yours, nods, and passes you the tape.'},
+    {t:'Lunch for eight',x:'Somebody has to remember the crew eats. Brindle packs eight tins every morning and pretends it is no trouble. Nyx gets extra pickles. Orrin gets no pickles. Get them the wrong way round and you will hear about it all shift.'},
+    {t:'The first tunnel',x:'The quarry was closed when Brindle arrived. Everyone said the ore was gone. She dug one more metre to be sure, then one more. "It was never gone," she tells the new hands. "People just stopped one swing early."'}
+  ],
+  moss:[
+    {t:'Quiet feet',x:'Moss walks so softly that Tamsin once lit a fuse right beside her without noticing. Moss pinched it out, wrote "look first" on the barrel, and left. Tamsin has kept the barrel lid. She has not yet started looking first.'},
+    {t:'The map',x:'Her map has no names on it, only notes. Drips here. Smells of rain. Vex sneezed. When asked why, Moss shrugs. "Names tell you what someone hoped to find. Notes tell you what is there."'},
+    {t:'Lucky',x:'People call her lucky. Moss calls it sitting still. She once watched one wall for three hours until a beetle walked into a crack and did not come out. Behind the crack was the richest vein of the year. The beetle was fine.'}
+  ],
+  tamsin:[
+    {t:'Every wall',x:'"Every wall is a door" started as a joke. Then Tamsin found her own village well had run dry, and the water was one wall away. She has not thought of it as a joke since. She still says it in a silly voice.'},
+    {t:'Counting',x:'The goggles are not for show. Before every blast Tamsin counts her crew twice, out loud, by name. If anyone interrupts, she starts again. It is the only time she is slow about anything.'},
+    {t:'The one she left',x:'There is one wall Tamsin will not blast. Behind it something hums, low and patient. Kael says it is only crystal. Tamsin chalked a little door on it, and under that, smaller: "please knock".'}
+  ],
+  orrin:[
+    {t:'Scrap',x:'Orrin was told the forge had no budget. She built the bellows from a broken cart and the anvil from a length of rail. The first thing she forged on it was a small sign reading NO BUDGET, which still hangs above the door.'},
+    {t:'Spite',x:'The city smiths said her picks would snap within a week. That was four years ago. Every spring she mails them one of the snapped-off cart pins she replaced, with no note. They know.'},
+    {t:'Soft work',x:'Late at night the hammering stops and something quieter starts. Orrin is mending Brindle\'s taped handle, again, without removing the tape. If you mention it, she will say she was sharpening something else.'}
+  ],
+  vex:[
+    {t:'Between',x:'Between one layer of stone and the next there is a thin grey place. Vex cuts through it to save time. It is very quiet in there and, she reports, smells faintly of toast. Nobody has been able to explain the toast.'},
+    {t:'Late',x:'Vex is always either early or late, because time runs oddly between layers. She once arrived for breakfast before she had left for it. She and herself split the toast, which may explain something.'},
+    {t:'The way back',x:'On long walks she listens for the crew. Picks ringing, Kael humming, Tamsin counting. She follows the noise home. "The rift has no up," she says. "You have to bring your own."'}
+  ],
+  iris:[
+    {t:'Daylight',x:'Iris grew up under a sky so bright with lamps that she had never seen a star. She saw her first one from the bottom of a mine shaft, at noon, a single point in a small round window. She has been digging toward the sky ever since.'},
+    {t:'Asking politely',x:'Starlight does not take orders. Iris asks. She says please, waits, and says thank you afterwards, even when nothing comes. Orrin finds this a poor way to run a tool. Iris finds Orrin a poor way to greet a star.'},
+    {t:'One for each',x:'She has named eight stars, one for each of the crew. She will not say which is whose. But on bad days someone always finds the shaft window uncovered at just the right hour.'}
+  ],
+  kael:[
+    {t:'The note',x:'Every stone has a note it cannot stand. Kael hums up and down until she finds it, then holds it, smiling, while the rock splits along a perfect line. Finding it can take a minute. Once it took until Thursday.'},
+    {t:'Off key',x:'Brindle sings while she digs, loudly and nowhere near the tune. Kael used to flinch. Then one day a stubborn seam cracked on exactly the wrong note. She now asks Brindle to sing, and will not admit why.'},
+    {t:'Answer',x:'Deep in the vault Kael stopped to breathe and the crystal kept humming without her. Three notes, then a pause. She sang three back. They have been at it for weeks. So far she believes they are talking about the weather.'}
+  ],
+  nyx:[
+    {t:'The beat',x:'Nyx sleeps with one ear to the floor. She says the deep rock beats about twice a minute. When the rest of the crew cannot hear it, she taps it on the table for them, and forgets to stop through dinner.'},
+    {t:'Gently',x:'She digs more slowly than anyone expects. "You would not swing hard near a heart," she says. The ore comes loose for her anyway, as if it had been waiting for someone to be careful.'},
+    {t:'What is below',x:'Asked what she is looking for, Nyx thinks a long while. "I don\'t want to take it," she says at last. "I want to see if it is all right." Then she packs eight lunches, because Brindle overslept, and goes down.'}
+  ]
+};
+
 // Forge: one-time upgrades per run. t = what it boosts ('tap' or 'all' heroes).
 const FORGE=[
   {id:'f1',n:'Iron Pick',d:'Taps x2',b:100,t:'tap',v:2,i:'pick'},

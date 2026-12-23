@@ -9,7 +9,7 @@ function rollRelic(){
 function transcend(){
   const g=coreGain();
   if(g<1||SET.confirm&&!confirm('Transcend for '+g+' Cores? This resets Starlight, its shop, ore, heroes and forge upgrades. Cores, relics and awards stay.'))return;
-  S.cores=(S.cores||0)+g;S.cp=(S.cp||0)+g;S.sl=0;S.sp=0;S.asc=0;S.st={};S.ore=0;S.run=0;S.own={};S.forge={};
+  noteLevels();S.cores=(S.cores||0)+g;S.cp=(S.cp||0)+g;S.sl=0;S.sp=0;S.asc=0;S.st={};S.ore=0;S.run=0;S.own={};S.forge={};
   rollRelic();toast('Transcended! +'+g+' Cores');save();
 }
 function questTick(){

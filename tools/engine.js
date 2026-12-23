@@ -7,6 +7,6 @@ module.exports=function engine(random){
   return vm.runInContext(`let S,overUntil=0,rallyUntil=0;${src}
     S=fresh();
     ({get S(){return S},set S(v){S=v},set overUntil(v){overUntil=v},set rallyUntil(v){rallyUntil=v},
-      ZONES,HEROES,FORGE,STARS,TSHOP,RELICS,ACH,TUNE,MS,fresh,loadSave,lv,tl,own,earn,zone,zmult,relA,relChance,achBonus,coreMul,coreGain,coreCost,
+      ZONES,HEROES,STORIES,STORY_AT,bestLv,noteLevels,FORGE,STARS,TSHOP,RELICS,ACH,TUNE,MS,fresh,loadSave,lv,tl,own,earn,zone,zmult,relA,relChance,achBonus,coreMul,coreGain,coreCost,
       smul,fmul,rockHit,rockMult,rollRock,rockAvg,ms,heroRate,cps,tap,offlineGain,offlineCap,offlineRate,disc,costN,maxN,gain,oreForStars,starCost,veinDelay,rollRelic})`,ctx);
 };

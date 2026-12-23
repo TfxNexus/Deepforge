@@ -74,7 +74,7 @@ $('#vein').onclick=()=>{
 function ascend(){
   const g=gain();
   if(g<1||SET.confirm&&!confirm('Ascend for '+fmt(g)+' Starlight? Ore, heroes and forge upgrades reset.'))return;
-  S.sl+=g;S.sp+=g;S.asc++;S.ore=1e3*lv('s1');S.run=0;S.own={};S.forge={};
+  noteLevels();S.sl+=g;S.sp+=g;S.asc++;S.ore=1e3*lv('s1');S.run=0;S.own={};S.forge={};
   rollRelic();toast('Ascended! +'+fmt(g)+' Starlight');save();
 }
 $('#asc').onclick=ascend;
@@ -122,8 +122,19 @@ addEventListener('blur',stopHold); // the window itself losing focus
 document.addEventListener('visibilitychange',stopHold);
 
 // ---------- hero art ----------
-function showArt(h){const d=$('#artview'),i=d.querySelector('img');i.src='art/'+h.id+'.webp';i.alt=h.n;d.showModal()}
-$('#artview').onclick=()=>$('#artview').close();
+function showArt(h){
+  const d=$('#artview'),i=d.querySelector('img');i.src='art/'+h.id+'.webp';i.alt=h.n;
+  $('#storyname').textContent=h.n;$('#storyrole').textContent=h.role;
+  $('#chapters').replaceChildren(...STORIES[h.id].map((s,n)=>{
+    const open=bestLv(h.id)>=STORY_AT[n],c=document.createElement('article'),t=document.createElement('h3'),p=document.createElement('p');
+    c.className=open?'':'locked';
+    t.textContent=open?s.t:'Chapter '+(n+1);p.textContent=open?s.x:'Reach level '+STORY_AT[n]+' with '+h.n+' to read.';
+    c.append(t,p);return c;
+  }));
+  d.showModal();$('#story').scrollTop=d.scrollTop=0;
+}
+// the picture, the Close button and the dark surround all close it; the story itself can be tapped and scrolled
+$('#artview').onclick=e=>{if(e.target===$('#artview')||e.target.closest('img,#artclose'))$('#artview').close()};
 
 // ---------- build lists once ----------
 HEROES.forEach(h=>{
@@ -167,6 +178,7 @@ function ui(){
     if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label} // only redraw on change, so a tap isn't lost
     b.disabled=S.ore<c;
   });
+  const opened=noteLevels()[0];if(opened)toast('New story: '+opened.n+'. Tap her portrait.');
   let shown=0;
   FORGE.forEach(f=>{
     const d=$('#f-'+f.id);d.hidden=!!S.forge[f.id]||S.all<f.b*.3;if(!d.hidden)shown++;

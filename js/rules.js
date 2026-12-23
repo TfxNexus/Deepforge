@@ -18,6 +18,15 @@ const rockHit=()=>{
   S.rock=0;S.broken=(S.broken||0)+1;if(TUNE.rare[S.kind])S.rare=(S.rare||0)+1;
   const g=tap()*TUNE.rockPay*rockMult(S.kind);earn(g);S.kind=rollRock();return g;
 };
+// S.best keeps the highest level each hero ever reached, so stories stay open after Ascension.
+const bestLv=id=>Math.max((S.best||{})[id]||0,own(id));
+const noteLevels=()=>{ // returns the heroes who have just opened a new chapter
+  S.best=S.best||{};
+  return HEROES.filter(h=>{
+    const was=S.best[h.id]||0,now=own(h.id);if(now<=was)return false;
+    S.best[h.id]=now;return STORY_AT.some(n=>was<n&&now>=n);
+  });
+};
 const zone=()=>{const L=ZONES.length-1,a=ZONES[L].at;return S.run<a?ZONES.reduce((x,z,i)=>S.run>=z.at?i:x,0):L+Math.floor(Math.log(S.run/a)/Math.log(100)+1e-9)};
 const zmult=()=>1+(ZONES[zone()].m-1)*(1+.2*lv('s6')+.1*tl('t5'));
 

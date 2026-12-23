@@ -2,6 +2,9 @@
 
 History before these docs were added is in `git log`.
 
+## Hero stories (cache v24)
+- Each hero has three short chapters in her picture view, opening at levels 25, 100 and 250. They stay open after Ascension.
+
 ## Rare boulders (cache v23)
 - A new rock is sometimes a gold rock (8%, pays 4x) or a gem rock (2%, pays 10x), each with its own look.
 - Records show how many rare rocks you have broken.

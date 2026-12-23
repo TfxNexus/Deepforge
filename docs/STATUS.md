@@ -1,9 +1,9 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v23)._
+_Last reviewed: 2026-12-23 (cache v24)._
 
 ## Verified
-- `node --test`: 15 tests pass.
+- `node --test`: 17 tests pass.
 - Cache v20 in headless Chrome at 360, 390, 1100, 1366 and 1440 px wide: no script errors, no sideways scrolling; shatter, reload and offline load work.
 - Welcome back window (v21): checked with old timestamps and a simulated hidden tab in headless Chrome; not yet on a real phone.
 - Hold to hire (v22): checked with mouse, keyboard and emulated touch in headless Chrome; not yet on a real phone.
@@ -27,6 +27,7 @@ M4 in `ROADMAP.md`: deploy and check on real devices.
 
 | Date | What happened |
 |---|---|
+| 2026-12-23 | Hero stories, M12 (v24). Story text is a first draft for the owner to edit. |
 | 2026-12-23 | Rare boulders, M11 (v23). |
 | 2026-12-23 | Hold to hire, M10 (v22). |
 | 2026-12-23 | Welcome back window, M9 (v21). |
