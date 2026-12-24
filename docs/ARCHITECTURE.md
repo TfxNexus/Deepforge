@@ -24,6 +24,7 @@
 | `tools/engine.js`, `tools/sim.js`, `tests/` | Run the real formulas in Node |
 | `art/ui/`, `tools/make_ui.py` | Generated frames, buttons, icons, wall tile and pixel portraits |
 | `tools/fix_walk.py` | Rebuilds walk frames for the rigged chibi sheets |
+| `tools/rig_new.py`, `art/src/` | Builds Sora's and the outfit sheets from front and side views |
 
 ## State
 One global object `S`, created by `fresh()` and merged over the saved JSON by `loadSave()`.
@@ -36,6 +37,7 @@ One global object `S`, created by `fresh()` and merged over the saved JSON by `l
 | `tst`, `cores`, `cp` | Core shop, Cores earned, unspent |
 | `rel`, `ach`, `q` | Relics, awards, today's quests |
 | `taps`, `rock`, `kind`, `broken`, `rare` | Boulder progress and counts |
+| `outfit` | Outfit each hero is wearing |
 | `guard` | Deepest zone whose guardian is beaten |
 | `tut`, `tips` | Tutorial step (99 = finished) and tips already seen |
 | `cd`, `t`, `day`, `streak`, `nick`, `hide` | Cooldowns, last tick, daily crate, leaderboard |

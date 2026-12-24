@@ -58,3 +58,10 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 ## D-013: Brindle is the guide
 - **Decision:** The tutorial character is an existing hero with her existing portrait. It points and talks but never blocks play.
 - **Why:** The owner asked for a pop-up guide; this needs no new art and fits the crew.
+
+## D-014: The ninth hero stands in the shaft
+- **Decision:** Sora stands at the foot of the centre shaft instead of getting a fifth row of rooms.
+- **Why:** A new row would have resized the mine on every screen.
+
+## D-015: Outfits are unlocked by awards
+- **Decision:** Outfits are looks only and give no bonus. The winter coat needs 5 awards and can be worn all year.

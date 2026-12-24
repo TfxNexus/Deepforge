@@ -2,13 +2,14 @@
 
 A phone-friendly idle mining game. Plain HTML, CSS and JavaScript, no build step.
 
-Hire a crew of eight anime miners, let them dig while you are away, plan your upgrades and resets, and go deeper.
+Hire a crew of nine anime miners, let them dig while you are away, plan your upgrades and resets, and go deeper.
 
 ## Features
 
-- **Crew:** eight heroes with painted portraits, chibi sprites and three unlockable story chapters each. Hold Buy to keep hiring.
+- **Outfits:** earn awards to unlock a winter coat for Brindle (tap her portrait).
+- **Crew:** nine heroes with painted portraits, chibi sprites and three unlockable story chapters each. Hold Buy to keep hiring.
 - **Mine:** a lit pixel cave with a boulder that cracks and shatters for a bonus, with rare gold and gem rocks.
-- **Zones:** six handcrafted, then new ones generated forever. Each new zone has an optional 30 second guardian fight for a relic.
+- **Zones:** six handcrafted, then new ones generated forever, starting with the Sunken Garden, Clockwork Deep and Starfall Abyss. Each new zone has an optional 30 second guardian fight for a relic.
 - **Progression:** Forge upgrades, Ascension (Starlight) and Transcend (Cores), 12 relics, 18 awards (+2% each), 3 daily quests and a daily crate.
 - **Abilities:** Overcharge, Crew Rally, Dynamite and Vein Finder (keys 1-4), plus lucky veins.
 - **Planning:** buttons show how long until you can afford them.
@@ -72,4 +73,4 @@ See `docs/ART.md`. The plan is in `docs/ROADMAP.md`. Portraits are in `art/`, fo
 
 ## Adding content
 
-Add a row in `js/data.js` for a zone, hero, forge upgrade, shop item (`STARS`, `TSHOP`), relic (`RELICS`) or quest (`QUESTS`). Awards go in `js/achievements.js`. A ninth hero also needs a lane in `js/scene.js` (see `docs/ART.md`).
+Add a row in `js/data.js` for a zone, hero, forge upgrade, shop item (`STARS`, `TSHOP`), relic (`RELICS`) or quest (`QUESTS`). Awards go in `js/achievements.js`. A tenth hero also needs a place to stand in `js/scene.js` (see `docs/ART.md`).

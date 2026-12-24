@@ -26,6 +26,7 @@
       crew[i].querySelector('i').style.width=share+'%';
       crew[i].querySelector('span').textContent=own(h.id)?(share<1?'<1%':Math.round(share)+'%'):'-';
       crew[i].title=h.n+', level '+own(h.id);
+      const img=crew[i].querySelector('img'),src='art/'+heroArt(h.id)+'-face16.png';if(img.getAttribute('src')!==src)img.src=src;
     });
     pick=bestHire();
     const b=$('#best'),c=pick?costN(pick,1):0;

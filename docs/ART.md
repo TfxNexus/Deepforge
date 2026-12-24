@@ -2,7 +2,7 @@
 
 AI-generated portraits, made with PixAI (model: Tsubaki 3.5). Seed not recorded.
 
-All eight heroes have three files in `art/`: `<id>-face.webp` (card, 288x336), `<id>.webp` (full view) and `<id>-chibi.webp` (mine sprite sheet, 14 frames of 256x256). The game shows `<id>-face16.png` (60x70) on cards, made from the portrait.
+All nine heroes have three files in `art/`: `<id>-face.webp` (card, 288x336), `<id>.webp` (full view) and `<id>-chibi.webp` (mine sprite sheet, 14 frames of 256x256). The game shows `<id>-face16.png` (60x70) on cards, made from the portrait.
 
 ## Style
 Anime, pixelated: painted portraits on cards, pixel chibis in the mine, pixel fonts and square-cornered pink and lavender UI.
@@ -35,6 +35,11 @@ Brindle's guide uses `art/brindle-face.webp`. A dedicated pose could replace it 
 
 What to generate next is in `ART_REQUESTS.md`.
 
+## Sora and outfits
+`tools/rig_new.py` builds their 14-frame sheets from `art/src/<name>-front.png` and `-side.png` (256x256, transparent, feet on row 253). Arm, leg, hip and eye positions for each are in `RIGS` at the top. An outfit uses the names `<hero>-<outfit>.webp`, `-face.webp`, `-face16.png` and `-chibi.webp`, plus a row in `OUTFITS` in `js/data.js`.
+
+## Zone scenery
+`art/bg-N.webp` (576x576) and `art/tun-N.webp` (288x168) for N from 1 to 9. To add more, raise `ART_ZONES` in `js/data.js` and keep `ENDLESS` the same length, so names stay with their pictures.
+
 ## Adding a hero
-Add all three images to `art/`, set `art:true` on the hero in `js/data.js`, add the files to `sw.js` and bump the version.
-For the next one, keep the style lines and change only hair, outfit colour and prop.
+Add the images to `art/`, a row in `HEROES` and three stories in `STORIES` (`js/data.js`), a card colour in `tools/make_ui.py` and `css/style.css`, the files to `sw.js`, then bump the version. All eight rooms are taken: the ninth hero stands in the shaft (`SHAFT` in `js/scene.js`), and a tenth needs a new spot.

@@ -1,23 +1,24 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v29)._
+_Last reviewed: 2026-12-23 (cache v30)._
 
-## Verified (v29)
-- `node --test`: 25 tests pass.
+## Verified (v30)
+- `node --test`: 27 tests pass.
+- Sora, the winter coat (locked, worn, kept after reload) and zones 7 to 9 in headless Chromium at 390 and 1366 px, with no errors or missing files.
 - Time to afford (v29): shown, updating and hidden when affordable, in headless Chromium at 360 px.
 - Tutorial (v28): finished, skipped and replayed in headless Chromium at 360 and 1366 px; the bubble never covered its target.
 - Headless Chromium (v27): all tabs at 320, 360, 768, 1100, 1366 and 1920 px wide with no script errors or sideways scrolling; offline reload works.
 - The guardian strip takes no layout space on desktop or phone sizes; win, loss, reset mid-fight and old saves behave.
 - Music is off by default, starts after a tap, and goes silent on mute, volume 0 and toggle off.
 - Clock set backwards no longer reduces ore.
-- `node tools/sim.js`: 150 h with no overflow (checked in v26; formulas unchanged since).
+- `node tools/sim.js`: 150 h with no overflow (rerun in v30 with Sora).
 
 ## Confirmed by the owner
 - M4: sign-in, cloud save, Ranks and a real phone (before v25).
 - M6: walk frames.
 
 ## Not tested
-v29 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
+v30 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
 
 ## Known issues
 1. **Saves made before v26** keep everything but earn more slowly, and next hero levels cost more.
@@ -34,6 +35,7 @@ M18: help book.
 
 | Date | What happened |
 |---|---|
+| 2026-12-23 | Sora, winter coat, three zones (M25 to M27), v30. |
 | 2026-12-23 | Time to afford (M17), v29. |
 | 2026-12-23 | New roadmap; icons (M15) and Brindle's guide (M16), v28. |
 | 2026-12-23 | Audit and bug fixes (v27), all documents updated. |

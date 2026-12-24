@@ -143,7 +143,14 @@ document.addEventListener('visibilitychange',stopHold);
 
 // ---------- hero art ----------
 function showArt(h){
-  const d=$('#artview'),i=d.querySelector('img');i.src='art/'+h.id+'.webp';i.alt=h.n;
+  const d=$('#artview'),i=d.querySelector('img'),o=OUTFITS[h.id],b=$('#outfit');i.alt=h.n;
+  const paint=()=>{
+    i.src='art/'+heroArt(h.id)+'.webp';b.hidden=!o;if(!o)return;
+    const on=heroArt(h.id)!==h.id,open=outfitOpen(h.id);b.disabled=!open&&!on;
+    b.textContent=on?'Take off '+o.n.toLowerCase():open?'Wear '+o.n.toLowerCase():o.n+': earn '+o.need+' awards';
+    b.onclick=()=>{S.outfit=S.outfit||{};if(on)delete S.outfit[h.id];else S.outfit[h.id]=o.id;save();paint();ui()};
+  };
+  paint();
   $('#storyname').textContent=h.n;$('#storyrole').textContent=h.role;
   $('#chapters').replaceChildren(...STORIES[h.id].map((s,n)=>{
     const open=bestLv(h.id)>=STORY_AT[n],c=document.createElement('article'),t=document.createElement('h3'),p=document.createElement('p');
@@ -193,6 +200,7 @@ function ui(){
   HEROES.forEach(h=>{
     const d=$('#h-'+h.id),u=own(h.id),n=qty(h),c=costN(h,n),m=MS.find(k=>k>u);
     d.hidden=!(u||S.all>=h.b*.5);
+    const face=d.querySelector('img.face'),src='art/'+heroArt(h.id)+'-face16.png';if(face&&face.getAttribute('src')!==src)face.src=src;
     d.querySelector('.st').textContent='Lv '+u+(m?' · x2 at '+m:'')+' · '+fmt(heroRate(h))+'/s';
     const b=d.querySelector('button'),label='Buy '+n+'<br>'+fmt(c)+wait(c);
     if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label} // only redraw on change, so a tap isn't lost

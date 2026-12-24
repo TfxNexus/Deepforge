@@ -78,7 +78,7 @@ input{font:inherit;width:100%;padding:8px 10px;border:3px solid var(--night);box
 #cacc{grid-template-columns:1fr 1fr}
 
 .card{--hc:#8b7bb8;position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 2px;margin:0;border-style:solid;border-width:10px;border-image:url(../art/ui/card.png) 14 fill/14px/0 round}
-#h-brindle{border-image-source:url(../art/ui/card-brindle.png)}#h-moss{border-image-source:url(../art/ui/card-moss.png)}#h-tamsin{border-image-source:url(../art/ui/card-tamsin.png)}#h-orrin{border-image-source:url(../art/ui/card-orrin.png)}#h-vex{border-image-source:url(../art/ui/card-vex.png)}#h-iris{border-image-source:url(../art/ui/card-iris.png)}#h-kael{border-image-source:url(../art/ui/card-kael.png)}#h-nyx{border-image-source:url(../art/ui/card-nyx.png)}
+#h-brindle{border-image-source:url(../art/ui/card-brindle.png)}#h-moss{border-image-source:url(../art/ui/card-moss.png)}#h-tamsin{border-image-source:url(../art/ui/card-tamsin.png)}#h-orrin{border-image-source:url(../art/ui/card-orrin.png)}#h-vex{border-image-source:url(../art/ui/card-vex.png)}#h-iris{border-image-source:url(../art/ui/card-iris.png)}#h-kael{border-image-source:url(../art/ui/card-kael.png)}#h-nyx{border-image-source:url(../art/ui/card-nyx.png)}#h-sora{border-image-source:url(../art/ui/card-sora.png)}
 .card.f,.card.s,.card.big{grid-template-columns:minmax(0,1fr) auto;padding:3px 4px}
 .card.ic{grid-template-columns:36px minmax(0,1fr) auto}
 .card.ic>img{width:32px;height:32px}

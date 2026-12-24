@@ -213,3 +213,22 @@ test('time to afford: rounds up, and is empty when affordable or nothing comes i
   assert.equal(eta(100,41,1),'59s');assert.equal(eta(61,0,1),'2m');
   assert.equal(eta(3600,0,1),'1h 0m');assert.equal(eta(90000,0,1),'1d 1h');assert.equal(eta(1e30,0,1),'99d+');
 });
+
+test('every hero has stories and every picture the game asks for exists',()=>{
+  const E=engine(),has=f=>assert.ok(fs.existsSync(path.join(__dirname,'..',f)),f);
+  for(const h of E.HEROES){
+    assert.equal(E.STORIES[h.id].length,3,h.id);
+    for(const n of [h.id,...(E.OUTFITS[h.id]?[h.id+'-'+E.OUTFITS[h.id].id]:[])])
+      for(const f of ['.webp','-face16.png','-chibi.webp'])has('art/'+n+f);
+  }
+  for(let n=1;n<=E.ART_ZONES;n++){has('art/bg-'+n+'.webp');has('art/tun-'+n+'.webp')}
+});
+
+test('an outfit needs awards, and endless names line up with their scenery',()=>{
+  const E=engine();
+  assert.equal(E.outfitOpen('brindle'),false);assert.equal(E.heroArt('brindle'),'brindle');
+  E.S.ach={a:1,b:1,c:1,d:1,e:1};assert.equal(E.outfitOpen('brindle'),true);
+  E.S.outfit={brindle:'winter'};assert.equal(E.heroArt('brindle'),'brindle-winter');assert.equal(E.heroArt('moss'),'moss');
+  assert.equal(E.ENDLESS.length,E.ART_ZONES);
+  assert.equal(E.ZONES[6].n,'Sunken Garden');assert.equal(E.ZONES[15].n,'Sunken Garden 2');
+});

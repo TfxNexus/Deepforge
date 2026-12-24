@@ -75,6 +75,10 @@ const eta=(cost,have,rate)=>{
   return s<60?s+'s':m<60?m+'m':h<24?h+'h '+m%60+'m':d<100?d+'d '+h%24+'h':'99d+';
 };
 
+// Which art a hero wears: their id, or <id>-<outfit> once they have one on.
+const outfitOpen=id=>!!OUTFITS[id]&&Object.keys(S.ach||{}).length>=OUTFITS[id].need;
+const heroArt=id=>S.outfit&&OUTFITS[id]&&S.outfit[id]===OUTFITS[id].id?id+'-'+OUTFITS[id].id:id;
+
 // costs and rewards
 const disc=()=>Math.max(.2,1-.03*lv('s2')-relA('cost'));
 const costN=(h,n)=>Math.ceil(h.b*TUNE.growth**own(h.id)*((TUNE.growth**n-1)/(TUNE.growth-1))*disc());

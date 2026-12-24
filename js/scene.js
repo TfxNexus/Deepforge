@@ -1,6 +1,7 @@
 'use strict';
 // The mine cutaway, drawn on one pixel grid (SW x SH) and scaled up 2x, fine enough to match the miners.
 const SW=576,SH=608,RW=224,RH=136,LANES=[0,1,2,3,4,5,6,7].map(i=>[i<4?8:344,60+(i%4)*136]); // room [x, y] per hero
+const SHAFT=[222,470,36]; // the ninth hero stands at the foot of the shaft: [x, y, walking distance]
 const SPR=120,FEET=Math.round(249*SPR/256); // one hero frame in scene pixels, and where her boots end
 const ROCKX=224,ROCKY=302,ROCKW=128,ROCKH=114; // where the boulder sits in the shaft
 const rn=Array.from({length:4096},Math.random),R4=i=>rn[((i%4096)+4096)%4096];
@@ -85,20 +86,26 @@ function retro(c,cell,sharp){
   }catch(e){} // opened from file://: keep the unfiltered picture
   return c;
 }
-// Painted scenery, one pair per handcrafted zone (endless zones reuse them in order).
-const scenery=[1,2,3,4,5,6].map(n=>['bg','tun'].map(k=>{const i=new Image();i.onload=()=>queueBg();i.src='art/'+k+'-'+n+'.webp';return i}));
+// Painted scenery, one pair per zone for the first nine zones; deeper ones reuse them in order.
+const scenery=Array.from({length:ART_ZONES},(_,i)=>i+1).map(n=>['bg','tun'].map(k=>{const i=new Image();i.onload=()=>queueBg();i.src='art/'+k+'-'+n+'.webp';return i}));
 // Redrawing the cave is the expensive step, so pictures that arrive together share one redraw.
 function queueBg(){if(!sx||bgQueued)return;bgQueued=true;setTimeout(()=>{bgQueued=false;sceneBg()},60)}
+// chibi sheets hold 14 frames of 256x256; they are redrawn at scene resolution once loaded
+const sheetName={};
+function loadSheet(id){
+  const name=sheetName[id]=heroArt(id),im=new Image();
+  im.onload=()=>{
+    if(sheetName[id]!==name)return; // the outfit changed again while this was loading
+    const c=mk(SPR*14,SPR),x=c.getContext('2d');x.imageSmoothingQuality='high';
+    for(let f=0;f<14;f++)x.drawImage(im,f*256,0,256,256,f*SPR,0,SPR,SPR);
+    chibi[id]=retro(c,SPR,true);
+  };im.src='art/'+name+'-chibi.webp';
+}
 function sceneInit(){
   sx=$('#sc').getContext('2d');sx.imageSmoothingEnabled=false;fb=mk(SW,SH);fx=fb.getContext('2d');bg=mk(SW,SH);rockc=mk(ROCKW,ROCKH);
   HEROES.forEach((h,i)=>{
     sprites[h.id]=[0,1].map(f=>{const c=mk(24,28);heroSprite(c.getContext('2d'),h.c,f,i);return c});
-    // chibi sheets hold 14 frames of 256x256; they are redrawn at scene resolution once loaded
-    const im=new Image();im.onload=()=>{
-      const c=mk(SPR*14,SPR),x=c.getContext('2d');x.imageSmoothingQuality='high';
-      for(let f=0;f<14;f++)x.drawImage(im,f*256,0,256,256,f*SPR,0,SPR,SPR);
-      chibi[h.id]=retro(c,SPR,true);
-    };im.src='art/'+h.id+'-chibi.webp';
+    loadSheet(h.id);
   });
   sceneBg();requestAnimationFrame(sceneFrame);
 }
@@ -363,6 +370,8 @@ function sceneBg(){
   LANES.forEach((l,i)=>room(x,l,i,z,tun));
   const L=[[288,368,160],[288,40,140]];
   LANES.forEach(([a,b],i)=>{L.push([a+(i<4?163:61),b+29,116],[a+RW/2,b+84,124])});
+  timber(x,244,590,88,10); // the ledge the ninth hero stands on
+  L.push([288,556,100]);
   light(x,L);
   boulder(z);
 }
@@ -380,12 +389,13 @@ function sceneFrame(ms){
   lastDraw=ms;
   const t=ms/1e3,zn=zone(),z=ZONES[zn],x=fx;
   x.imageSmoothingEnabled=false;x.drawImage(bg,0,0);
-  if(zn%6===2){x.globalAlpha=.5+.3*Math.sin(t*2);rect(x,'#ff7a3d',244,SH-16,88,16);x.globalAlpha=1}
+  if(zn%ART_ZONES===2){x.globalAlpha=.5+.3*Math.sin(t*2);rect(x,'#ff7a3d',244,SH-16,88,16);x.globalAlpha=1}
   for(let i=0;i<4;i++){const q=(t*7+i*9)%34;x.globalAlpha=.45*(1-q/34);dot(x,'#c9c0e8',125+(Math.sin(t+i*2)*3|0)+(q/3|0),5-(q/6|0)+2,2+(q/11|0));x.globalAlpha=1} // chimney smoke
   HEROES.forEach((h,i)=>{
-    const u=own(h.id),l=LANES[i];if(!l)return;
+    const u=own(h.id),l=LANES[i]||SHAFT,inRoom=!!LANES[i];
+    if(sheetName[h.id]!==heroArt(h.id))loadSheet(h.id);
     x.globalAlpha=u?1:.45;
-    for(let k=0;k<(u?Math.min(u,2):1);k++){
+    for(let k=0;k<(u&&inRoom?Math.min(u,2):1);k++){
       let f,dir,fr;
       if(u){
         const q=(t*.45+k*2.3)%4,half=q%2,back=q>=2,mining=half>=1.3;
@@ -393,7 +403,7 @@ function sceneFrame(ms){
         const m=((half-1.3)/.6)%1; // one swing: slow wind-up, fast strike, short hold
         fr=half>=1.9?((half*20|0)===39?12:13):mining?6+[.16,.27,.56,.62,.87,1].findIndex(v=>m<v):Math.floor(t*(Date.now()<rallyUntil?18:9)+k*2)%6;
       }else{f=.5;dir=true;fr=13}
-      const cx=Math.round(l[0]+48+f*128),floor=l[1]+120,c=chibi[h.id];
+      const cx=Math.round(l[0]+48+f*(l[2]||128)),floor=l[1]+120,c=chibi[h.id];
       x.save();x.translate(cx,floor);x.scale(dir?1:-1,1);
       rect(x,'#0b051444',-20,-3,40,6);rect(x,'#0b051466',-14,-2,28,4);
       if(c)x.drawImage(c,fr*SPR,0,SPR,SPR,-SPR/2,-FEET,SPR,SPR);
@@ -401,6 +411,7 @@ function sceneFrame(ms){
       x.restore();
     }
     x.globalAlpha=1;
+    if(!inRoom)return;
     const lx=l[0]+(i<4?163:61),step=Math.floor(t*6+i*3)%4; // lantern flicker
     x.globalAlpha=[0,.12,.05,.18][step];dot(x,'#ffd27a',lx,l[1]+29,14);dot(x,'#fff6c9',lx,l[1]+29,7);x.globalAlpha=1;
   });
@@ -409,7 +420,7 @@ function sceneFrame(ms){
     for(let k=0;k<4;k++){const q=(t*1.4+k*.27+i*.13)%1,px=a+28+((k*58+i*34)%168),py=b+116-q*88|0;rect(x,k%2?'#fff':'#ffd34d',px,py,2,10);rect(x,k%2?'#fff':'#ffd34d',px-4,py+4,10,2)}
   });
   if(SET.parts)parts.forEach(p=>{
-    p.y+=DRIFT[zn%6]*p.v;p.x+=Math.sin(t+p.s)*.2;if(p.y<60)p.y=SH;if(p.y>SH)p.y=60;
+    p.y+=DRIFT[zn%ART_ZONES%DRIFT.length]*p.v;p.x+=Math.sin(t+p.s)*.2;if(p.y<60)p.y=SH;if(p.y>SH)p.y=60;
     const s=Math.sin(t*1.5+p.s);
     if(s>-.3){rect(x,z.c[1],p.x|0,p.y|0,2,2);if(s>.8){rect(x,z.c[1],(p.x|0)-2,p.y|0,6,2);rect(x,'#fff',p.x|0,p.y|0,2,2)}}
   });

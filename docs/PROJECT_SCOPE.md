@@ -13,7 +13,7 @@ An idle mining game that is pleasant in short phone sessions and keeps giving go
 Tap to get started, hire heroes and let them work, buy forge upgrades, go deeper through zones, **Ascend** for Starlight, **Transcend** for Cores, collect relics and awards.
 
 ## In scope (already built)
-Mining scene, 8 heroes, endless zones, two prestige layers, relics, daily quests and crates, awards, lucky veins, four abilities, settings, offline earnings, hero stories, rare boulders, zone guardians, a tutorial guide, sound and music, PWA, export/import save, optional cloud save and leaderboard.
+Mining scene, 9 heroes, unlockable outfits, endless zones, two prestige layers, relics, daily quests and crates, awards, lucky veins, four abilities, settings, offline earnings, hero stories, rare boulders, zone guardians, a tutorial guide, sound and music, PWA, export/import save, optional cloud save and leaderboard.
 
 ## Non-goals (proposed)
 Real-money purchases, ads, real-time multiplayer, a framework rewrite, paid backend services (stay on Firebase Spark).

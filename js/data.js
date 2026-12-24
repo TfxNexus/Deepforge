@@ -12,11 +12,13 @@ const BASE_ZONES=[
 ];
 
 // Endless zones: past the last handcrafted zone, new ones are generated forever (x100 ore needed, x3 bonus each).
-const ENDLESS=['Obsidian Reach','Aether Shelf','Bone Orchard','Mirror Deep','Ash Cathedral','Stormroot','Hollow Sun','Tidal Core'];
+// The first three have painted scenery of their own (ART_ZONES), so the list length matches the number of pictures.
+const ENDLESS=['Sunken Garden','Clockwork Deep','Starfall Abyss','Obsidian Reach','Aether Shelf','Bone Orchard','Mirror Deep','Ash Cathedral','Stormroot'];
+const ART_ZONES=9,ART_COLORS=[['#0b2440','#ff8fb1','#2f8f9d'],['#2b1a0a','#ffc14d','#9c7440'],['#10143a','#ffe27a','#5a5fb0']];
 function hx(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
 function genZone(i,t){
   const j=i-t.length,k=j+1,b=t[t.length-1],h=(i*47)%360;
-  return {n:ENDLESS[j%ENDLESS.length]+(j>=ENDLESS.length?' '+(Math.floor(j/ENDLESS.length)+1):''),at:b.at*100**k,m:b.m*3**k,c:[hx(h,45,12),hx(h,85,66),hx(h,35,45)],l:'Depth '+(i+1)+'. Nobody has been this deep before.'};
+  return {n:ENDLESS[j%ENDLESS.length]+(j>=ENDLESS.length?' '+(Math.floor(j/ENDLESS.length)+1):''),at:b.at*100**k,m:b.m*3**k,c:ART_COLORS[j%ART_ZONES]||[hx(h,45,12),hx(h,85,66),hx(h,35,45)],l:'Depth '+(i+1)+'. Nobody has been this deep before.'};
 }
 const ZONES=new Proxy(BASE_ZONES,{get(t,p,r){return typeof p==='string'&&/^\d+$/.test(p)&&+p>=t.length?genZone(+p,t):Reflect.get(t,p,r)}});
 
@@ -40,12 +42,21 @@ const HEROES=[
   {id:'vex',art:true,n:'Vex',role:'Rift Walker',b:130e3,r:420,c:'#b28dff',q:'Walks between layers of stone.'},
   {id:'iris',art:true,n:'Iris',role:'Star Caller',b:1.4e6,r:3000,c:'#ffe29a',q:'Calls down starlight to do the digging.'},
   {id:'kael',art:true,n:'Kael',role:'Crystal Singer',b:15e6,r:22e3,c:'#7ff0ff',q:'Hums at the stone until it cracks.'},
-  {id:'nyx',art:true,n:'Nyx',role:'Heart Delver',b:2.2e8,r:18e4,c:'#ff6fa3',q:'Digs where the world still beats.'}
+  {id:'nyx',art:true,n:'Nyx',role:'Heart Delver',b:2.2e8,r:18e4,c:'#ff6fa3',q:'Digs where the world still beats.'},
+  {id:'sora',art:true,n:'Sora',role:'Cartographer',b:3.5e9,r:1.5e6,c:'#e8586a',q:'Maps the depths, so no swing is wasted.'}
 ];
+
+// Alternative looks, one per hero. need = awards earned before it can be worn. Art: <hero>-<id> files in art/.
+const OUTFITS={brindle:{id:'winter',n:'Winter coat',need:5}};
 
 // Hero stories, shown with the portrait. Chapter i opens when that hero has reached level STORY_AT[i].
 const STORY_AT=[25,100,250];
 const STORIES={
+  sora:[
+    {t:'The blank page',x:'Sora came to Deepforge with a lantern and a book of empty maps. The others asked where she had mapped before. "Nowhere yet," she said. "That is why there is room."'},
+    {t:'Paper and oil',x:'She trims the lantern wick every morning and counts her pages twice. When the light runs low she does not guess the last corridor. She walks back tomorrow and draws it properly.'},
+    {t:'You are here',x:'On the newest page there is a small mark for each of the crew, drawn where they like to work. Under the entrance she has written one more word in neat letters: home.'}
+  ],
   brindle:[
     {t:'Blisters',x:'Brindle still keeps her first pickaxe, the one with the handle wrapped in tape. It gave her blisters for a month. "Good," she says. "Now my hands know something." She checks yours, nods, and passes you the tape.'},
     {t:'Lunch for eight',x:'Somebody has to remember the crew eats. Brindle packs eight tins every morning and pretends it is no trouble. Nyx gets extra pickles. Orrin gets no pickles. Get them the wrong way round and you will hear about it all shift.'},

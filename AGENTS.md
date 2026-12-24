@@ -83,7 +83,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 | Save key | `deepforge-v1` (device settings: `df-set`, mute flag: `df-mute`) |
 | Heroes / forge upgrades | 8 / 8 |
 | Relics / awards / daily quests | 12 / 18 / 3 |
-| Zones | 6 handcrafted, then generated forever |
+| Zones | 6 handcrafted, then generated forever (the first 9 zones have painted scenery) |
 | Pacing knobs | `TUNE` in `js/data.js` |
 
 ## 9. Starter prompt for a new AI chat

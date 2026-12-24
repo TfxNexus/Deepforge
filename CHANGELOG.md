@@ -2,6 +2,11 @@
 
 History before these docs were added is in `git log`.
 
+## Sora, a winter coat and new zones (cache v30)
+- Sora, the ninth hero, with her own stories. The "Full crew" award now needs her too, for players who don't have it yet.
+- A winter coat for Brindle, unlocked at 5 awards.
+- The first three endless zones are now the Sunken Garden, Clockwork Deep and Starfall Abyss, with their own scenery. Deeper zone names changed to match.
+
 ## Time to afford (cache v29)
 - Hero and Forge buttons, and the Ascend card, show how long your crew needs before you can pay. Taps and Crew Rally are not counted.
 

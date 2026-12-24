@@ -17,9 +17,9 @@ Reviewed 2026-12-23. The owner can reorder or delete anything. One milestone at 
 ## Phase 3: Characters and world
 - [ ] **M23: Crew chatter.** Heroes say short lines in the mine. **Done when:** it can be turned off.
 - [ ] **M24: Crew bonds.** Pairs of heroes give a bonus when both reach a level.
-- [ ] **M25: New zone scenery and names** for the endless depths (needs art from the owner).
-- [ ] **M26: Outfits.** Alternative hero looks earned through awards (needs art).
-- [ ] **M27: Ninth hero** (needs art).
+- [x] **M25: New zone scenery and names** for the endless depths Sunken Garden, Clockwork Deep and Starfall Abyss.
+- [x] **M26: Outfits.** Alternative hero looks earned through awards Brindle's winter coat, unlocked at 5 awards.
+- [x] **M27: Ninth hero** Sora, the cartographer.
 
 ## Phase 4: Reasons to return
 - [ ] **M28: Goals board.** Long targets with rewards, showing the next three.

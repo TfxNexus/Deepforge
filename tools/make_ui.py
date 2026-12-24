@@ -141,7 +141,7 @@ def card(name, accent):
     save(im, name)
 
 CARDS = {'card': '#8b7bb8', 'card-brindle': '#e0a458', 'card-moss': '#58d6c4', 'card-tamsin': '#ff7a3d', 'card-orrin': '#9fb4c8',
-         'card-vex': '#b28dff', 'card-iris': '#ffe29a', 'card-kael': '#7ff0ff', 'card-nyx': '#ff6fa3', 'card-done': '#ffd34d',
+         'card-vex': '#b28dff', 'card-iris': '#ffe29a', 'card-kael': '#7ff0ff', 'card-nyx': '#ff6fa3', 'card-sora': '#e8586a', 'card-done': '#ffd34d',
          'card-rc': '#aeb8c6', 'card-rr': '#5fb4ff', 'card-re': '#d28bff', 'card-rl': '#ffb347'}
 for n, c in CARDS.items(): card(n, c)
 
@@ -336,5 +336,5 @@ for name in ('oc', 'rally', 'blast', 'vein'):          # ability buttons are lar
 def pixel(src, dst, size, colours=128):
     im = Image.open(src).convert('RGB').resize(size, Image.LANCZOS)
     im.quantize(colours, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(dst, optimize=True)
-for h in ['brindle', 'moss', 'tamsin', 'orrin', 'vex', 'iris', 'kael', 'nyx']:
+for h in ['brindle', 'moss', 'tamsin', 'orrin', 'vex', 'iris', 'kael', 'nyx', 'sora', 'brindle-winter']:
     pixel(f'art/{h}-face.webp', f'art/{h}-face16.png', (60, 70))
