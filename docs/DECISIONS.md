@@ -65,3 +65,6 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 
 ## D-015: Outfits are unlocked by awards
 - **Decision:** Outfits are looks only and give no bonus. The winter coat needs 5 awards and can be worn all year.
+
+## D-016: Foreman choice
+- **Decision:** One hero at a time, chosen from a list on the Heroes tab, with a 10 minute wait between changes. The choice survives Ascension but only works while that hero is hired.

@@ -2,6 +2,9 @@
 
 History before these docs were added is in `git log`.
 
+## Foreman (cache v32)
+- Pick one hired hero to lead, at the top of the Heroes tab. Each gives a different bonus, and changing has a 10 minute wait.
+
 ## Help book (cache v31)
 - Brindle's explanations of the mine and every tab, under Settings, Guide. It opens at the tab you were on.
 

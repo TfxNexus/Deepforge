@@ -26,7 +26,8 @@ const ZONES=new Proxy(BASE_ZONES,{get(t,p,r){return typeof p==='string'&&/^\d+$/
 const TUNE={rate:.35,growth:1.22,   // hero output, and how much dearer each level gets
   hand:.1,tapShare:.001,overTap:3,  // tapping: ore per Brindle level, share of crew output per tap, Overcharge multiplier
   veinSecs:30,zonePow:.5,           // a lucky vein pays this many seconds of crew work; zone bonuses are softened by this power
-  starAt:1e8,starPow:.25,starBonus:.03,coreAt:100,corePow:.5,guardSecs:30,guardNeed:55, // zone guardians: time limit, and how many seconds of normal crew work they take
+  starAt:1e8,starPow:.25,starBonus:.03,coreAt:100,corePow:.5,bossCd:6e5,             // how long before the foreman can be changed again
+  guardSecs:30,guardNeed:55, // zone guardians: time limit, and how many seconds of normal crew work they take
   rockHits:100,rockPay:10,
   // rare boulders: odds = chance that a new rock is this kind, mult = how much more it pays than a plain one
   rare:{gold:{odds:.08,mult:4},gem:{odds:.02,mult:10}}};
@@ -45,6 +46,19 @@ const HEROES=[
   {id:'nyx',art:true,n:'Nyx',role:'Heart Delver',b:2.2e8,r:18e4,c:'#ff6fa3',q:'Digs where the world still beats.'},
   {id:'sora',art:true,n:'Sora',role:'Cartographer',b:3.5e9,r:1.5e6,c:'#e8586a',q:'Maps the depths, so no swing is wasted.'}
 ];
+
+// The foreman: one hired hero leads the crew and adds their own bonus. Numbers are used in js/rules.js.
+const FOREMEN={
+  brindle:{v:2,d:'Tap power doubled'},
+  moss:{v:.75,d:'Lucky veins come 25% sooner'},
+  tamsin:{v:1.5,d:'Dynamite pays 50% more'},
+  orrin:{v:.92,d:'Heroes cost 8% less'},
+  vex:{v:.25,d:'Offline gains +25%'},
+  iris:{v:1.2,d:'20% more Starlight when you Ascend'},
+  kael:{v:2,d:'Shattered boulders pay double'},
+  nyx:{v:1e4,d:'Crew Rally lasts 10s longer'},
+  sora:{v:10,d:'Guardian fights last 10s longer'}
+};
 
 // Alternative looks, one per hero. need = awards earned before it can be worn. Art: <hero>-<id> files in art/.
 const OUTFITS={brindle:{id:'winter',n:'Winter coat',need:5}};
@@ -175,6 +189,7 @@ const GUIDE_STEPS=[
 // One-off tips after the tutorial: each shows the first time when() is true.
 const GUIDE_TIPS=[
   {id:'guard',at:'#guard',when:()=>guardNext()>0,say:'A guardian! Your crew is too slow alone, so start the fight when Rally or Dynamite is ready. Losing costs nothing.'},
+  {id:'boss',at:'#boss',when:()=>!S.boss&&HEROES.filter(h=>own(h.id)).length>=2,say:'You have a crew now. Pick a foreman at the top of the Heroes tab: each of us brings a different bonus.'},
   {id:'vein',at:'#vein',when:()=>!$('#vein').hidden,say:'A lucky vein! Tap it before it disappears.'},
   {id:'asc',at:'aside nav [data-t=ascend]',when:()=>!S.asc&&gain()>=1,say:'You can Ascend now. Ore, heroes and forge reset, and the Starlight you gain stays forever. There is no rush.'},
   {id:'star',at:'aside nav [data-t=ascend]',when:()=>S.asc>0&&S.sp>=1,say:'You have Starlight to spend. The shop is under the Ascend button.'},
@@ -185,7 +200,7 @@ const GUIDE_TIPS=[
 // The help book (Settings, Help book). One entry per tab (id = its data-t), plus 'mine' for the left side.
 const HELP=[
   {id:'mine',t:'The mine',x:`Tap the rock to dig. Every ${TUNE.rockHits} hits it shatters for a bonus, and gold or gem rocks pay more. Tap lucky veins before they vanish. The four abilities (keys 1 to 4) are best saved for the right moment. A new zone brings a guardian: your crew does the fighting, so have Crew Rally or Dynamite ready. Losing costs nothing.`},
-  {id:'heroes',t:'Heroes',x:'We dig on our own, even while you are away (at least 75% speed, for 8 hours or more). Hold Buy to keep hiring. Some levels, starting at 10, double that hero\'s work. "in 4m" means how long until you can pay. Tap a portrait for the full picture and our stories.'},
+  {id:'heroes',t:'Heroes',x:'We dig on our own, even while you are away (at least 75% speed, for 8 hours or more). Hold Buy to keep hiring. Make one of us foreman for a bonus; you can change again after 10 minutes. Some levels, starting at 10, double that hero\'s work. "in 4m" means how long until you can pay. Tap a portrait for the full picture and our stories.'},
   {id:'forge',t:'Forge',x:'One-time upgrades for your taps or the whole crew. They last until you Ascend.'},
   {id:'ascend',t:'Ascend',x:'Ascending restarts ore, heroes and Forge. You gain Starlight, which makes everything stronger and buys permanent upgrades. Much later, Transcend trades Starlight and its shop for Cores, which are stronger still.'},
   {id:'relics',t:'Relics',x:'Relics give permanent bonuses. They come from lucky veins, quests, guardians, Ascension and Transcend. A duplicate levels the relic up.'},

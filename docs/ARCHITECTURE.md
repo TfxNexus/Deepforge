@@ -38,6 +38,7 @@ One global object `S`, created by `fresh()` and merged over the saved JSON by `l
 | `rel`, `ach`, `q` | Relics, awards, today's quests |
 | `taps`, `rock`, `kind`, `broken`, `rare` | Boulder progress and counts |
 | `outfit` | Outfit each hero is wearing |
+| `boss`, `bossAt` | Chosen foreman, and when it can change (bonuses are `FOREMEN` in `data.js`) |
 | `guard` | Deepest zone whose guardian is beaten |
 | `tut`, `tips` | Tutorial step (99 = finished) and tips already seen |
 | `cd`, `t`, `day`, `streak`, `nick`, `hide` | Cooldowns, last tick, daily crate, leaderboard |

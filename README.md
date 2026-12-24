@@ -12,6 +12,7 @@ Hire a crew of nine anime miners, let them dig while you are away, plan your upg
 - **Zones:** six handcrafted, then new ones generated forever, starting with the Sunken Garden, Clockwork Deep and Starfall Abyss. Each new zone has an optional 30 second guardian fight for a relic.
 - **Progression:** Forge upgrades, Ascension (Starlight) and Transcend (Cores), 12 relics, 18 awards (+2% each), 3 daily quests and a daily crate.
 - **Abilities:** Overcharge, Crew Rally, Dynamite and Vein Finder (keys 1-4), plus lucky veins.
+- **Foreman:** put one hero in charge for their own bonus.
 - **Planning:** buttons show how long until you can afford them.
 - **Idle friendly:** offline earnings at 75% or more, for up to 8 hours (longer with Time Dilation), with a welcome back window.
 - **Sound:** effects, plus optional music and ambience for each zone (off by default).

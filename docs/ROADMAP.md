@@ -9,7 +9,7 @@ Reviewed 2026-12-23. The owner can reorder or delete anything. One milestone at 
 - [x] **M18: Help book.** Brindle's explanations of every tab, readable any time. **Done when:** every tab has a short entry.
 
 ## Phase 2: Idle and planning
-- [ ] **M19: Foreman.** Pick one hero to lead; each gives a different bonus. **Done when:** switching has a cooldown and the choice is saved.
+- [x] **M19: Foreman.** Pick one hero to lead; each gives a different bonus. **Done when:** switching has a cooldown and the choice is saved.
 - [ ] **M20: Expeditions.** Send a hero away for 1, 4 or 8 hours for ore and relic chances. **Done when:** they finish while the game is closed.
 - [ ] **M21: Auto-hire.** A late unlock that buys the best hire for you. **Done when:** it can be switched off and keeps a reserve you choose.
 - [ ] **M22: Offline report.** Welcome back also shows quests, expeditions and what you can now afford.

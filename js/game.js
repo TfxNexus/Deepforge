@@ -73,7 +73,7 @@ function drawGuard(){
   $('#gname').textContent=ZONES[next].n+' guardian';
   $('#ginfo').textContent=fight?Math.max(0,Math.ceil((fight.end-Date.now())/1e3))+'s left':'Use Rally or Dynamite';
   $('#ghp').parentElement.hidden=!fight;if(fight)$('#ghp').style.width=fight.hp/fight.max*100+'%';
-  const b=$('#gfight'),label=fight?'Fighting':'Fight ('+TUNE.guardSecs+'s)';
+  const b=$('#gfight'),label=fight?'Fighting':'Fight ('+guardTime()+'s)';
   if(b.textContent!==label)b.textContent=label;b.disabled=!!fight;b.title='Win a relic. Your crew does the fighting, so have Crew Rally or Dynamite ready.';
 }
 
@@ -163,6 +163,22 @@ function showArt(h){
 // the picture, the Close button and the dark surround all close it; the story itself can be tapped and scrolled
 $('#artview').onclick=e=>{if(e.target===$('#artview')||e.target.closest('img,#artclose'))$('#artview').close()};
 
+// ---------- foreman ----------
+let bossList='';
+function drawBoss(){
+  const hired=HEROES.filter(h=>own(h.id)),box=$('#boss'),sel=$('#bsel');box.hidden=!hired.length;if(!hired.length)return;
+  const key=hired.map(h=>h.id).join();
+  if(key!==bossList){ // rebuild only when the crew changes, so an open list is not closed under the finger
+    bossList=key;sel.replaceChildren(new Option('Nobody yet',''),...hired.map(h=>new Option(h.n+': '+FOREMEN[h.id].d,h.id)));
+  }
+  const chosen=S.boss&&own(S.boss)?S.boss:'',wait=bossWait(Date.now());
+  if(document.activeElement!==sel||wait)sel.value=chosen;
+  sel.options[0].disabled=!!chosen;sel.disabled=wait>0;
+  const note=wait?'Can change in '+Math.ceil(wait/6e4)+'m':S.boss&&!chosen?'Hire '+HEROES.find(h=>h.id===S.boss).n+' again to get their bonus':chosen?'Ready to change':'Pick a hero for a bonus';
+  $('#binfo').textContent=(chosen?FOREMEN[chosen].d+'. ':'')+note;
+}
+$('#bsel').onchange=e=>{if(setBoss(e.target.value,Date.now())){e.target.blur();save()}drawBoss();ui()};
+
 // ---------- build lists once ----------
 HEROES.forEach(h=>{
   const d=document.createElement('div');d.className='card';d.id='h-'+h.id;d.style.setProperty('--hc',h.c);
@@ -199,7 +215,7 @@ function ui(){
   $('#znext').textContent=nx?'Next: '+nx.n+' at '+fmt(nx.at)+' ore this run':'Deepest zone reached';
   HEROES.forEach(h=>{
     const d=$('#h-'+h.id),u=own(h.id),n=qty(h),c=costN(h,n),m=MS.find(k=>k>u);
-    d.hidden=!(u||S.all>=h.b*.5);
+    d.hidden=!(u||S.all>=h.b*.5);d.classList.toggle('boss',S.boss===h.id&&u>0);
     const face=d.querySelector('img.face'),src='art/'+heroArt(h.id)+'-face16.png';if(face&&face.getAttribute('src')!==src)face.src=src;
     d.querySelector('.st').textContent='Lv '+u+(m?' · x2 at '+m:'')+' · '+fmt(heroRate(h))+'/s';
     const b=d.querySelector('button'),label='Buy '+n+'<br>'+fmt(c)+wait(c);
@@ -234,7 +250,7 @@ function tick(){
   const v=$('#vein');
   if(!v.hidden&&n>veinOff){v.hidden=true;veinAt=n+veinDelay()}
   else if(v.hidden&&n>=veinAt){v.style.left=(10+Math.random()*70)+'%';v.style.top=(30+Math.random()*45)+'%';v.hidden=false;veinOff=n+12e3}
-  drawGuard();ui();
+  drawGuard();drawBoss();ui();
 }
 sceneInit();
 veinAt=Date.now()+veinDelay();

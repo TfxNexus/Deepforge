@@ -238,3 +238,15 @@ test('the help book has an entry for every tab',()=>{
   assert.equal(tabs.length,8);
   for(const t of tabs)assert.ok(E.HELP.some(h=>h.id===t&&h.x),t);
 });
+
+test('foreman: must be hired, waits before changing, and the bonus stops while they are not hired',()=>{
+  const E=engine(),cd=E.TUNE.bossCd;
+  assert.deepEqual(Object.keys(E.FOREMEN).sort(),E.HEROES.map(h=>h.id).sort());
+  assert.equal(E.setBoss('orrin',0),false);
+  E.S.own={orrin:1,iris:1,sora:1};const full=E.disc();
+  assert.equal(E.setBoss('orrin',0),true);assert.ok(Math.abs(E.disc()-full*.92)<1e-9);
+  assert.equal(E.setBoss('iris',cd-1),false);assert.equal(E.setBoss('iris',cd),true);assert.equal(E.disc(),full);
+  E.S.run=E.oreForStars(10)*1.000001;assert.equal(E.gain(),10);
+  E.S.own={};assert.equal(E.boss('iris',1),1);assert.equal(E.S.boss,'iris');
+  E.S.own={sora:1};E.setBoss('sora',cd*3);assert.equal(E.guardTime(),E.TUNE.guardSecs+10);
+});
