@@ -6,7 +6,7 @@ Reviewed 2026-12-23. The owner can reorder or delete anything. One milestone at 
 - [x] **M15: Icon.** A real browser tab, home screen and install icon. **Done when:** the tab shows it and the manifest has a separate maskable icon.
 - [x] **M16: Brindle's guide.** A tutorial and one-off tips. **Done when:** a new player is led from the first tap to Quests, can skip or replay it, and existing players are not interrupted.
 - [x] **M17: Time to afford.** Each Buy button and the Ascend card say how long until you can pay. **Done when:** it updates with income and hides when already affordable.
-- [ ] **M18: Help book.** Brindle's explanations of every tab, readable any time. **Done when:** every tab has a short entry.
+- [x] **M18: Help book.** Brindle's explanations of every tab, readable any time. **Done when:** every tab has a short entry.
 
 ## Phase 2: Idle and planning
 - [ ] **M19: Foreman.** Pick one hero to lead; each gives a different bonus. **Done when:** switching has a cooldown and the choice is saved.

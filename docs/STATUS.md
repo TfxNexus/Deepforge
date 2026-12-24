@@ -1,9 +1,10 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v30)._
+_Last reviewed: 2026-12-23 (cache v31)._
 
-## Verified (v30)
-- `node --test`: 27 tests pass.
+## Verified (v31)
+- `node --test`: 28 tests pass.
+- Help book (v31): opens at the current tab and closes, in headless Chromium at 320 and 1366 px.
 - Sora, the winter coat (locked, worn, kept after reload) and zones 7 to 9 in headless Chromium at 390 and 1366 px, with no errors or missing files.
 - Time to afford (v29): shown, updating and hidden when affordable, in headless Chromium at 360 px.
 - Tutorial (v28): finished, skipped and replayed in headless Chromium at 360 and 1366 px; the bubble never covered its target.
@@ -18,7 +19,7 @@ _Last reviewed: 2026-12-23 (cache v30)._
 - M6: walk frames.
 
 ## Not tested
-v30 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
+v31 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
 
 ## Known issues
 1. **Saves made before v26** keep everything but earn more slowly, and next hero levels cost more.
@@ -29,12 +30,13 @@ v30 on a real phone or with real Firebase. The new icons have not been seen inst
 6. The leaderboard can be cheated (D-005/D-007).
 
 ## Next up
-M18: help book.
+M19: foreman.
 
 ## Session log
 
 | Date | What happened |
 |---|---|
+| 2026-12-24 | Help book (M18), v31. |
 | 2026-12-23 | Sora, winter coat, three zones (M25 to M27), v30. |
 | 2026-12-23 | Time to afford (M17), v29. |
 | 2026-12-23 | New roadmap; icons (M15) and Brindle's guide (M16), v28. |

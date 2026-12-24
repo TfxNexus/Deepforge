@@ -56,7 +56,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 10. The `border-image` slice numbers in `css/style.css` must match the frame sizes in `tools/make_ui.py`.
 11. `#guard` and `#vein` sit inside `#scene`. Taps on them must not count as mining (see the `pointerdown` handlers in `game.js` and `fx.js`).
 12. Compare saves with `cmpSave` in `rules.js`. Starlight alone is wrong, because Transcend resets it.
-13. The guide points at elements by selector (`GUIDE_STEPS`, `GUIDE_TIPS` in `data.js`). Renaming an id or tab breaks a step.
+13. The guide points at elements by selector (`GUIDE_STEPS`, `GUIDE_TIPS` in `data.js`). Renaming an id or tab breaks a step. `HELP` needs an entry for every tab, and its text must be updated when a rule changes.
 
 ## 6. How to work on a task
 

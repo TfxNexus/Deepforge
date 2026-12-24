@@ -170,7 +170,7 @@ const GUIDE_STEPS=[
   {say:'Abilities are strongest when you save them for the right moment. Tap one, or press 1 to 4.',at:'#abil',next:'Got it'},
   {say:'When progress slows, Ascend: you start again with permanent boosts. Open Ascend to see how far off it is.',at:'aside nav [data-t=ascend]',open:'ascend'},
   {say:'Quests give ore and relics every day. Have a look.',at:'aside nav [data-t=quests]',open:'quests'},
-  {say:"That's the basics. I'll pop up when something new happens. You can replay this from Settings.",next:'Start digging'}
+  {say:"That's the basics. I'll pop up when something new happens. My help book and this tour are in Settings.",next:'Start digging'}
 ];
 // One-off tips after the tutorial: each shows the first time when() is true.
 const GUIDE_TIPS=[
@@ -180,4 +180,17 @@ const GUIDE_TIPS=[
   {id:'star',at:'aside nav [data-t=ascend]',when:()=>S.asc>0&&S.sp>=1,say:'You have Starlight to spend. The shop is under the Ascend button.'},
   {id:'crate',at:'#crate',when:()=>!$('#crate').hidden,say:'Your daily crate is here. Come back each day to keep the streak.'},
   {id:'core',at:'aside nav [data-t=ascend]',when:()=>!S.cores&&coreGain()>=1,say:'You can Transcend for Cores. It also resets Starlight, so read the card first.'}
+];
+
+// The help book (Settings, Help book). One entry per tab (id = its data-t), plus 'mine' for the left side.
+const HELP=[
+  {id:'mine',t:'The mine',x:`Tap the rock to dig. Every ${TUNE.rockHits} hits it shatters for a bonus, and gold or gem rocks pay more. Tap lucky veins before they vanish. The four abilities (keys 1 to 4) are best saved for the right moment. A new zone brings a guardian: your crew does the fighting, so have Crew Rally or Dynamite ready. Losing costs nothing.`},
+  {id:'heroes',t:'Heroes',x:'We dig on our own, even while you are away (at least 75% speed, for 8 hours or more). Hold Buy to keep hiring. Some levels, starting at 10, double that hero\'s work. "in 4m" means how long until you can pay. Tap a portrait for the full picture and our stories.'},
+  {id:'forge',t:'Forge',x:'One-time upgrades for your taps or the whole crew. They last until you Ascend.'},
+  {id:'ascend',t:'Ascend',x:'Ascending restarts ore, heroes and Forge. You gain Starlight, which makes everything stronger and buys permanent upgrades. Much later, Transcend trades Starlight and its shop for Cores, which are stronger still.'},
+  {id:'relics',t:'Relics',x:'Relics give permanent bonuses. They come from lucky veins, quests, guardians, Ascension and Transcend. A duplicate levels the relic up.'},
+  {id:'quests',t:'Quests',x:'Three new quests each day. Each pays ore and a relic. There is also a daily crate at the top of the screen, bigger for every day in a row.'},
+  {id:'ranks',t:'Ranks',x:'Compare depth with other players. You need an account. Depth comes from all the ore you have ever dug, and you can hide yourself.'},
+  {id:'awards',t:'Awards',x:'Long-term goals. Each one adds 2% to everything for good, and 5 of them unlock a winter coat for me.'},
+  {id:'account',t:'Account',x:'Your game saves on this device. Sign in to keep a cloud copy too. Settings can export a backup code. Reset clears this device only, so log out first if you want a fresh start.'}
 ];

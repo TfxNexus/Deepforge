@@ -18,7 +18,7 @@ Hire a crew of nine anime miners, let them dig while you are away, plan your upg
 - **Online (optional):** accounts, cloud saves and a live leaderboard on the Firebase free plan.
 - **Installable:** works as a PWA and offline.
 
-A guide, Brindle, walks new players through the first minutes and gives a tip when something new appears. Turn tips off or replay the tutorial in Settings.
+A guide, Brindle, walks new players through the first minutes and gives a tip when something new appears. Settings has her help book, and lets you turn tips off or replay the tutorial.
 
 ## How to play
 

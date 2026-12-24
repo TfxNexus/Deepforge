@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
-<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/style.css?v=31">
 </head><body>
 <header><b>Deepforge</b><div class="head"><button id="crate" hidden><img src="art/ui/i-crate.png" alt="">Daily crate</button><span id="zone"></span><button id="gear" aria-label="Settings"><img src="art/ui/i-gear.png" alt=""><span>Settings</span></button></div></header>
 <div id="toast"></div>
@@ -30,6 +30,10 @@
   <div class="haul"><img src="art/ui/i-gem.png" alt=""><b id="awayore"></b></div>
   <p id="awaynote"></p>
   <button>Back to the mine</button>
+</div></dialog>
+<dialog id="help" aria-labelledby="helphead"><div class="sheet">
+  <div class="top"><h2 id="helphead">Help book</h2><button id="helpclose">Done</button></div>
+  <div id="helplist"></div>
 </div></dialog>
 <dialog id="settings"><div class="sheet">
   <div class="top"><h2>Settings</h2><button id="setclose">Done</button></div>
@@ -53,7 +57,7 @@
     <label>Show the camp board on wide screens<input type="checkbox" data-set="camp"></label>
   <h3>Guide</h3>
     <label>Tips from Brindle<input type="checkbox" data-set="guide"></label>
-    <button id="replay">Replay tutorial</button>
+    <div class="seg"><button id="helpopen">Help book</button><button id="replay">Replay tutorial</button></div>
   <h3>Save data</h3>
     <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
 </div></dialog>
@@ -116,18 +120,18 @@
     </section>
   </aside>
 </div>
-<script src="js/data.js?v=30"></script>
-<script src="js/settings.js?v=30"></script>
-<script src="js/rules.js?v=30"></script>
-<script src="js/scene.js?v=30"></script>
-<script src="js/achievements.js?v=30"></script>
-<script src="js/layers.js?v=30"></script>
-<script src="js/game.js?v=30"></script>
-<script src="js/fx.js?v=30"></script>
-<script src="js/music.js?v=30"></script>
-<script src="js/camp.js?v=30"></script>
-<script src="js/abilities.js?v=30"></script>
-<script src="js/guide.js?v=30"></script>
-<script src="js/pwa.js?v=30"></script>
-<script type="module" src="js/cloud.js?v=30"></script>
+<script src="js/data.js?v=31"></script>
+<script src="js/settings.js?v=31"></script>
+<script src="js/rules.js?v=31"></script>
+<script src="js/scene.js?v=31"></script>
+<script src="js/achievements.js?v=31"></script>
+<script src="js/layers.js?v=31"></script>
+<script src="js/game.js?v=31"></script>
+<script src="js/fx.js?v=31"></script>
+<script src="js/music.js?v=31"></script>
+<script src="js/camp.js?v=31"></script>
+<script src="js/abilities.js?v=31"></script>
+<script src="js/guide.js?v=31"></script>
+<script src="js/pwa.js?v=31"></script>
+<script type="module" src="js/cloud.js?v=31"></script>
 </body></html>

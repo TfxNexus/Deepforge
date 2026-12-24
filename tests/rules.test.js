@@ -232,3 +232,9 @@ test('an outfit needs awards, and endless names line up with their scenery',()=>
   assert.equal(E.ENDLESS.length,E.ART_ZONES);
   assert.equal(E.ZONES[6].n,'Sunken Garden');assert.equal(E.ZONES[15].n,'Sunken Garden 2');
 });
+
+test('the help book has an entry for every tab',()=>{
+  const E=engine(),tabs=[...read('index.html').matchAll(/data-t="(\w+)"/g)].map(m=>m[1]);
+  assert.equal(tabs.length,8);
+  for(const t of tabs)assert.ok(E.HELP.some(h=>h.id===t&&h.x),t);
+});

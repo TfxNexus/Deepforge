@@ -2,6 +2,9 @@
 
 History before these docs were added is in `git log`.
 
+## Help book (cache v31)
+- Brindle's explanations of the mine and every tab, under Settings, Guide. It opens at the tab you were on.
+
 ## Sora, a winter coat and new zones (cache v30)
 - Sora, the ninth hero, with her own stories. The "Full crew" award now needs her too, for players who don't have it yet.
 - A winter coat for Brindle, unlocked at 5 awards.

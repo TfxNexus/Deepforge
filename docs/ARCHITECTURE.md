@@ -16,7 +16,7 @@
 | `js/music.js` | Zone music and ambience (WebAudio, shares the `fx.js` audio context) |
 | `js/camp.js` | Camp board on wide screens: crew output, next hire, quests, records |
 | `js/abilities.js` | Ability bar; cooldowns saved in `S.cd` |
-| `js/guide.js` | Tutorial and tips: the bubble and highlight ring; steps are data in `data.js` |
+| `js/guide.js` | Help book (`HELP` in `data.js`), tutorial and tips: the bubble and highlight ring; steps are data in `data.js` |
 | `tools/make_icons.py`, `icons/`, `favicon.ico` | App icons, built from Brindle's portrait |
 | `js/pwa.js`, `sw.js`, `manifest.webmanifest` | Install and offline support |
 | `js/cloud.js` | Firebase auth, cloud save, leaderboard |

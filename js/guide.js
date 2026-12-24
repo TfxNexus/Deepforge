@@ -66,6 +66,19 @@
   };
   skip.onclick=()=>{S.tut=GUIDE_STEPS.length;save();draw()};
   $('#replay').onclick=()=>{S.tut=0;S.tips={};tip=shown=null;openTab('heroes');$('#settings').close();save();draw()};
+  // the help book: the same guide, readable any time. It opens at the tab you were on.
+  const book=$('#help');
+  $('#helplist').replaceChildren(...HELP.map(h=>{
+    const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');
+    d.id='help-'+h.id;s.textContent=h.t;p.textContent=h.x;d.append(s,p);return d;
+  }));
+  $('#helpopen').onclick=()=>{
+    const tab=$('aside nav button.on').dataset.t;
+    HELP.forEach(h=>$('#help-'+h.id).open=h.id===tab);
+    $('#settings').close();book.showModal();
+  };
+  $('#helpclose').onclick=()=>book.close();
+  book.addEventListener('click',e=>{if(e.target===book)book.close()});
   addEventListener('resize',draw);addEventListener('scroll',draw,true);
   setInterval(draw,200);
 })();
