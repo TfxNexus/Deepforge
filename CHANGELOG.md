@@ -2,6 +2,9 @@
 
 History before these docs were added is in `git log`.
 
+## Expeditions (cache v33)
+- Send one hired hero away for 1, 4 or 8 hours, from the Quests tab. They finish while the game is closed and bring ore and relics.
+
 ## Foreman (cache v32)
 - Pick one hired hero to lead, at the top of the Heroes tab. Each gives a different bonus, and changing has a 10 minute wait.
 

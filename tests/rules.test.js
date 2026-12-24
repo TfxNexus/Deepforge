@@ -250,3 +250,20 @@ test('foreman: must be hired, waits before changing, and the bonus stops while t
   E.S.own={};assert.equal(E.boss('iris',1),1);assert.equal(E.S.boss,'iris');
   E.S.own={sora:1};E.setBoss('sora',cd*3);assert.equal(E.guardTime(),E.TUNE.guardSecs+10);
 });
+
+test('expedition: one at a time, finishes by the clock, pays once',()=>{
+  const E=engine();
+  assert.equal(E.startTrip('moss',1,0),false);
+  E.S.own={moss:10};
+  assert.equal(E.startTrip('moss',2,0),false);assert.equal(E.startTrip('moss',4,0),true);assert.equal(E.startTrip('moss',1,0),false);
+  assert.equal(E.endTrip(4*36e5-1),null);assert.equal(E.tripLeft(-1e9),4*36e5);
+  const expect=E.tripOre('moss',4),had=E.S.ore,r=E.endTrip(4*36e5);
+  assert.equal(r.relics,1);assert.ok(Math.abs(E.S.ore-had-expect)<1e-6);assert.equal(E.endTrip(9e9),null);
+});
+
+test('longer expeditions bring more in total, with less per hour',()=>{
+  const {TRIPS}=engine();
+  for(let i=1;i<TRIPS.length;i++){
+    assert.ok(TRIPS[i].h*TRIPS[i].share>TRIPS[i-1].h*TRIPS[i-1].share);assert.ok(TRIPS[i].share<TRIPS[i-1].share);
+  }
+});

@@ -47,6 +47,10 @@ const HEROES=[
   {id:'sora',art:true,n:'Sora',role:'Cartographer',b:3.5e9,r:1.5e6,c:'#e8586a',q:'Maps the depths, so no swing is wasted.'}
 ];
 
+// Expeditions: one hero at a time. share = part of the crew's income for those hours that they bring home,
+// relics = relics for sure, chance = odds of one more.
+const TRIPS=[{h:1,share:.2,relics:0,chance:.25},{h:4,share:.15,relics:1,chance:0},{h:8,share:.12,relics:2,chance:0}];
+
 // The foreman: one hired hero leads the crew and adds their own bonus. Numbers are used in js/rules.js.
 const FOREMEN={
   brindle:{v:2,d:'Tap power doubled'},
@@ -190,6 +194,7 @@ const GUIDE_STEPS=[
 const GUIDE_TIPS=[
   {id:'guard',at:'#guard',when:()=>guardNext()>0,say:'A guardian! Your crew is too slow alone, so start the fight when Rally or Dynamite is ready. Losing costs nothing.'},
   {id:'boss',at:'#boss',when:()=>!S.boss&&HEROES.filter(h=>own(h.id)).length>=2,say:'You have a crew now. Pick a foreman at the top of the Heroes tab: each of us brings a different bonus.'},
+  {id:'trip',at:'aside nav [data-t=quests]',when:()=>tripDone(Date.now()),say:'Your expedition is back! Collect it on the Quests tab.'},
   {id:'vein',at:'#vein',when:()=>!$('#vein').hidden,say:'A lucky vein! Tap it before it disappears.'},
   {id:'asc',at:'aside nav [data-t=ascend]',when:()=>!S.asc&&gain()>=1,say:'You can Ascend now. Ore, heroes and forge reset, and the Starlight you gain stays forever. There is no rush.'},
   {id:'star',at:'aside nav [data-t=ascend]',when:()=>S.asc>0&&S.sp>=1,say:'You have Starlight to spend. The shop is under the Ascend button.'},
@@ -204,7 +209,7 @@ const HELP=[
   {id:'forge',t:'Forge',x:'One-time upgrades for your taps or the whole crew. They last until you Ascend.'},
   {id:'ascend',t:'Ascend',x:'Ascending restarts ore, heroes and Forge. You gain Starlight, which makes everything stronger and buys permanent upgrades. Much later, Transcend trades Starlight and its shop for Cores, which are stronger still.'},
   {id:'relics',t:'Relics',x:'Relics give permanent bonuses. They come from lucky veins, quests, guardians, Ascension and Transcend. A duplicate levels the relic up.'},
-  {id:'quests',t:'Quests',x:'Three new quests each day. Each pays ore and a relic. There is also a daily crate at the top of the screen, bigger for every day in a row.'},
+  {id:'quests',t:'Quests',x:'Three new quests each day. Each pays ore and a relic. You can also send one hired hero on a 1, 4 or 8 hour expedition. The crew keeps its full speed, a higher hero level brings home more, and the ore is counted when you collect. There is also a daily crate at the top of the screen, bigger for every day in a row.'},
   {id:'ranks',t:'Ranks',x:'Compare depth with other players. You need an account. Depth comes from all the ore you have ever dug, and you can hide yourself.'},
   {id:'awards',t:'Awards',x:'Long-term goals. Each one adds 2% to everything for good, and 5 of them unlock a winter coat for me.'},
   {id:'account',t:'Account',x:'Your game saves on this device. Sign in to keep a cloud copy too. Settings can export a backup code. Reset clears this device only, so log out first if you want a fresh start.'}

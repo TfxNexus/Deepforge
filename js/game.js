@@ -179,6 +179,38 @@ function drawBoss(){
 }
 $('#bsel').onchange=e=>{if(setBoss(e.target.value,Date.now())){e.target.blur();save()}drawBoss();ui()};
 
+// ---------- expeditions ----------
+let tripList='',tripNote=''; // what the last one brought, kept on the card because a toast can be replaced at once
+const heroName=id=>(HEROES.find(h=>h.id===id)||{n:'Your hero'}).n;
+function drawTrip(){
+  const now=Date.now(),hired=HEROES.filter(h=>own(h.id)),sel=$('#esel'),trip=S.trip,done=tripDone(now);
+  const key=hired.map(h=>h.id).join();
+  if(key!==tripList){
+    const was=sel.value;tripList=key;sel.replaceChildren(...hired.map(h=>new Option(h.n,h.id)));
+    if(hired.some(h=>h.id===was))sel.value=was;
+  }
+  $('#epick').hidden=!!trip||!hired.length;$('#eget').hidden=!done;
+  $('#einfo').textContent=trip?(done?heroName(trip.id)+' is back!':heroName(trip.id)+' is away. Back in '+eta(tripLeft(now)/1e3,0,1)+'.')
+    :tripNote||(hired.length?'Send one hero exploring for ore and relics.':'Hire a hero first.');
+  if(!trip&&sel.value)TRIPS.forEach(t=>{
+    const b=$('#trip-'+t.h),label=t.h+'h<small>'+fmt(tripOre(sel.value,t.h))+' ore<br>'+(t.relics?t.relics+' relic'+(t.relics>1?'s':''):t.chance*100+'% relic')+'</small>';
+    if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label}
+  });
+  $('aside nav [data-t=quests]').classList.toggle('ding',done);
+  if(done&&!trip.told){trip.told=1;toast(heroName(trip.id)+' is back from the expedition!')}
+}
+TRIPS.forEach(t=>{
+  const b=document.createElement('button');b.id='trip-'+t.h;
+  b.onclick=()=>{if(startTrip($('#esel').value,t.h,Date.now())){tripNote='';save();drawTrip()}};
+  $('#ebtns').appendChild(b);
+});
+$('#esel').onchange=()=>drawTrip();
+$('#eget').onclick=()=>{
+  const r=endTrip(Date.now());if(!r)return;
+  const found=[];for(let i=0;i<r.relics;i++){rollRelic();found.push($('#toast').textContent.replace('Relic: ',''))}
+  tripNote=heroName(r.id)+' brought '+fmt(r.ore)+' ore'+(found.length?' and '+found.join(', '):'')+'.';toast(tripNote);save();drawTrip();ui();
+};
+
 // ---------- build lists once ----------
 HEROES.forEach(h=>{
   const d=document.createElement('div');d.className='card';d.id='h-'+h.id;d.style.setProperty('--hc',h.c);
@@ -250,7 +282,7 @@ function tick(){
   const v=$('#vein');
   if(!v.hidden&&n>veinOff){v.hidden=true;veinAt=n+veinDelay()}
   else if(v.hidden&&n>=veinAt){v.style.left=(10+Math.random()*70)+'%';v.style.top=(30+Math.random()*45)+'%';v.hidden=false;veinOff=n+12e3}
-  drawGuard();drawBoss();ui();
+  drawGuard();drawBoss();drawTrip();ui();
 }
 sceneInit();
 veinAt=Date.now()+veinDelay();

@@ -68,3 +68,7 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 
 ## D-016: Foreman choice
 - **Decision:** One hero at a time, chosen from a list on the Heroes tab, with a 10 minute wait between changes. The choice survives Ascension but only works while that hero is hired.
+
+## D-017: Expeditions
+- **Decision:** One at a time. The crew keeps mining at full speed. Ore is worked out when collected, from the crew's speed then.
+- **Why:** Ore fixed at departure could be carried into a new run after Ascending.

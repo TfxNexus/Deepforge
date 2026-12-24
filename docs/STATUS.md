@@ -1,9 +1,10 @@
 # Status
 
-_Last reviewed: 2026-12-23 (cache v32)._
+_Last reviewed: 2026-12-23 (cache v33)._
 
-## Verified (v32)
-- `node --test`: 29 tests pass.
+## Verified (v33)
+- `node --test`: 31 tests pass.
+- Expeditions (v33): sent, finished while the page was closed and collected once, in headless Chromium at 320 and 1366 px.
 - Foreman (v32): picked, locked for 10 minutes and kept after reload, in headless Chromium at 320 and 1366 px. The new bonuses have not been simulated.
 - Help book (v31): opens at the current tab and closes, in headless Chromium at 320 and 1366 px.
 - Sora, the winter coat (locked, worn, kept after reload) and zones 7 to 9 in headless Chromium at 390 and 1366 px, with no errors or missing files.
@@ -20,7 +21,7 @@ _Last reviewed: 2026-12-23 (cache v32)._
 - M6: walk frames.
 
 ## Not tested
-v32 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
+v33 on a real phone or with real Firebase. The new icons have not been seen installed. The cloud comparison fix is covered by a unit test only. The pacing has only been simulated, and nobody has reported listening to the music.
 
 ## Known issues
 1. **Saves made before v26** keep everything but earn more slowly, and next hero levels cost more.
@@ -31,12 +32,13 @@ v32 on a real phone or with real Firebase. The new icons have not been seen inst
 6. The leaderboard can be cheated (D-005/D-007).
 
 ## Next up
-M20: expeditions.
+M21: auto-hire.
 
 ## Session log
 
 | Date | What happened |
 |---|---|
+| 2026-12-24 | Expeditions (M20), v33. |
 | 2026-12-24 | Foreman (M19), v32. |
 | 2026-12-24 | Help book (M18), v31. |
 | 2026-12-23 | Sora, winter coat, three zones (M25 to M27), v30. |

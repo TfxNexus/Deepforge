@@ -44,6 +44,20 @@ const setBoss=(id,now)=>{
   S.boss=id;S.bossAt=now+TUNE.bossCd;return true;
 };
 
+// Expeditions run on the clock, so they finish while the game is closed. S.trip = {id, h, end}.
+const tripType=h=>TRIPS.find(t=>t.h===h);
+const tripLeft=now=>S.trip?Math.max(0,Math.min(S.trip.h*36e5,S.trip.end-now)):0; // ms
+const tripDone=now=>!!S.trip&&!tripLeft(now);
+// paid at the crew's speed at the time of collecting, so nothing is carried over an Ascension
+const tripOre=(id,h)=>Math.max(500,steadyCps()*h*3600*tripType(h).share*(1+Math.min(1,own(id)/100)));
+const startTrip=(id,h,now)=>{if(S.trip||!own(id)||!tripType(h))return false;S.trip={id,h,end:now+h*36e5};return true};
+// Ends a finished trip and pays the ore. Returns {id, ore, relics}, or null if there is nothing to collect.
+const endTrip=now=>{
+  if(!tripDone(now))return null;
+  const {id,h}=S.trip,t=tripType(h),ore=tripOre(id,h);earn(ore);S.trip=null;
+  return {id,ore,relics:t.relics+(Math.random()<t.chance?1:0)};
+};
+
 // relics, awards, prestige multipliers
 const relLv=id=>(S.rel&&S.rel[id])||0;
 const relA=type=>RELICS.reduce((a,r)=>a+(r.type===type?r.v*Math.pow(relLv(r.id),.8):0),0);

@@ -395,7 +395,7 @@ function sceneFrame(ms){
     const u=own(h.id),l=LANES[i]||SHAFT,inRoom=!!LANES[i];
     if(sheetName[h.id]!==heroArt(h.id))loadSheet(h.id);
     x.globalAlpha=u?1:.45;
-    for(let k=0;k<(u&&inRoom?Math.min(u,2):1);k++){
+    for(let k=0;k<(S.trip&&S.trip.id===h.id?0:u&&inRoom?Math.min(u,2):1);k++){
       let f,dir,fr;
       if(u){
         const q=(t*.45+k*2.3)%4,half=q%2,back=q>=2,mining=half>=1.3;

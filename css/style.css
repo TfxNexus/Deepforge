@@ -294,6 +294,9 @@ input{font:inherit;width:100%;padding:8px 10px;border:3px solid var(--night);box
 .eta{display:block;font-size:calc(11px*var(--fs));opacity:.85}
 #help details{padding:6px 0;border-bottom:2px solid var(--night)}#help summary{cursor:pointer;font-family:var(--head);color:var(--gold)}#help p{margin:6px 0 2px;line-height:1.45}
 #boss label{font-family:var(--head);color:var(--gold);margin-right:8px}
-#bsel{max-width:100%;font:inherit;background:#0d0818;color:var(--ink);border:3px solid var(--night);box-shadow:0 0 0 2px #8b7bb8;padding:4px}
+#esel,#bsel{max-width:100%;font:inherit;background:#0d0818;color:var(--ink);border:3px solid var(--night);box-shadow:0 0 0 2px #8b7bb8;padding:4px}
 #boss>div{flex:1;min-width:0}#boss small{display:block;margin-top:4px}
 .card.boss b::after{content:' \2605';color:var(--gold)}
+#trip>div{flex:1;min-width:0}#trip b{font-family:var(--head);color:var(--gold)}#trip small{display:block}
+#trip .seg button{border-width:8px}#trip .seg small{font-size:calc(11px*var(--fs))}#epick select{margin:6px 0}
+aside nav button.ding{filter:drop-shadow(0 0 6px var(--gold)) brightness(1.25)}
