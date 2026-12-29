@@ -34,7 +34,7 @@ v34 on a real phone or with real Firebase. Deleting the cloud copy was tested wi
 1. **Saves made before v26** keep everything but earn more slowly, and next hero levels cost more.
 2. **Old saves with much Starlight get far more Cores** from their next Transcend (about 14 times), because `coreAt` went from 20,000 to 100.
 3. Offline earnings can exceed 100% with high relic levels. This is intended (D-012).
-4. **`firestore.rules` changed in v34** and must be published in the Firebase console. Until then, deleting the cloud copy writes an empty save over it instead.
+4. The `firestore.rules` from v34 were published on 2026-12-29. Deleting a cloud copy has not been tried with a real account yet.
 5. Tap power on advanced saves dropped in v19, when a double multiplier was fixed.
 6. The leaderboard can be cheated (D-005/D-007).
 7. Expedition notifications need the game open in the background (D-023).
