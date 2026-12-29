@@ -29,6 +29,7 @@
   <p id="awaytime"></p>
   <div class="haul"><img src="art/ui/i-gem.png" alt=""><b id="awayore"></b></div>
   <p id="awaynote"></p>
+  <ul id="awaylist"></ul>
   <button>Back to the mine</button>
 </div></dialog>
 <dialog id="help" aria-labelledby="helphead"><div class="sheet">
@@ -54,6 +55,7 @@
     <label>Battery saver (30 frames a second)<input type="checkbox" data-set="battery"></label>
   <h3>Game</h3>
     <label>Ask before Ascend and Transcend<input type="checkbox" data-set="confirm"></label>
+    <label>Crew chatter in the mine<input type="checkbox" data-set="chatter"></label>
     <label>Show the camp board on wide screens<input type="checkbox" data-set="camp"></label>
   <h3>Guide</h3>
     <label>Tips from Brindle<input type="checkbox" data-set="guide"></label>
@@ -77,6 +79,7 @@
       <div id="banner"></div>
       <div id="guard" hidden><div><b id="gname"></b><small id="ginfo"></small><div class="bar"><i id="ghp"></i></div></div><button id="gfight"></button></div>
       <div id="hint">Tap the rock to mine</div>
+      <div id="say" aria-hidden="true"><b></b><span></span></div>
       <button id="vein" hidden>Lucky vein</button>
     </div>
     <div class="bar"><i id="zbar"></i></div>
@@ -90,7 +93,9 @@
     <section id="heroes" class="on">
       <div class="seg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Max</button></div>
       <div id="boss" class="card f" hidden><div><label for="bsel">Foreman</label><select id="bsel"></select><small id="binfo"></small></div></div>
+      <div id="auto" class="card f" hidden><div><label class="tick"><input type="checkbox" id="aon"><b>Auto-hire</b></label><label for="akeep">Always keep</label> <select id="akeep"><option value="0">no ore</option><option value="300">5 minutes of ore</option><option value="1800">30 minutes of ore</option><option value="7200">2 hours of ore</option></select><small id="ainfo"></small></div></div>
       <div id="hl"></div>
+      <h3>Crew bonds</h3><p class="pre" id="bondinfo"></p><div id="bonds"></div>
     </section>
     <section id="forge"><div id="fl"></div><p id="fe" class="pre"></p></section>
     <section id="ascend">
@@ -136,6 +141,7 @@
 <script src="js/music.js?v=33"></script>
 <script src="js/camp.js?v=33"></script>
 <script src="js/abilities.js?v=33"></script>
+<script src="js/crew.js?v=33"></script>
 <script src="js/guide.js?v=33"></script>
 <script src="js/pwa.js?v=33"></script>
 <script type="module" src="js/cloud.js?v=33"></script>

@@ -7,18 +7,7 @@
     d.style.setProperty('--hc',h.c);$('#crew').appendChild(d);return d;
   });
   let pick=null;
-  // the hire that adds the most ore per second for each ore spent, preferring ones you can pay for now
-  function bestHire(){
-    let best=null,score=0;
-    for(const h of HEROES){
-      if($('#h-'+h.id).hidden)continue;
-      const u=own(h.id),next=2**MS.filter(n=>u+1>=n).length;
-      const add=h.r*(next*(u+1)-ms(h)*u),cost=costN(h,1),s=add/cost*(S.ore>=cost?1e6:1);
-      if(s>score){score=s;best=h}
-    }
-    return best;
-  }
-  $('#best').onclick=()=>{if(!pick)return;const c=costN(pick,1);if(S.ore>=c){S.ore-=c;S.own[pick.id]=own(pick.id)+1;S.bought=(S.bought||0)+1;beep(520,.1,'triangle',.06,1.6);draw()}};
+  $('#best').onclick=()=>{if(pick&&hireHero(pick,1)){beep(520,.1,'triangle',.06,1.6);draw()}};
   function draw(){
     const total=cps();
     HEROES.forEach((h,i)=>{
@@ -28,7 +17,7 @@
       crew[i].title=h.n+', level '+own(h.id);
       const img=crew[i].querySelector('img'),src='art/'+heroArt(h.id)+'-face16.png';if(img.getAttribute('src')!==src)img.src=src;
     });
-    pick=bestHire();
+    pick=bestHire(S.ore)||bestHire(Infinity);
     const b=$('#best'),c=pick?costN(pick,1):0;
     b.textContent=pick?'Hire '+pick.n+' for '+fmt(c):'Tap the rock first';b.disabled=!pick||S.ore<c;
     $('#cq').innerHTML=((S.q&&S.q.l)||[]).map(q=>{

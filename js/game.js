@@ -29,7 +29,23 @@ function welcome(){
   $('#awaytime').textContent='You were away for '+span(away.time);
   $('#awayore').textContent='+'+fmt(away.ore)+' ore';
   $('#awaynote').textContent='Your crew worked at '+Math.round(offlineRate()*100)+'% speed'+(away.capped?', for up to '+span(offlineCap())+' of it.':'.');
-  if(!d.open)d.showModal();
+  drawAway();if(!d.open)d.showModal();
+}
+// What is waiting for you, refreshed while the window is open: [icon, words].
+let awayList='';
+function drawAway(){
+  const rows=[],now=Date.now(),trip=S.trip,g=gain();
+  if(trip)rows.push(['compass',tripDone(now)?heroName(trip.id)+' is back with '+fmt(tripOre(trip.id,trip.h))+' ore. Collect it in Quests.':heroName(trip.id)+' is still exploring, back in '+eta(tripLeft(now)/1e3,0,1)+'.']);
+  if(S.q){const n=S.q.l.filter(q=>q.done).length;rows.push(['quests',S.q.d!==new Date().toDateString()?'Three new quests today.':'Quests done today: '+n+' of '+S.q.l.length+'.'])}
+  const hires=HEROES.filter(h=>seen(h)&&costN(h,1)<=S.ore).map(h=>h.n),forge=FORGE.filter(f=>!S.forge[f.id]&&f.b<=S.ore).map(f=>f.n);
+  if(hires.length)rows.push(['heroes','You can hire '+(hires.length>3?hires.length+' of your heroes':hires.join(', '))+'.']);
+  if(forge.length)rows.push(['forge','You can forge '+forge.join(', ')+'.']);
+  if(g>0)rows.push(['ascend','Ascending now gives '+fmt(g)+' Starlight.']);
+  if(S.day!==new Date().toDateString())rows.push(['crate','Your daily crate is waiting.']);
+  const key=JSON.stringify(rows);if(key===awayList)return;awayList=key;
+  $('#awaylist').replaceChildren(...rows.map(([icon,words])=>{
+    const li=document.createElement('li'),i=document.createElement('img');i.src='art/ui/i-'+icon+'.png';i.alt='';li.append(i,words);return li;
+  }));
 }
 $('#away').onclick=()=>$('#away').close(); // a tap anywhere closes it
 $('#away').onclose=()=>{away=null};
@@ -64,7 +80,7 @@ function strike(damage){
   const result=guardHit(fight,damage,Date.now());if(!result)return;
   const z=ZONES[fight.zone];fight=null;
   if(result==='lose'){toast('The guardian held. Nothing lost, try again when ready.');return}
-  rollRelic();toast('Guardian beaten! '+$('#toast').textContent);sceneShatter('gem');banner(z.n+' is yours');save();
+  rollRelic();toast('Guardian beaten! '+$('#toast').textContent);sceneShatter('gem');banner(z.n+' is yours');chat('guard');save();
 }
 $('#gfight').onclick=()=>{if(!fight&&guardNext()){fight=guardFight(Date.now());drawGuard()}};
 function drawGuard(){
@@ -85,7 +101,7 @@ $('#scene').addEventListener('pointerdown',e=>{
   const broke=S.kind,bonus=rockHit();
   if(bonus){
     sceneShatter(broke);toast((ROCK_NAMES[broke]||'Rock')+' shattered! +'+fmt(bonus)+' ore');
-    if(ROCK_NAMES[S.kind])banner(ROCK_NAMES[S.kind]+'!'); // announce the new rock
+    if(ROCK_NAMES[S.kind]){banner(ROCK_NAMES[S.kind]+'!');chat('rare')} // announce the new rock
   }
 });
 $('#vein').onclick=()=>{
@@ -115,8 +131,7 @@ $('#heroes').addEventListener('click',e=>{
 const HOLD_WAIT=400,HOLD_EVERY=110,HOLD_SLOP=12; // ms before repeating, ms between hires, px of finger wobble allowed
 let held=null,swallow=false; // the hold in progress; swallow = skip the click that follows a repeat
 function hire(h){
-  const n=qty(h),c=costN(h,n);if(S.ore<c)return false;
-  S.ore-=c;S.own[h.id]=own(h.id)+n;S.bought=(S.bought||0)+n;return true;
+  return hireHero(h,qty(h));
 }
 function stopHold(){if(held){clearTimeout(held.timer);held=null}}
 function holdToHire(b,h){
@@ -208,7 +223,7 @@ $('#esel').onchange=()=>drawTrip();
 $('#eget').onclick=()=>{
   const r=endTrip(Date.now());if(!r)return;
   const found=[];for(let i=0;i<r.relics;i++){rollRelic();found.push($('#toast').textContent.replace('Relic: ',''))}
-  tripNote=heroName(r.id)+' brought '+fmt(r.ore)+' ore'+(found.length?' and '+found.join(', '):'')+'.';toast(tripNote);save();drawTrip();ui();
+  chat('back');tripNote=heroName(r.id)+' brought '+fmt(r.ore)+' ore'+(found.length?' and '+found.join(', '):'')+'.';toast(tripNote);save();drawTrip();ui();
 };
 
 // ---------- build lists once ----------
@@ -247,7 +262,7 @@ function ui(){
   $('#znext').textContent=nx?'Next: '+nx.n+' at '+fmt(nx.at)+' ore this run':'Deepest zone reached';
   HEROES.forEach(h=>{
     const d=$('#h-'+h.id),u=own(h.id),n=qty(h),c=costN(h,n),m=MS.find(k=>k>u);
-    d.hidden=!(u||S.all>=h.b*.5);d.classList.toggle('boss',S.boss===h.id&&u>0);
+    d.hidden=!seen(h);d.classList.toggle('boss',S.boss===h.id&&u>0);
     const face=d.querySelector('img.face'),src='art/'+heroArt(h.id)+'-face16.png';if(face&&face.getAttribute('src')!==src)face.src=src;
     d.querySelector('.st').textContent='Lv '+u+(m?' · x2 at '+m:'')+' · '+fmt(heroRate(h))+'/s';
     const b=d.querySelector('button'),label='Buy '+n+'<br>'+fmt(c)+wait(c);
@@ -282,7 +297,7 @@ function tick(){
   const v=$('#vein');
   if(!v.hidden&&n>veinOff){v.hidden=true;veinAt=n+veinDelay()}
   else if(v.hidden&&n>=veinAt){v.style.left=(10+Math.random()*70)+'%';v.style.top=(30+Math.random()*45)+'%';v.hidden=false;veinOff=n+12e3}
-  drawGuard();drawBoss();drawTrip();ui();
+  drawGuard();drawBoss();drawTrip();ui();if($('#away').open)drawAway();
 }
 sceneInit();
 veinAt=Date.now()+veinDelay();

@@ -267,3 +267,35 @@ test('longer expeditions bring more in total, with less per hour',()=>{
     assert.ok(TRIPS[i].h*TRIPS[i].share>TRIPS[i-1].h*TRIPS[i-1].share);assert.ok(TRIPS[i].share<TRIPS[i-1].share);
   }
 });
+
+test('auto-hire: a late unlock that can be off and never touches the reserve',()=>{
+  const E=engine();
+  E.S.own={moss:10};E.S.all=1e6;E.S.ore=1e5;E.S.auto={on:1,keep:0};
+  assert.equal(E.autoHire(),0); // still locked
+  E.S.asc=3;E.S.auto.on=0;assert.equal(E.autoHire(),0);
+  E.S.auto={on:1,keep:600};
+  for(let i=0;i<50;i++)E.autoHire();
+  assert.ok(E.own('moss')>10||E.own('tamsin')>0);assert.ok(E.S.ore>=E.steadyCps()*600);
+  const E2=engine();E2.S.asc=3;E2.S.own={moss:10};E2.S.auto={on:1,keep:600};E2.S.ore=E2.steadyCps()*600; // exactly the reserve
+  assert.equal(E2.autoHire(),0);
+  E2.S.ore+=1e4;assert.ok(E2.autoHire()>0);assert.ok(E2.S.ore>=E2.steadyCps()*600);
+  E2.S.asc=0;E2.S.cores=1;assert.equal(E2.autoOpen(),true); // Transcend resets asc, the unlock stays
+});
+
+test('best hire stays within the budget and never suggests a hero not seen yet',()=>{
+  const E=engine();assert.equal(E.bestHire(Infinity),null);
+  E.S.all=10;assert.equal(E.bestHire(14),null);assert.equal(E.bestHire(15).id,'brindle');
+});
+
+test('bonds: both heroes must reach the level, both get stronger, and Ascension keeps it',()=>{
+  const E=engine(),b=E.BONDS.find(b=>b.id==='fuse'),moss=E.HEROES.find(h=>h.id==='moss');
+  for(const x of E.BONDS)for(const id of [x.a,x.b,...x.talk.map(t=>t[0])])assert.ok(E.HEROES.some(h=>h.id===id),id);
+  E.S.own={moss:25,tamsin:24};E.noteLevels();assert.equal(E.bondRank(b),0);const before=E.heroRate(moss);
+  E.S.own.tamsin=25;assert.equal(E.bondRank(b),1);assert.ok(Math.abs(E.heroRate(moss)/before-1.1)<1e-9);
+  E.noteLevels();E.S.own={};assert.equal(E.bondRank(b),1);
+});
+
+test('every hero has something to say',()=>{
+  const E=engine();for(const h of E.HEROES)assert.ok(E.CHATTER[h.id].length>=3,h.id);
+  for(const k in E.CHAT_FOR)for(const [id,t] of E.CHAT_FOR[k])assert.ok(t&&E.CHATTER[id],k);
+});

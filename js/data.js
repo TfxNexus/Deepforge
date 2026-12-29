@@ -64,6 +64,37 @@ const FOREMEN={
   sora:{v:10,d:'Guardian fights last 10s longer'}
 };
 
+// Crew bonds: pairs who work better together. A bond grows when both have ever reached the next level in BOND_AT,
+// and each step makes both of them BOND_ADD stronger for good. talk = what they say in the mine once the bond has formed.
+const BOND_AT=[25,50,100],BOND_ADD=.1;
+const BONDS=[
+  {id:'tape',a:'brindle',b:'orrin',n:'The taped handle',talk:[['orrin','Who re-taped this handle?'],['brindle','You did. Last night.'],['orrin','...I was sharpening something.']]},
+  {id:'fuse',a:'moss',b:'tamsin',n:'Look first',talk:[['tamsin','Fire in the hole!'],['moss','I am in the hole.'],['tamsin','Fire in the OTHER hole!']]},
+  {id:'song',a:'brindle',b:'kael',n:'Off key',talk:[['kael','Sing that part again?'],['brindle','So you DO like it!'],['kael','The rock likes it.']]},
+  {id:'star',a:'iris',b:'orrin',n:'Say please',talk:[['iris','Did you thank the anvil?'],['orrin','It is an anvil.'],['iris','It looks a little sad.']]},
+  {id:'toast',a:'vex',b:'nyx',n:'Toast and pickles',talk:[['nyx','You smell like toast.'],['vex','It is the rift.'],['nyx','Bring me some next time.']]},
+  {id:'maps',a:'moss',b:'sora',n:'Two maps',talk:[['sora','Your map has no names.'],['moss','Yours has no beetles.'],['sora','...Show me the beetles.']]}
+];
+
+// Crew chatter: short lines over the mine. Each hero has their own; CHAT_FOR lines answer something that just happened.
+const CHATTER={
+  brindle:['Lunch is in the blue tin!','One more swing!','Watch your toes!','I love this rock.'],
+  moss:['Shh. Hear that?','Drip. Drip. Drip.','A beetle went that way.','Look first.'],
+  tamsin:['Can I blow it up? Please?','Every wall is a door!','One, two... all here!','Hee hee. Fuse.'],
+  orrin:['That pick needs an edge.','NO BUDGET. No problem.','Hm. Acceptable.','Who took my hammer?'],
+  vex:['Was I here already?','Smells like toast again.','This layer is thin.','Back in a blink.'],
+  iris:['Thank you, little star.','It is always noon somewhere.','Please and thank you.','I can see one from here!'],
+  kael:['Hmmm... there it is.','The crystal says hello.','Almost in tune.','Listen. Three notes.'],
+  nyx:['It is beating slower today.','Gently now.','The deep is warm.','Did you eat yet?'],
+  sora:['Page forty-one!','You are here. Probably.','I will draw it tomorrow.','Mind the ink.']
+};
+const CHAT_FOR={
+  rare:[['tamsin','Shiny! SHINY!'],['moss','Told you. Sit still.'],['brindle','Ooh, that one is mine!']],
+  guard:[['nyx','Rest well, big one.'],['brindle','We did it! Lunch!'],['tamsin','Best. Door. Ever.']],
+  rally:[['brindle','All together now!'],['kael','On my note!'],['tamsin','GO GO GO!']],
+  back:[['orrin','You are late. Sit. Eat.'],['nyx','Welcome home.'],['sora','Tell me everything!']]
+};
+
 // Alternative looks, one per hero. need = awards earned before it can be worn. Art: <hero>-<id> files in art/.
 const OUTFITS={brindle:{id:'winter',n:'Winter coat',need:5}};
 
@@ -197,6 +228,7 @@ const GUIDE_TIPS=[
   {id:'trip',at:'aside nav [data-t=quests]',when:()=>tripDone(Date.now()),say:'Your expedition is back! Collect it on the Quests tab.'},
   {id:'vein',at:'#vein',when:()=>!$('#vein').hidden,say:'A lucky vein! Tap it before it disappears.'},
   {id:'asc',at:'aside nav [data-t=ascend]',when:()=>!S.asc&&gain()>=1,say:'You can Ascend now. Ore, heroes and forge reset, and the Starlight you gain stays forever. There is no rush.'},
+  {id:'auto',at:'#auto',when:()=>autoOpen(),say:'I can do the hiring for you now. Turn on Auto-hire on the Heroes tab and tell me how much ore to keep.'},
   {id:'star',at:'aside nav [data-t=ascend]',when:()=>S.asc>0&&S.sp>=1,say:'You have Starlight to spend. The shop is under the Ascend button.'},
   {id:'crate',at:'#crate',when:()=>!$('#crate').hidden,say:'Your daily crate is here. Come back each day to keep the streak.'},
   {id:'core',at:'aside nav [data-t=ascend]',when:()=>!S.cores&&coreGain()>=1,say:'You can Transcend for Cores. It also resets Starlight, so read the card first.'}
@@ -205,7 +237,7 @@ const GUIDE_TIPS=[
 // The help book (Settings, Help book). One entry per tab (id = its data-t), plus 'mine' for the left side.
 const HELP=[
   {id:'mine',t:'The mine',x:`Tap the rock to dig. Every ${TUNE.rockHits} hits it shatters for a bonus, and gold or gem rocks pay more. Tap lucky veins before they vanish. The four abilities (keys 1 to 4) are best saved for the right moment. A new zone brings a guardian: your crew does the fighting, so have Crew Rally or Dynamite ready. Losing costs nothing.`},
-  {id:'heroes',t:'Heroes',x:'We dig on our own, even while you are away (at least 75% speed, for 8 hours or more). Hold Buy to keep hiring. Make one of us foreman for a bonus; you can change again after 10 minutes. Some levels, starting at 10, double that hero\'s work. "in 4m" means how long until you can pay. Tap a portrait for the full picture and our stories.'},
+  {id:'heroes',t:'Heroes',x:'We dig on our own, even while you are away (at least 75% speed, for 8 hours or more). Hold Buy to keep hiring. Make one of us foreman for a bonus; you can change again after 10 minutes. Some levels, starting at 10, double that hero\'s work. Pairs of us form bonds at levels 25, 50 and 100, which make both stronger for good. After 3 Ascensions you can let me hire for you, and keep some ore back. "in 4m" means how long until you can pay. Tap a portrait for the full picture and our stories.'},
   {id:'forge',t:'Forge',x:'One-time upgrades for your taps or the whole crew. They last until you Ascend.'},
   {id:'ascend',t:'Ascend',x:'Ascending restarts ore, heroes and Forge. You gain Starlight, which makes everything stronger and buys permanent upgrades. Much later, Transcend trades Starlight and its shop for Cores, which are stronger still.'},
   {id:'relics',t:'Relics',x:'Relics give permanent bonuses. They come from lucky veins, quests, guardians, Ascension and Transcend. A duplicate levels the relic up.'},

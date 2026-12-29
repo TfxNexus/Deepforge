@@ -19,16 +19,10 @@ function buy(){
   const S=E.S;
   for(const f of E.FORGE)if(!S.forge[f.id]&&f.b<=S.ore){S.ore-=f.b;S.forge[f.id]=1}
   for(let n=0;n<30;n++){
-    let best=null,score=0;
-    for(const h of E.HEROES){
-      const c=E.costN(h,1);if(c>S.ore)continue;
-      const u=E.own(h.id),doubled=E.MS.includes(u+1)?2:1;
-      const add=h.r*E.ms(h)*(doubled*(u+1)-u); // gain before the multipliers every hero shares
-      if(add/c>score){score=add/c;best={h,c}}
-    }
-    if(!best)break;
-    S.ore-=best.c;S.own[best.h.id]=E.own(best.h.id)+1;S.bought=(S.bought||0)+1;
+    const h=E.bestHire(S.ore);if(!h)break;
+    E.hireHero(h,1);
   }
+  E.noteLevels(); // bonds count the highest level ever reached
 }
 function extras(){ // taps, abilities, veins, quests, crate, awards
   const S=E.S,cps=E.cps();

@@ -6,7 +6,7 @@ const ABIL=[
     d:'Taps hit '+TUNE.overTap+' times harder',until:()=>overUntil,
     use(n){overUntil=n+this.dur();S.oc=(S.oc||0)+1;toast('Overcharge! Taps x'+TUNE.overTap);beep(300,.4,'sawtooth',.06,3)}},
   {id:'rally',n:'Crew Rally',at:1e3,cd:()=>12e4,d:'Heroes work 3 times faster for 15s',until:()=>rallyUntil,dur:()=>15e3+boss('nyx',0),
-    use(n){rallyUntil=n+this.dur();toast('Crew Rally! Heroes x3');[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.12,'square',.04),i*80))}},
+    use(n){rallyUntil=n+this.dur();toast('Crew Rally! Heroes x3');chat('rally');[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.12,'square',.04),i*80))}},
   {id:'blast',n:'Dynamite',at:5e4,cd:()=>18e4,d:'Get 2 minutes of crew ore plus 20 taps at once',
     use(){const g=(steadyCps()*120+tap()*20)*boss('tamsin',1);earn(g);sceneBlast();toast('Dynamite! +'+fmt(g)+' ore');strike(g);beep(90,.6,'sawtooth',.1,.3)}},
   {id:'vein',n:'Vein Finder',at:5e5,cd:()=>15e4,d:'Uncover a lucky vein right now',

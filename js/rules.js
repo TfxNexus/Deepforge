@@ -69,10 +69,14 @@ const coreGain=()=>Math.floor(Math.sqrt((S.sl||0)/TUNE.coreAt));
 const coreCost=s=>Math.ceil(s.b*s.g**tl(s.id));
 const smul=()=>(1+TUNE.starBonus*S.sl+achBonus())*coreMul()*relB('all');
 
+// Crew bonds. They use the highest level ever reached, so they survive Ascension.
+const bondRank=b=>{const l=Math.min(bestLv(b.a),bestLv(b.b));return BOND_AT.filter(n=>l>=n).length};
+const bondMul=id=>1+BOND_ADD*BONDS.reduce((a,b)=>a+(b.a===id||b.b===id?bondRank(b):0),0);
+
 // income
 const fmul=t=>FORGE.reduce((a,f)=>a*(S.forge[f.id]&&f.t===t?f.v:1),1);
 const ms=h=>2**MS.filter(n=>own(h.id)>=n).length;
-const heroRate=h=>h.r*TUNE.rate*own(h.id)*ms(h)*fmul('all')*smul()*zmult()*(Date.now()<rallyUntil?3:1);
+const heroRate=h=>h.r*TUNE.rate*own(h.id)*ms(h)*bondMul(h.id)*fmul('all')*smul()*zmult()*(Date.now()<rallyUntil?3:1);
 const cps=()=>HEROES.reduce((a,h)=>a+heroRate(h),0);
 const steadyCps=()=>cps()/(Date.now()<rallyUntil?3:1); // income without the Crew Rally boost
 // Your hand gets the multipliers once. The 0.5% crew share already includes them.
@@ -106,6 +110,30 @@ const heroArt=id=>S.outfit&&OUTFITS[id]&&S.outfit[id]===OUTFITS[id].id?id+'-'+OU
 const disc=()=>Math.max(.2,1-.03*lv('s2')-relA('cost'))*boss('orrin',1);
 const costN=(h,n)=>Math.ceil(h.b*TUNE.growth**own(h.id)*((TUNE.growth**n-1)/(TUNE.growth-1))*disc());
 const maxN=h=>Math.max(0,Math.floor(Math.log(S.ore*(TUNE.growth-1)/(h.b*TUNE.growth**own(h.id)*disc())+1)/Math.log(TUNE.growth)));
+// hiring
+const seen=h=>own(h.id)>0||S.all>=h.b*.5; // heroes stay off the list until you are halfway to affording them
+const hireHero=(h,n)=>{const c=costN(h,n);if(S.ore<c)return false;S.ore-=c;S.own[h.id]=own(h.id)+n;S.bought=(S.bought||0)+n;return true};
+// the hire costing at most budget that adds the most ore per second for each ore spent, or null
+const bestHire=budget=>{
+  let best=null,score=0;
+  for(const h of HEROES){
+    const c=costN(h,1);if(!seen(h)||c>budget)continue;
+    const u=own(h.id),next=2**MS.filter(n=>u+1>=n).length,s=h.r*bondMul(h.id)*(next*(u+1)-ms(h)*u)/c;
+    if(s>score){score=s;best=h}
+  }
+  return best;
+};
+// Auto-hire, a late unlock. S.auto = {on, keep}: keep = seconds of crew income that must stay in the bank.
+const autoOpen=()=>(S.cores||0)>0||S.asc>=3;
+const autoHire=()=>{
+  if(!autoOpen()||!S.auto||!S.auto.on)return 0;
+  const keep=S.auto.keep||0;let n=0;
+  for(let h;n<25&&(h=bestHire(S.ore-steadyCps()*keep));n++){
+    const c=costN(h,1);hireHero(h,1);
+    if(S.ore<steadyCps()*keep){S.ore+=c;S.own[h.id]--;S.bought--;break} // the new hire raised the reserve too far: undo it
+  }
+  return n;
+};
 const starBoost=()=>(1+.1*tl('t2'))*boss('iris',1);
 const gain=()=>Math.floor((S.run/TUNE.starAt)**TUNE.starPow*starBoost());
 const oreForStars=g=>(g/starBoost())**(1/TUNE.starPow)*TUNE.starAt; // ore needed this run for gain() to reach g
