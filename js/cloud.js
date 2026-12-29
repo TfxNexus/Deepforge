@@ -56,7 +56,7 @@ setInterval(()=>{if(user&&!hold&&S.asc!==lastAsc)push().catch(()=>{})},5000);
 setInterval(()=>{if(user&&!hold&&S.all!==lastAll)push().catch(()=>{})},3e5);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&user&&!hold&&S.all!==lastAll)push().catch(()=>{})});
 // ---- Leaderboard: every signed-in player is listed (unless hidden), ranked by depth from lifetime ore ----
-const depth=()=>Math.floor(Math.log10((S.all||0)+1)*100);
+const depth=()=>depthOf(S.all);
 let lastBoard=0,lastDepth=-1,unsub=null;
 // Everyone with an account is listed. The default name is made from the account id, never from an email or real name.
 const autoName=id=>'Miner-'+[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36).toUpperCase().slice(-5).padStart(5,'0');

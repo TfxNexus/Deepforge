@@ -5,7 +5,7 @@ let S;
 try{S=loadSave(localStorage.getItem(K))}
 catch(e){localStorage.setItem(K+'-broken',localStorage.getItem(K));S=fresh();setTimeout(()=>toast('Your save could not be read. A copy was kept.'),500)}
 const ROCK_NAMES={gold:'Gold rock',gem:'Gem rock'};
-let fight=null,mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0,rallyUntil=0;
+let fight=null,mode=1,wipe=false,zi=-1,veinAt=0,veinOff=0,overUntil=0,rallyUntil=0,eventId='';
 
 // ---------- helpers ----------
 const SUF=['','k','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
@@ -211,7 +211,7 @@ function drawTrip(){
     const b=$('#trip-'+t.h),label=t.h+'h<small>'+fmt(tripOre(sel.value,t.h))+' ore<br>'+(t.relics?t.relics+' relic'+(t.relics>1?'s':''):t.chance*100+'% relic')+'</small>';
     if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label}
   });
-  $('aside nav [data-t=quests]').classList.toggle('ding',done);
+  $('aside nav [data-t=quests]').classList.toggle('ding',done||goalList().some(s=>s.ready));
   if(done&&!trip.told){trip.told=1;toast(heroName(trip.id)+' is back from the expedition!')}
 }
 TRIPS.forEach(t=>{
@@ -290,9 +290,11 @@ function ui(){
 
 // ---------- main loop ----------
 function tick(){
+  const today=eventAt(Date.now());eventId=today.on?today.e.id:'';
   const n=Date.now(),dt=Math.max(0,(n-S.t)/1e3);S.t=n; // a clock set backwards must not take ore away
   if(dt>10){rallyUntil=0;fight=null;cameBack(dt)}
-  else{const g=cps()*dt;earn(g);strike(g)}
+  else{S.play=(S.play||0)+dt;const g=cps()*dt;earn(g);strike(g)}
+  noteHistory(n);
   const z=zone();if(z!==zi){applyZone(zi<0||z<zi);zi=z}
   const v=$('#vein');
   if(!v.hidden&&n>veinOff){v.hidden=true;veinAt=n+veinDelay()}

@@ -207,6 +207,28 @@ const QUESTS=[
   {k:'bought',g:()=>25,t:'Hire heroes'}
 ];
 
+// Goals board: long targets, each with step after step. v = progress now, g(i) = target of step i (undefined = no more),
+// t = words for a target, log = progress is measured in powers of ten. Every step pays GOAL_PAY seconds of crew ore and a relic.
+const GOAL_PAY=900;
+const GOALS=[
+  {id:'ore',i:'gem',n:'Mother lode',v:()=>S.all,g:i=>1e6*1000**i,log:true,t:g=>'Dig '+fmt(g)+' ore in all'},
+  {id:'crew',i:'heroes',n:'Seasoned crew',v:()=>HEROES.reduce((a,h)=>a+bestLv(h.id),0),g:i=>100*(i+1),t:g=>'Best hero levels add up to '+g},
+  {id:'zones',i:'globe',n:'Zone keeper',v:()=>S.guard||0,g:i=>i?3*i:1,t:g=>'Pass the guardian'+(g>1?'s of '+g+' zones':' of a new zone')},
+  {id:'rocks',i:'pick',n:'Stone breaker',v:()=>S.broken||0,g:i=>20*(i+1)**2,t:g=>'Shatter '+g+' boulders'},
+  {id:'veins',i:'vein',n:'Lucky streak',v:()=>S.veins||0,g:i=>10*(i+1)**2,t:g=>'Grab '+g+' lucky veins'},
+  {id:'trips',i:'compass',n:'Well travelled',v:()=>S.trips||0,g:i=>3*(i+1)*(i+2)/2,t:g=>'Finish '+g+' expeditions'},
+  {id:'bonds',i:'heart',n:'Found family',v:()=>BONDS.reduce((a,b)=>a+bondRank(b),0),g:i=>[2,6,12,18][i],t:g=>'Fill '+g+' bond hearts'},
+  {id:'tales',i:'quests',n:'Story time',v:()=>HEROES.reduce((a,h)=>a+STORY_AT.filter(n=>bestLv(h.id)>=n).length,0),g:i=>[3,9,18,27][i],t:g=>'Open '+g+' story chapters'}
+];
+
+// Weekend events: one each Saturday and Sunday (the player's own clock), in turn. v = the multiplier used in js/rules.js.
+const EVENTS=[
+  {id:'gold',n:'Gold Rush',v:3,d:'Gold and gem rocks turn up 3 times as often.'},
+  {id:'vein',n:'Vein Festival',v:.5,d:'Lucky veins come twice as fast.'},
+  {id:'star',n:'Meteor Shower',v:1.25,d:'Ascending gives 25% more Starlight.'},
+  {id:'trip',n:'Trade Winds',v:1.5,d:'Expeditions bring back 50% more ore.'}
+];
+
 // Brindle's tutorial, in order (js/guide.js). at = what to point at, tab = panel to open for this step.
 // A step moves on by its button (next), when done() is true, or when the panel named in open is showing.
 const GUIDE_STEPS=[
@@ -241,8 +263,8 @@ const HELP=[
   {id:'forge',t:'Forge',x:'One-time upgrades for your taps or the whole crew. They last until you Ascend.'},
   {id:'ascend',t:'Ascend',x:'Ascending restarts ore, heroes and Forge. You gain Starlight, which makes everything stronger and buys permanent upgrades. Much later, Transcend trades Starlight and its shop for Cores, which are stronger still.'},
   {id:'relics',t:'Relics',x:'Relics give permanent bonuses. They come from lucky veins, quests, guardians, Ascension and Transcend. A duplicate levels the relic up.'},
-  {id:'quests',t:'Quests',x:'Three new quests each day. Each pays ore and a relic. You can also send one hired hero on a 1, 4 or 8 hour expedition. The crew keeps its full speed, a higher hero level brings home more, and the ore is counted when you collect. There is also a daily crate at the top of the screen, bigger for every day in a row.'},
+  {id:'quests',t:'Quests',x:'Three new quests each day. Each pays ore and a relic. You can also send one hired hero on a 1, 4 or 8 hour expedition. The crew keeps its full speed, a higher hero level brings home more, and the ore is counted when you collect. The goals board shows the three long-term goals you are closest to: claim each step for ore and a relic. Every weekend has an event with one rule change. There is also a daily crate at the top of the screen, bigger for every day in a row.'},
   {id:'ranks',t:'Ranks',x:'Compare depth with other players. You need an account. Depth comes from all the ore you have ever dug, and you can hide yourself.'},
-  {id:'awards',t:'Awards',x:'Long-term goals. Each one adds 2% to everything for good, and 5 of them unlock a winter coat for me.'},
+  {id:'awards',t:'Awards',x:'Lasting achievements, plus your statistics and a card to share. Each award adds 2% to everything for good, and 5 of them unlock a winter coat for me.'},
   {id:'account',t:'Account',x:'Your game saves on this device. Sign in to keep a cloud copy too. Settings can export a backup code. Reset clears this device only, so log out first if you want a fresh start.'}
 ];

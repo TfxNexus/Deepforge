@@ -2,7 +2,7 @@
 // Plays the real formulas from js/ with a very keen player: 2 taps a second without stopping, every ability
 // on cooldown, every lucky vein, all quests and the crate each day. A real player will be slower.
 // Other players: PLAYER=notap (stops tapping after the first hire) or PLAYER=idle (also no abilities or veins).
-// Guardians are not simulated.
+// Guardians, expeditions and weekend events are not simulated.
 const engine=require('./engine');
 let seed=+process.env.SEED||1;
 const random=()=>(seed=(seed*48271)%2147483647)/2147483647; // repeatable runs
@@ -33,6 +33,7 @@ function extras(){ // taps, abilities, veins, quests, crate, awards
   }else{
   const taps=(NOTAP&&E.cps()?0:1)*2*DT*(1+9*overDur/overCd)*(1+E.TUNE.rockPay*E.rockAvg()/E.TUNE.rockHits); // includes the boulder shatter bonus, rare rocks at their average
   S.taps+=NOTAP&&E.cps()?0:2*DT;
+  S.broken=(S.broken||0)+(NOTAP&&E.cps()?0:2*DT/E.TUNE.rockHits);
   E.earn(taps*E.tap()+cps*DT);
   if(S.all>=1e3)E.earn(cps*DT*2*15/120);                                   // Crew Rally
   if(S.all>=5e4)E.earn((cps*120+E.tap()*20)*DT/180);                       // Dynamite
@@ -43,6 +44,7 @@ function extras(){ // taps, abilities, veins, quests, crate, awards
   }
   if(t%(24*H)===H){ // once a day of play: three quests and the crate
     for(let q=0;q<3;q++){E.earn(1e3+cps*900);E.rollRelic()}
+    for(const s of E.goalList())if(E.claimGoal(s.q.id))E.rollRelic(); // goals board, one step of each a day
     S.streak=(S.streak||0)+1;E.earn(Math.max(500*S.streak,cps*900*Math.min(S.streak,7))*(1+.25*E.lv('s8')+E.relA('crate')));
   }
   S.ach=S.ach||{};for(const a of E.ACH)if(a.ok())S.ach[a.id]=1;

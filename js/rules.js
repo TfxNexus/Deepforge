@@ -13,10 +13,18 @@ const loadSave=text=>{const v=JSON.parse(text||'{}');if(!v||typeof v!=='object'|
 const lv=id=>S.st[id]||0,own=id=>S.own[id]||0;
 const tl=id=>(S.tst&&S.tst[id])||0;
 const earn=x=>{S.ore+=x;S.run+=x;S.all+=x};
+// The weekend event. eventId is '' on other days; js/game.js keeps it up to date from the clock.
+const during=id=>eventId===id?EVENTS.find(e=>e.id===id).v:1;
+// Saturday and Sunday belong to one event; on other days this names the next one. ends = when that changes.
+const eventAt=now=>{
+  const d=new Date(now),y=d.getFullYear(),m=d.getMonth(),date=d.getDate();
+  const n=Date.UTC(y,m,date)/864e5-2,since=((n%7)+7)%7,on=since<2,week=Math.floor(n/7)+(on?0:1); // day 2 of 1970 was a Saturday
+  return {e:EVENTS[((week%EVENTS.length)+EVENTS.length)%EVENTS.length],on,week,ends:new Date(y,m,date+(on?2:7)-since).getTime()};
+};
 // The boulder wears down with each hit. When it shatters it pays a bonus worth rockPay taps and starts again.
 // S.kind is the rock on the ledge now: '' (plain) or a key of TUNE.rare.
 const rockMult=kind=>TUNE.rare[kind]?TUNE.rare[kind].mult:1;
-const rollRock=()=>{let x=Math.random();for(const [kind,r] of Object.entries(TUNE.rare)){if(x<r.odds)return kind;x-=r.odds}return ''};
+const rollRock=()=>{let x=Math.random();for(const [kind,r] of Object.entries(TUNE.rare)){const odds=r.odds*during('gold');if(x<odds)return kind;x-=odds}return ''};
 const rockAvg=()=>Object.values(TUNE.rare).reduce((a,r)=>a+r.odds*(r.mult-1),1); // average payout, in plain rocks
 const rockHit=()=>{
   S.rock=(S.rock||0)+1;if(S.rock<TUNE.rockHits)return 0;
@@ -49,12 +57,12 @@ const tripType=h=>TRIPS.find(t=>t.h===h);
 const tripLeft=now=>S.trip?Math.max(0,Math.min(S.trip.h*36e5,S.trip.end-now)):0; // ms
 const tripDone=now=>!!S.trip&&!tripLeft(now);
 // paid at the crew's speed at the time of collecting, so nothing is carried over an Ascension
-const tripOre=(id,h)=>Math.max(500,steadyCps()*h*3600*tripType(h).share*(1+Math.min(1,own(id)/100)));
+const tripOre=(id,h)=>Math.max(500,steadyCps()*h*3600*tripType(h).share*(1+Math.min(1,own(id)/100)))*during('trip');
 const startTrip=(id,h,now)=>{if(S.trip||!own(id)||!tripType(h))return false;S.trip={id,h,end:now+h*36e5};return true};
 // Ends a finished trip and pays the ore. Returns {id, ore, relics}, or null if there is nothing to collect.
 const endTrip=now=>{
   if(!tripDone(now))return null;
-  const {id,h}=S.trip,t=tripType(h),ore=tripOre(id,h);earn(ore);S.trip=null;
+  const {id,h}=S.trip,t=tripType(h),ore=tripOre(id,h);earn(ore);S.trip=null;S.trips=(S.trips||0)+1;
   return {id,ore,relics:t.relics+(Math.random()<t.chance?1:0)};
 };
 
@@ -91,6 +99,30 @@ const guardTime=()=>TUNE.guardSecs+boss('sora',0); // seconds
 const guardFight=now=>{const hp=Math.max(steadyCps()*TUNE.guardNeed,tap()*20);return {zone:guardNext(),hp,max:hp,end:now+guardTime()*1e3}};
 // Applies damage to a fight. Returns 'win', 'lose' (out of time) or '' while it goes on.
 const guardHit=(f,damage,now)=>{if(now>f.end)return 'lose';f.hp=Math.max(0,f.hp-damage);if(f.hp>0)return '';S.guard=f.zone;return 'win'};
+
+// Goals board. S.goals = steps already claimed per goal.
+const goalNow=q=>{
+  const i=(S.goals||{})[q.id]||0,need=q.g(i),have=q.v();
+  return need?{q,i,need,have,ready:have>=need,p:Math.min(1,q.log?Math.log10(have+1)/Math.log10(need+1):have/need)}:null;
+};
+const goalList=()=>GOALS.map(goalNow).filter(Boolean).sort((a,b)=>b.ready-a.ready||b.p-a.p); // closest first
+const claimGoal=id=>{ // pays the ore and returns it (0 = not ready); the caller adds the relic
+  const q=GOALS.find(q=>q.id===id),s=q&&goalNow(q);if(!s||!s.ready)return 0;
+  S.goals=S.goals||{};S.goals[id]=s.i+1;const ore=1e3+steadyCps()*GOAL_PAY;earn(ore);return ore;
+};
+
+// Statistics. Depth is the leaderboard score: +100 each time lifetime ore grows tenfold.
+const depthOf=all=>Math.floor(Math.log10((all||0)+1)*100);
+// S.hist = [minute, depth] points for the chart. When it is full every second point goes, so old times get coarser and the save stays small.
+const HIST_MAX=120,HIST_GAP=10;
+const noteHistory=now=>{
+  const m=Math.floor(now/6e4),h=S.hist=S.hist||[];
+  while(h.length&&h[h.length-1][0]>m)h.pop(); // the clock was set back
+  if(h.length&&m-h[h.length-1][0]<HIST_GAP)return false;
+  h.push([m,depthOf(S.all)]);
+  if(h.length>HIST_MAX)S.hist=h.filter((p,i)=>i%2===0||i===h.length-1);
+  return true;
+};
 
 // Which of two saves is further ahead (positive = a). Cores come first, because Transcend sets Starlight back to 0.
 const cmpSave=(a,b)=>(a.cores||0)-(b.cores||0)||(a.sl||0)-(b.sl||0)||(a.all||0)-(b.all||0);
@@ -134,8 +166,8 @@ const autoHire=()=>{
   }
   return n;
 };
-const starBoost=()=>(1+.1*tl('t2'))*boss('iris',1);
+const starBoost=()=>(1+.1*tl('t2'))*boss('iris',1)*during('star');
 const gain=()=>Math.floor((S.run/TUNE.starAt)**TUNE.starPow*starBoost());
 const oreForStars=g=>(g/starBoost())**(1/TUNE.starPow)*TUNE.starAt; // ore needed this run for gain() to reach g
 const starCost=s=>Math.ceil(s.b*s.g**lv(s.id));
-const veinDelay=()=>(45+Math.random()*45)*1e3*Math.max(.3,1-.1*lv('s5')-relA('vein'))*Math.max(.4,.97**own('moss'))*boss('moss',1);
+const veinDelay=()=>(45+Math.random()*45)*1e3*Math.max(.3,1-.1*lv('s5')-relA('vein'))*Math.max(.4,.97**own('moss'))*boss('moss',1)*during('vein');

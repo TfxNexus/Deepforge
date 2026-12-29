@@ -8,6 +8,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" content="Deepforge is a free idle mining game. Hire a crew of anime miners, plan your upgrades and dig deeper.">
+<link rel="canonical" href="https://tfxnexus.github.io/Deepforge/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deepforge: an anime pixel idle mining game">
+<meta property="og:description" content="Hire nine anime miners, let them dig while you are away and see how deep you can go. Free in your browser.">
+<meta property="og:url" content="https://tfxnexus.github.io/Deepforge/">
+<meta property="og:image" content="https://tfxnexus.github.io/Deepforge/art/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Deepforge title with its crew of anime miners in a crystal cave">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
@@ -35,6 +44,20 @@
 <dialog id="help" aria-labelledby="helphead"><div class="sheet">
   <div class="top"><h2 id="helphead">Help book</h2><button id="helpclose">Done</button></div>
   <div id="helplist"></div>
+</div></dialog>
+<dialog id="stats" aria-labelledby="stathead"><div class="sheet">
+  <div class="top"><h2 id="stathead">Statistics</h2><button id="statclose">Done</button></div>
+  <h3>Depth over time</h3>
+  <p id="chartnote"></p>
+  <div id="chart"></div>
+  <details><summary>Show as a table</summary><table id="charttable"></table></details>
+  <h3>Records</h3><div id="statlist"></div>
+</div></dialog>
+<dialog id="share" aria-labelledby="sharehead"><div class="sheet">
+  <div class="top"><h2 id="sharehead">Share card</h2><button id="shareclose">Done</button></div>
+  <canvas id="card" width="1200" height="630" role="img" aria-label="A picture of your depth and crew"></canvas>
+  <p>Nothing is posted until you choose where to send it.</p>
+  <div class="seg"><button id="cardshare" hidden>Share</button><button id="cardsave">Save picture</button></div>
 </div></dialog>
 <dialog id="settings"><div class="sheet">
   <div class="top"><h2>Settings</h2><button id="setclose">Done</button></div>
@@ -78,6 +101,7 @@
       <canvas id="sc" width="1152" height="1216"></canvas>
       <div id="banner"></div>
       <div id="guard" hidden><div><b id="gname"></b><small id="ginfo"></small><div class="bar"><i id="ghp"></i></div></div><button id="gfight"></button></div>
+      <div id="festival" hidden></div>
       <div id="hint">Tap the rock to mine</div>
       <div id="say" aria-hidden="true"><b></b><span></span></div>
       <button id="vein" hidden>Lucky vein</button>
@@ -105,17 +129,20 @@
     </section>
     <section id="relics"><p id="rb" class="pre"></p><div id="rl"></div></section>
     <section id="quests">
+      <div class="card f" id="event"><div><b></b><small></small></div><span class="role"></span></div>
       <div class="card f" id="trip"><div><b>Expedition</b><small id="einfo"></small>
         <div id="epick" hidden><select id="esel" aria-label="Hero to send"></select><div class="seg" id="ebtns"></div></div>
         <button id="eget" hidden>Collect</button></div></div>
-      <div id="ql"></div></section>
+      <h3>Today</h3><div id="ql"></div>
+      <h3>Goals</h3><div id="goals"></div></section>
     <section id="ranks">
       <div class="card big"><div id="rme" class="pre"></div></div>
       <div id="rjoin" hidden><input id="nk" maxlength="16" placeholder="Leaderboard name" aria-label="Leaderboard name"><div class="seg"><button id="nks">Change name</button><button id="nkx">Hide me</button></div></div>
+      <div class="seg"><button id="cardrank">Share card</button></div>
       <div id="rtop"></div>
       <p class="pre">Depth comes from your lifetime ore and updates by itself. Everyone with an account is listed.</p>
     </section>
-    <section id="awards"><p id="ab" class="pre"></p><div id="al"></div></section>
+    <section id="awards"><div class="seg"><button id="statopen">Statistics</button><button id="cardopen">Share card</button></div><p id="ab" class="pre"></p><div id="al"></div></section>
     <section id="account">
       <div id="cstat" class="card big pre">Loading...</div>
       <div id="cform">
@@ -142,6 +169,8 @@
 <script src="js/camp.js?v=33"></script>
 <script src="js/abilities.js?v=33"></script>
 <script src="js/crew.js?v=33"></script>
+<script src="js/goals.js?v=33"></script>
+<script src="js/stats.js?v=33"></script>
 <script src="js/guide.js?v=33"></script>
 <script src="js/pwa.js?v=33"></script>
 <script type="module" src="js/cloud.js?v=33"></script>

@@ -323,3 +323,30 @@ aside nav button.ding{filter:drop-shadow(0 0 6px var(--gold)) brightness(1.25)}
 #auto label{color:var(--dim);margin-right:4px}#auto .tick{display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer}#auto .tick b{color:var(--gold)}
 #auto input{width:22px;height:22px;accent-color:#f2b63d;box-shadow:none}#auto small{margin-top:4px}
 #akeep{max-width:100%;font:inherit;background:#0d0818;color:var(--ink);border:3px solid var(--night);box-shadow:0 0 0 2px #8b7bb8;padding:4px}
+
+/* goals and weekend event */
+#goals{padding:2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px;margin-bottom:8px}
+.goal .meter{margin-top:6px;--hc:var(--gold)}.goal button{min-width:76px}
+#event{margin:2px 2px 8px}#event .role{white-space:nowrap}
+#festival{position:absolute;right:4px;bottom:4px;z-index:1;padding:1px 7px;background:#140b1ee6;border:2px solid var(--gold);color:var(--gold);font-size:calc(12px*var(--fs));pointer-events:none}
+
+/* statistics and share card */
+#stats,#share{padding:0;border:0;background:none;width:min(560px,94vw);max-height:92dvh;color:var(--ink)}
+#share{width:min(720px,94vw)}
+#stats::backdrop,#share::backdrop{background:#000b}
+#stats .sheet{overflow-x:hidden!important;overflow-y:scroll!important}
+#stats .sheet,#share .sheet{border-style:solid;border-width:20px;border-image:url(../art/ui/panel.png) 28 fill/28px/0 round;padding:0 6px;max-height:92dvh;overflow:auto}
+#stats .top,#share .top{display:flex;justify-content:space-between;align-items:center}
+#stats h2,#share h2{margin:0;color:var(--gold)}
+#stats p,#share p{margin:6px 0;font-size:calc(13px*var(--fs))}
+#card{display:block;width:100%;height:auto;margin-top:8px;image-rendering:auto}
+#chart{position:relative;padding-top:26px}
+#chart svg{display:block;touch-action:pan-y}
+#chart text{fill:var(--dim);font:700 12px var(--body)}
+#chart .grid{stroke:#c3b8e6;stroke-opacity:.18}
+#chart .line{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round}
+#chart .cross{stroke:var(--dim);stroke-opacity:.6}
+#chart .spot{fill:var(--gold);stroke:var(--plum);stroke-width:2}
+#chart .tip{position:absolute;top:0;padding:1px 8px;background:var(--night);border:2px solid var(--gold);font-size:13px;white-space:nowrap;pointer-events:none}
+#stats summary{cursor:pointer;color:var(--gold);padding:4px 0}
+#charttable{width:100%;border-collapse:collapse;font-size:13px}#charttable th,#charttable td{text-align:left;padding:2px 6px;border-bottom:1px solid #c3b8e62e}

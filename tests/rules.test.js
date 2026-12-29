@@ -299,3 +299,38 @@ test('every hero has something to say',()=>{
   const E=engine();for(const h of E.HEROES)assert.ok(E.CHATTER[h.id].length>=3,h.id);
   for(const k in E.CHAT_FOR)for(const [id,t] of E.CHAT_FOR[k])assert.ok(t&&E.CHATTER[id],k);
 });
+
+test('goals: the closest comes first, each step pays once, and finished goals disappear',()=>{
+  const E=engine();
+  assert.equal(E.goalList().length,E.GOALS.length);assert.equal(E.claimGoal('ore'),0);assert.equal(E.claimGoal('nope'),0);
+  E.S.all=1e6;assert.equal(E.goalList()[0].q.id,'ore');
+  const had=E.S.ore;assert.ok(E.claimGoal('ore')>0);assert.ok(E.S.ore>had);assert.equal(E.claimGoal('ore'),0);
+  assert.equal(E.goalNow(E.GOALS[0]).need,1e9);
+  E.S.goals.bonds=4;assert.equal(E.goalNow(E.GOALS.find(q=>q.id==='bonds')),null);
+  for(const q of E.GOALS){assert.ok(fs.existsSync(path.join(root,'art/ui/i-'+q.i+'.png')),q.i);for(let i=1;i<4;i++)assert.ok(q.g(i)>q.g(i-1),q.id)}
+});
+
+test('weekend events: Saturday and Sunday share one, weekdays name the next, and each takes a turn',()=>{
+  const E=engine(),at=(d,h=12)=>E.eventAt(new Date(2027,0,d,h).getTime()); // 2 January 2027 is a Saturday
+  assert.equal(at(1,23).on,false);assert.equal(at(2,0).on,true);assert.equal(at(3,23).on,true);assert.equal(at(4,0).on,false);
+  assert.equal(at(1).e.id,at(2).e.id);assert.equal(at(2).e.id,at(3).e.id);assert.equal(at(4).e.id,at(9).e.id);
+  assert.equal(at(2).ends,new Date(2027,0,4).getTime());assert.equal(at(1).ends,new Date(2027,0,2).getTime());assert.equal(at(4).ends,new Date(2027,0,9).getTime());
+  assert.equal(new Set([2,9,16,23].map(d=>at(d).e.id)).size,E.EVENTS.length);
+});
+
+test('an event changes only its own rule, and only while it is on',()=>{
+  const E=engine(()=>.2);E.S.own={moss:5};E.S.run=E.oreForStars(10)*1.0001;
+  const trip=E.tripOre('moss',1),vein=E.veinDelay(),cps=E.cps();
+  assert.equal(E.rollRock(),'');E.eventId='gold';assert.equal(E.rollRock(),'gold');assert.equal(E.gain(),10);
+  E.eventId='star';assert.equal(E.gain(),12);assert.equal(E.cps(),cps);
+  E.eventId='trip';assert.ok(Math.abs(E.tripOre('moss',1)/trip-1.5)<1e-9);
+  E.eventId='vein';assert.ok(Math.abs(E.veinDelay()/vein-.5)<1e-9);
+});
+
+test('the depth history stays small, keeps its first point and survives a clock set back',()=>{
+  const E=engine();
+  for(let i=0;i<5000;i++){E.S.all=10**(i/500);E.noteHistory(i*10*6e4)}
+  assert.ok(E.S.hist.length<=E.HIST_MAX);assert.equal(E.S.hist[0][0],0);assert.equal(E.S.hist[E.S.hist.length-1][0],49990);
+  assert.equal(E.noteHistory(49991*6e4),false);assert.ok(JSON.stringify(E.S.hist).length<2500);
+  E.noteHistory(100*6e4);assert.ok(E.S.hist.every(p=>p[0]<=100));
+});
