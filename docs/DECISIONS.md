@@ -72,3 +72,28 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 ## D-017: Expeditions
 - **Decision:** One at a time. The crew keeps mining at full speed. Ore is worked out when collected, from the crew's speed then.
 - **Why:** Ore fixed at departure could be carried into a new run after Ascending.
+
+*D-018 to D-023 were chosen by the AI assistant while finishing the roadmap on 2026-12-29. Owner: change anything you disagree with.*
+
+## D-018: Auto-hire keeps a reserve in minutes of income
+- **Decision:** Unlocks at 3 Ascensions or the first Transcend. The reserve is an amount of crew income, not a share of ore, and is checked after the hire.
+- **Why:** A share of the ore shrinks with every hire, so it protects nothing.
+
+## D-019: Bonds are permanent
+- **Decision:** Bonds use the highest level ever reached (`S.best`), so they survive Ascension. +10% to both heroes per step, at 25, 50 and 100.
+- **Consequences:** Older saves may start with some bonds. Simulated income rises a little; the first Ascension does not move.
+
+## D-020: Weekend events never change crew income
+- **Decision:** Events change rare rocks, veins, Starlight or expeditions, worked out from the player's own clock.
+- **Why:** Offline ore is paid on return, so an income event would also pay for the days before it. A changed clock can cheat events, as with other clock rules (D-005).
+
+## D-021: Goals are separate from awards
+- **Decision:** Goals pay ore and a relic per step and most never end. Awards stay one-off and permanent.
+
+## D-022: Depth history gets coarser with age
+- **Decision:** At most 120 points; when full, every second one is dropped.
+- **Why:** The cloud save must stay under 20,000 characters.
+
+## D-023: Notifications without a server
+- **Decision:** They work only while the game is open in the background, and Settings says so.
+- **Why:** Waking a closed game needs a push server, which is outside the project scope.

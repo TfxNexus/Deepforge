@@ -11,7 +11,7 @@
 [hidden]{display:none!important}
 body{margin:0;min-height:100dvh;color:var(--ink);font:700 calc(15px*var(--fs))/1.35 var(--body);font-variant-numeric:tabular-nums;background:#120d22 url(../art/ui/wall.png) 0 0/192px 192px fixed;image-rendering:pixelated;touch-action:manipulation;user-select:none;}
 img,canvas{image-rendering:pixelated}
-header b,h2,h3,#banner,.card b,#ore,.slot b{font-family:var(--head);font-weight:700}
+header h1,h2,h3,#banner,.card b,#ore,.slot b{font-family:var(--head);font-weight:700}
 .pre{white-space:pre-line}
 p,small{color:var(--dim)}
 
@@ -20,8 +20,8 @@ aside,#camp .box,#settings .sheet,#help .sheet,#away .sheet{border-style:solid;b
 .orebox,#rate,#abil,#zone,#toast,#hint{border-style:solid;border-width:10px;border-image:url(../art/ui/plate.png) 14 fill/14px/0 round}
 
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:2200px;margin:auto;padding:10px 16px}
-header b{font-size:32px;text-shadow:3px 3px 0 #ff5f98,6px 6px 0 var(--night)}
-header b::before,header b::after{content:'';display:inline-block;width:24px;height:24px;margin:0 10px;background:url(../art/ui/i-gem.png) 0 0/100%}
+header h1{margin:0;font-size:32px;line-height:1.35;text-shadow:3px 3px 0 #ff5f98,6px 6px 0 var(--night)}
+header h1::before,header h1::after{content:'';display:inline-block;width:24px;height:24px;margin:0 10px;background:url(../art/ui/i-gem.png) 0 0/100%}
 #zone{font-size:18px;color:var(--ink);text-align:right;padding:0 6px;text-shadow:2px 2px 0 var(--night),0 0 10px var(--ac)}
 
 .wrap{max-width:2200px;margin:auto;padding:0 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
@@ -48,7 +48,7 @@ header b::before,header b::after{content:'';display:inline-block;width:24px;heig
 button{font-family:var(--body);font-weight:800;font-size:calc(15px*var(--fs));color:var(--night);background:none;border-style:solid;border-width:10px;border-image:url(../art/ui/btn-gold.png) 10 fill/10px/0 round;border-radius:0;padding:1px 6px;cursor:pointer;line-height:1.15}
 button:hover:not(:disabled){filter:brightness(1.15)}
 button:active:not(:disabled){transform:translate(2px,2px)}
-button:focus-visible,input:focus-visible,.face:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,#sc:focus-visible,.face:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button:disabled{border-image-source:url(../art/ui/btn-off.png);color:#9e93c4;cursor:default}
 .seg button,aside nav button,#cform button,#cacc button,#inst{border-image-source:url(../art/ui/btn-blue.png);color:var(--ink);text-shadow:2px 2px 0 #0008}
 .seg button.on,aside nav button.on{border-image-source:url(../art/ui/btn-pink.png);color:var(--night);text-shadow:none}
@@ -108,7 +108,7 @@ input{font:inherit;width:100%;padding:8px 10px;border:3px solid var(--night);box
   #left{margin:0 -16px;padding:4px 16px 0}
   body{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
   header{padding:6px 10px}
-  header b{font-size:21px}
+  header h1{font-size:21px}
   #zone{font-size:12px}
   #gear span,#crate{font-size:0}
   #ore{font-size:20px}
@@ -157,7 +157,7 @@ input{font:inherit;width:100%;padding:8px 10px;border:3px solid var(--night);box
 #best{width:100%;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* header buttons */
+/* header h1uttons */
 .head{display:flex;align-items:center;gap:8px}
 .head button{display:flex;align-items:center;gap:6px}
 .head img{width:32px;height:32px}
@@ -218,8 +218,8 @@ input{font:inherit;width:100%;padding:8px 10px;border:3px solid var(--night);box
 /* phone sizing comes last so it wins over the rules above */
 @media (max-width:899px){
   header{gap:6px;padding:6px 8px}
-  header b{font-size:20px;white-space:nowrap}
-  header b::before,header b::after{content:none}
+  header h1{font-size:20px;white-space:nowrap}
+  header h1::before,header h1::after{content:none}
   .head{gap:5px;min-width:0}
   #zone{font-size:11px;padding:0;line-height:1.2;border-width:7px}
   .head button{padding:0;border-width:5px;flex:none}
@@ -331,13 +331,13 @@ aside nav button.ding{filter:drop-shadow(0 0 6px var(--gold)) brightness(1.25)}
 #festival{position:absolute;right:4px;bottom:4px;z-index:1;padding:1px 7px;background:#140b1ee6;border:2px solid var(--gold);color:var(--gold);font-size:calc(12px*var(--fs));pointer-events:none}
 
 /* statistics and share card */
-#stats,#share{padding:0;border:0;background:none;width:min(560px,94vw);max-height:92dvh;color:var(--ink)}
+#stats,#share,.win{padding:0;border:0;background:none;width:min(560px,94vw);max-height:92dvh;color:var(--ink)}
 #share{width:min(720px,94vw)}
-#stats::backdrop,#share::backdrop{background:#000b}
+#stats::backdrop,#share::backdrop,.win::backdrop{background:#000b}
 #stats .sheet{overflow-x:hidden!important;overflow-y:scroll!important}
-#stats .sheet,#share .sheet{border-style:solid;border-width:20px;border-image:url(../art/ui/panel.png) 28 fill/28px/0 round;padding:0 6px;max-height:92dvh;overflow:auto}
-#stats .top,#share .top{display:flex;justify-content:space-between;align-items:center}
-#stats h2,#share h2{margin:0;color:var(--gold)}
+#stats .sheet,#share .sheet,.win .sheet{border-style:solid;border-width:20px;border-image:url(../art/ui/panel.png) 28 fill/28px/0 round;padding:0 6px;max-height:92dvh;overflow:auto}
+#stats .top,#share .top,.win .top{display:flex;justify-content:space-between;align-items:center}
+#stats h2,#share h2,.win h2{margin:0;color:var(--gold)}
 #stats p,#share p{margin:6px 0;font-size:calc(13px*var(--fs))}
 #card{display:block;width:100%;height:auto;margin-top:8px;image-rendering:auto}
 #chart{position:relative;padding-top:26px}
@@ -350,3 +350,13 @@ aside nav button.ding{filter:drop-shadow(0 0 6px var(--gold)) brightness(1.25)}
 #chart .tip{position:absolute;top:0;padding:1px 8px;background:var(--night);border:2px solid var(--gold);font-size:13px;white-space:nowrap;pointer-events:none}
 #stats summary{cursor:pointer;color:var(--gold);padding:4px 0}
 #charttable{width:100%;border-collapse:collapse;font-size:13px}#charttable th,#charttable td{text-align:left;padding:2px 6px;border-bottom:1px solid #c3b8e62e}
+
+/* back up, restore, reset */
+.win{width:min(440px,94vw)}
+.win p{margin:8px 0;color:var(--ink)}
+.win textarea{width:100%;font:13px/1.3 monospace;word-break:break-all;background:#0d0818;color:var(--ink);border:3px solid var(--night);box-shadow:inset 0 0 0 2px #8b7bb8;padding:8px;margin-bottom:8px;user-select:text;resize:vertical}
+#restgo,.stack button{width:100%;padding:4px}.stack{display:grid;gap:8px}
+#reset .stack button{border-image-source:url(../art/ui/btn-pink.png)}
+#settings label+small{display:block;margin:-2px 0 6px;font-size:calc(12px*var(--fs))}
+#settings select{min-width:0;max-width:58%}
+@media (max-width:380px){#settings .seg{flex-wrap:wrap}}

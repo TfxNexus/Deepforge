@@ -16,11 +16,16 @@
 | `js/music.js` | Zone music and ambience (WebAudio, shares the `fx.js` audio context) |
 | `js/camp.js` | Camp board on wide screens: crew output, next hire, quests, records |
 | `js/abilities.js` | Ability bar; cooldowns saved in `S.cd` |
+| `js/crew.js` | Crew chatter, bonds and auto-hire (words in `data.js`) |
+| `js/goals.js` | Goals board and weekend event card |
+| `js/stats.js` | Statistics window, depth chart, share card |
+| `js/safety.js` | Back up, restore, reset, notification permission |
 | `js/guide.js` | Help book (`HELP` in `data.js`), tutorial and tips: the bubble and highlight ring; steps are data in `data.js` |
 | `tools/make_icons.py`, `icons/`, `favicon.ico` | App icons, built from Brindle's portrait |
 | `js/pwa.js`, `sw.js`, `manifest.webmanifest` | Install and offline support |
 | `js/cloud.js` | Firebase auth, cloud save, leaderboard |
 | `js/firebase-config.js`, `firestore.rules` | Firebase setup and security |
+| `tools/make_og.js`, `art/og.jpg` | Link preview picture; paste the script into the browser console to rebuild it |
 | `tools/engine.js`, `tools/sim.js`, `tests/` | Run the real formulas in Node |
 | `art/ui/`, `tools/make_ui.py` | Generated frames, buttons, icons, wall tile and pixel portraits |
 | `tools/fix_walk.py` | Rebuilds walk frames for the rigged chibi sheets |
@@ -40,6 +45,10 @@ One global object `S`, created by `fresh()` and merged over the saved JSON by `l
 | `outfit` | Outfit each hero is wearing |
 | `boss`, `bossAt` | Chosen foreman, and when it can change (bonuses are `FOREMEN` in `data.js`) |
 | `trip` | Expedition under way: hero, hours and end time (`TRIPS` in `data.js`) |
+| `auto` | Auto-hire: `on` and `keep` (seconds of income held back) |
+| `goals`, `trips` | Goal steps claimed, expeditions finished |
+| `hist`, `play` | Depth history `[minute, depth]`, seconds played |
+| `ev`, `bk`, `bkAsk` | Last event announced, last backup, last time the reminder was put off |
 | `guard` | Deepest zone whose guardian is beaten |
 | `tut`, `tips` | Tutorial step (99 = finished) and tips already seen |
 | `cd`, `t`, `day`, `streak`, `nick`, `hide` | Cooldowns, last tick, daily crate, leaderboard |
@@ -52,6 +61,9 @@ One global object `S`, created by `fresh()` and merged over the saved JSON by `l
 
 ## Guide
 `guide.js` shows `GUIDE_STEPS[S.tut]` until the list ends, then any unseen tip in `GUIDE_TIPS`. It never blocks input and hides while a dialog is open. Saves with progress and no `tut` field start as finished.
+
+## Events, bonds and goals
+`eventAt(now)` gives this weekend's event from the date; `tick()` stores its id in `eventId`, and `during(id)` returns its multiplier (1 when it is off). `bondRank()` reads `S.best`. `goalList()` returns every open goal, closest first, and the Quests tab shows three. Tips with `repeat` come back instead of being ticked off, and can have `act` and `later` buttons.
 
 ## Reset layers
 | Layer | Resets | Gives |

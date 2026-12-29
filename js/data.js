@@ -253,6 +253,9 @@ const GUIDE_TIPS=[
   {id:'auto',at:'#auto',when:()=>autoOpen(),say:'I can do the hiring for you now. Turn on Auto-hire on the Heroes tab and tell me how much ore to keep.'},
   {id:'star',at:'aside nav [data-t=ascend]',when:()=>S.asc>0&&S.sp>=1,say:'You have Starlight to spend. The shop is under the Ascend button.'},
   {id:'crate',at:'#crate',when:()=>!$('#crate').hidden,say:'Your daily crate is here. Come back each day to keep the streak.'},
+  // comes back every week, unlike the others: repeat keeps it from being ticked off, act and later are its two buttons
+  {id:'backup',repeat:true,when:()=>backupDue(Date.now())&&performance.now()>2e4&&!cloudOn(),say:'Your save only lives on this device. Let me make you a copy, just in case.',next:'Back up',
+    act:()=>{S.bkAsk=Date.now();openBackup()},later:()=>{S.bkAsk=Date.now()}},
   {id:'core',at:'aside nav [data-t=ascend]',when:()=>!S.cores&&coreGain()>=1,say:'You can Transcend for Cores. It also resets Starlight, so read the card first.'}
 ];
 
@@ -266,5 +269,5 @@ const HELP=[
   {id:'quests',t:'Quests',x:'Three new quests each day. Each pays ore and a relic. You can also send one hired hero on a 1, 4 or 8 hour expedition. The crew keeps its full speed, a higher hero level brings home more, and the ore is counted when you collect. The goals board shows the three long-term goals you are closest to: claim each step for ore and a relic. Every weekend has an event with one rule change. There is also a daily crate at the top of the screen, bigger for every day in a row.'},
   {id:'ranks',t:'Ranks',x:'Compare depth with other players. You need an account. Depth comes from all the ore you have ever dug, and you can hide yourself.'},
   {id:'awards',t:'Awards',x:'Lasting achievements, plus your statistics and a card to share. Each award adds 2% to everything for good, and 5 of them unlock a winter coat for me.'},
-  {id:'account',t:'Account',x:'Your game saves on this device. Sign in to keep a cloud copy too. Settings can export a backup code. Reset clears this device only, so log out first if you want a fresh start.'}
+  {id:'account',t:'Account',x:'Your game saves on this device. Sign in to keep a cloud copy too. Settings can make a backup, as a code or a file. Reset asks whether to clear only this device or the cloud copy too.'}
 ];

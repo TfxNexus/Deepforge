@@ -30,6 +30,9 @@ Negative: `pixel art, realistic, 3d, bad hands, extra fingers, text, watermark`
 ## App icons
 `python tools/make_icons.py` builds `favicon.ico` and everything in `icons/` from Brindle's portrait. Bump the cache version afterwards.
 
+## Link preview
+`art/og.jpg` (1200x630) is what chat apps show for the site. Rebuild it with `tools/make_og.js` after changing portraits.
+
 ## The guide
 Brindle's guide uses `art/brindle-face.webp`. A dedicated pose could replace it in `js/guide.js`.
 

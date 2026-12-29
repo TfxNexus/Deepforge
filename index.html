@@ -20,10 +20,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deepforge">
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=34">
 </head><body>
-<header><b>Deepforge</b><div class="head"><button id="crate" hidden><img src="art/ui/i-crate.png" alt="">Daily crate</button><span id="zone"></span><button id="gear" aria-label="Settings"><img src="art/ui/i-gear.png" alt=""><span>Settings</span></button></div></header>
-<div id="toast"></div>
+<header><h1>Deepforge</h1><div class="head"><button id="crate" hidden><img src="art/ui/i-crate.png" alt="">Daily crate</button><span id="zone"></span><button id="gear" aria-label="Settings"><img src="art/ui/i-gear.png" alt=""><span>Settings</span></button></div></header>
+<div id="toast" role="status"></div>
 <dialog id="artview" aria-labelledby="storyname"><div class="view">
   <img alt="">
   <div id="story" tabindex="-1" autofocus>
@@ -45,6 +45,27 @@
   <div class="top"><h2 id="helphead">Help book</h2><button id="helpclose">Done</button></div>
   <div id="helplist"></div>
 </div></dialog>
+<dialog id="backup" class="win" aria-labelledby="backhead"><div class="sheet">
+  <div class="top"><h2 id="backhead">Back up</h2><button id="backclose">Done</button></div>
+  <p>Keep this code or file somewhere safe. Restore reads either one, on any device.</p>
+  <textarea id="code" readonly rows="4" aria-label="Your save code"></textarea>
+  <div class="seg"><button id="codecopy">Copy code</button><button id="codefile">Save file</button></div>
+  <p id="backnote" role="status"></p>
+</div></dialog>
+<dialog id="restore" class="win" aria-labelledby="resthead"><div class="sheet">
+  <div class="top"><h2 id="resthead">Restore</h2><button id="restclose">Cancel</button></div>
+  <p>Paste a save code or choose a backup file. It replaces the save on this device.</p>
+  <textarea id="paste" rows="4" aria-label="Save code" spellcheck="false"></textarea>
+  <input type="file" id="pastefile" accept=".txt,text/plain" aria-label="Backup file">
+  <p id="restnote" role="status"></p>
+  <button id="restgo" disabled>Restore this save</button>
+</div></dialog>
+<dialog id="reset" class="win" aria-labelledby="rshead"><div class="sheet">
+  <div class="top"><h2 id="rshead">Reset</h2><button id="rsclose">Cancel</button></div>
+  <p>This deletes everything, including Starlight, Cores, relics and awards. It cannot be undone, so back up first if you are not sure.</p>
+  <p id="rsnote" role="status"></p>
+  <div class="stack"><button id="rslocal">Delete on this device</button><button id="rscloud">Delete here and in the cloud</button></div>
+</div></dialog>
 <dialog id="stats" aria-labelledby="stathead"><div class="sheet">
   <div class="top"><h2 id="stathead">Statistics</h2><button id="statclose">Done</button></div>
   <h3>Depth over time</h3>
@@ -59,8 +80,8 @@
   <p>Nothing is posted until you choose where to send it.</p>
   <div class="seg"><button id="cardshare" hidden>Share</button><button id="cardsave">Save picture</button></div>
 </div></dialog>
-<dialog id="settings"><div class="sheet">
-  <div class="top"><h2>Settings</h2><button id="setclose">Done</button></div>
+<dialog id="settings" aria-labelledby="sethead"><div class="sheet">
+  <div class="top"><h2 id="sethead">Settings</h2><button id="setclose">Done</button></div>
   <h3>Sound</h3>
     <button id="snd"></button>
     <label>Volume<input type="range" min="0" max="100" step="10" data-set="volume"></label>
@@ -78,15 +99,16 @@
     <label>Battery saver (30 frames a second)<input type="checkbox" data-set="battery"></label>
   <h3>Game</h3>
     <label>Ask before Ascend and Transcend<input type="checkbox" data-set="confirm"></label>
+    <label>Tell me when an expedition is back<input type="checkbox" data-set="notify" id="notify"></label><small>Works while the game is open in another tab or in the background, not when it is closed.</small>
     <label>Crew chatter in the mine<input type="checkbox" data-set="chatter"></label>
     <label>Show the camp board on wide screens<input type="checkbox" data-set="camp"></label>
   <h3>Guide</h3>
     <label>Tips from Brindle<input type="checkbox" data-set="guide"></label>
     <div class="seg"><button id="helpopen">Help book</button><button id="replay">Replay tutorial</button></div>
   <h3>Save data</h3>
-    <div class="seg"><button id="ex">Export save</button><button id="im">Import save</button><button id="rs">Reset</button></div>
+    <div class="seg"><button id="ex">Back up</button><button id="im">Restore</button><button id="rs">Reset</button></div>
 </div></dialog>
-<div class="wrap">
+<main class="wrap">
   <div id="camp">
     <div class="box"><h2>Crew output</h2><div id="crew"></div><button id="best"></button></div>
     <div class="box"><h2>Today's quests</h2><div id="cq"></div><h2>Next award</h2><small id="ca"></small></div>
@@ -98,21 +120,21 @@
       <div id="rate"></div>
     </div>
     <div id="scene">
-      <canvas id="sc" width="1152" height="1216"></canvas>
-      <div id="banner"></div>
+      <canvas id="sc" width="1152" height="1216" tabindex="0" role="button" aria-label="Dig: tap the rock, or press Enter"></canvas>
+      <div id="banner" aria-hidden="true"></div>
       <div id="guard" hidden><div><b id="gname"></b><small id="ginfo"></small><div class="bar"><i id="ghp"></i></div></div><button id="gfight"></button></div>
       <div id="festival" hidden></div>
       <div id="hint">Tap the rock to mine</div>
       <div id="say" aria-hidden="true"><b></b><span></span></div>
       <button id="vein" hidden>Lucky vein</button>
     </div>
-    <div class="bar"><i id="zbar"></i></div>
+    <div class="bar" role="progressbar" aria-label="Way to the next zone" aria-valuemin="0" aria-valuemax="100"><i id="zbar"></i></div>
     <div id="znext"></div><div id="lore"></div>
     <div id="abil"><h2>Abilities</h2><div id="slots"></div></div>
   </div>
   <aside>
-    <nav>
-      <button data-t="heroes" class="on"><img src="art/ui/i-heroes.png" alt="">Heroes</button><button data-t="forge"><img src="art/ui/i-forge.png" alt="">Forge</button><button data-t="ascend"><img src="art/ui/i-ascend.png" alt="">Ascend</button><button data-t="relics"><img src="art/ui/i-relics.png" alt="">Relics</button><button data-t="quests"><img src="art/ui/i-quests.png" alt="">Quests</button><button data-t="ranks"><img src="art/ui/i-ranks.png" alt="">Ranks</button><button data-t="awards"><img src="art/ui/i-awards.png" alt="">Awards</button><button data-t="account"><img src="art/ui/i-account.png" alt="">Account</button>
+    <nav aria-label="Panels">
+      <button data-t="heroes" class="on" aria-current="true"><img src="art/ui/i-heroes.png" alt="">Heroes</button><button data-t="forge"><img src="art/ui/i-forge.png" alt="">Forge</button><button data-t="ascend"><img src="art/ui/i-ascend.png" alt="">Ascend</button><button data-t="relics"><img src="art/ui/i-relics.png" alt="">Relics</button><button data-t="quests"><img src="art/ui/i-quests.png" alt="">Quests</button><button data-t="ranks"><img src="art/ui/i-ranks.png" alt="">Ranks</button><button data-t="awards"><img src="art/ui/i-awards.png" alt="">Awards</button><button data-t="account"><img src="art/ui/i-account.png" alt="">Account</button>
     </nav>
     <section id="heroes" class="on">
       <div class="seg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Max</button></div>
@@ -146,8 +168,8 @@
     <section id="account">
       <div id="cstat" class="card big pre">Loading...</div>
       <div id="cform">
-        <input id="em" type="email" placeholder="Email" autocomplete="email">
-        <input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+        <input id="em" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+        <input id="pw" type="password" placeholder="Password (6+ characters)" aria-label="Password" autocomplete="current-password">
         <div class="seg"><button id="li">Log in</button><button id="su">Sign up</button></div>
         <button id="gg"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="20" height="20" onerror="this.remove()">Continue with Google</button>
       </div>
@@ -156,22 +178,23 @@
       <p id="iosn" hidden>On iPhone: tap the Share button, then Add to Home Screen.</p>
     </section>
   </aside>
-</div>
-<script src="js/data.js?v=33"></script>
-<script src="js/settings.js?v=33"></script>
-<script src="js/rules.js?v=33"></script>
-<script src="js/scene.js?v=33"></script>
-<script src="js/achievements.js?v=33"></script>
-<script src="js/layers.js?v=33"></script>
-<script src="js/game.js?v=33"></script>
-<script src="js/fx.js?v=33"></script>
-<script src="js/music.js?v=33"></script>
-<script src="js/camp.js?v=33"></script>
-<script src="js/abilities.js?v=33"></script>
-<script src="js/crew.js?v=33"></script>
-<script src="js/goals.js?v=33"></script>
-<script src="js/stats.js?v=33"></script>
-<script src="js/guide.js?v=33"></script>
-<script src="js/pwa.js?v=33"></script>
-<script type="module" src="js/cloud.js?v=33"></script>
+</main>
+<script src="js/data.js?v=34"></script>
+<script src="js/settings.js?v=34"></script>
+<script src="js/rules.js?v=34"></script>
+<script src="js/scene.js?v=34"></script>
+<script src="js/achievements.js?v=34"></script>
+<script src="js/layers.js?v=34"></script>
+<script src="js/game.js?v=34"></script>
+<script src="js/fx.js?v=34"></script>
+<script src="js/music.js?v=34"></script>
+<script src="js/camp.js?v=34"></script>
+<script src="js/abilities.js?v=34"></script>
+<script src="js/crew.js?v=34"></script>
+<script src="js/goals.js?v=34"></script>
+<script src="js/stats.js?v=34"></script>
+<script src="js/safety.js?v=34"></script>
+<script src="js/guide.js?v=34"></script>
+<script src="js/pwa.js?v=34"></script>
+<script type="module" src="js/cloud.js?v=34"></script>
 </body></html>

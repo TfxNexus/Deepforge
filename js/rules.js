@@ -124,6 +124,10 @@ const noteHistory=now=>{
   return true;
 };
 
+// Backup reminder: guests with real progress, a week after the last backup or the last time they said later.
+const BACKUP_AFTER=7*864e5;
+const backupDue=now=>S.all>=1e6&&now-Math.max(S.bk||0,S.bkAsk||0)>=BACKUP_AFTER;
+
 // Which of two saves is further ahead (positive = a). Cores come first, because Transcend sets Starlight back to 0.
 const cmpSave=(a,b)=>(a.cores||0)-(b.cores||0)||(a.sl||0)-(b.sl||0)||(a.all||0)-(b.all||0);
 

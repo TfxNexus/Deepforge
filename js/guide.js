@@ -19,7 +19,7 @@
     }
     if(!SET.guide){tip=null;return null}
     S.tips=S.tips||{};
-    if(tip&&!tip.when()){S.tips[tip.id]=1;tip=null} // the moment passed, or the player already did it
+    if(tip&&!tip.when()){if(!tip.repeat)S.tips[tip.id]=1;tip=null} // the moment passed, or the player already did it
     if(!tip)tip=GUIDE_TIPS.find(t=>!S.tips[t.id]&&t.when())||null;
     return tip;
   }
@@ -48,7 +48,7 @@
       box.querySelector('p').textContent=s.say;
       const tour=touring();
       next.hidden=!(s.next||!tour);next.textContent=s.next||'Got it';
-      skip.hidden=!tour;skip.textContent='Skip tutorial';
+      skip.hidden=!(tour||s.later);skip.textContent=tour?'Skip tutorial':'Later';
     }
     box.hidden=false;
     let target=s.at?$(s.at):null;
@@ -61,10 +61,10 @@
   }
 
   next.onclick=()=>{
-    if(touring())S.tut=(S.tut||0)+1;else if(tip){S.tips[tip.id]=1;tip=null}
+    if(touring())S.tut=(S.tut||0)+1;else if(tip){const t=tip;tip=null;if(!t.repeat)S.tips[t.id]=1;if(t.act)t.act()}
     save();draw();
   };
-  skip.onclick=()=>{S.tut=GUIDE_STEPS.length;save();draw()};
+  skip.onclick=()=>{if(touring())S.tut=GUIDE_STEPS.length;else if(tip){tip.later();tip=null}save();draw()};
   $('#replay').onclick=()=>{S.tut=0;S.tips={};tip=shown=null;openTab('heroes');$('#settings').close();save();draw()};
   // the help book: the same guide, readable any time. It opens at the tab you were on.
   const book=$('#help');

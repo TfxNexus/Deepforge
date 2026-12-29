@@ -12,9 +12,11 @@ Hire a crew of nine anime miners, let them dig while you are away, plan your upg
 - **Zones:** six handcrafted, then new ones generated forever, starting with the Sunken Garden, Clockwork Deep and Starfall Abyss. Each new zone has an optional 30 second guardian fight for a relic.
 - **Progression:** Forge upgrades, Ascension (Starlight) and Transcend (Cores), 12 relics, 18 awards (+2% each), 3 daily quests and a daily crate.
 - **Abilities:** Overcharge, Crew Rally, Dynamite and Vein Finder (keys 1-4), plus lucky veins.
+- **Bonds and chatter:** the crew talk in the mine, and pairs who grow closer make each other stronger.
+- **Goals and events:** a goals board, a different event every weekend, statistics and a share card.
 - **Foreman:** put one hero in charge for their own bonus.
 - **Expeditions:** send a hero away for hours to bring back ore and relics.
-- **Planning:** buttons show how long until you can afford them.
+- **Planning:** buttons show how long until you can afford them, and auto-hire can do the shopping later on.
 - **Idle friendly:** offline earnings at 75% or more, for up to 8 hours (longer with Time Dilation), with a welcome back window.
 - **Sound:** effects, plus optional music and ambience for each zone (off by default).
 - **Online (optional):** accounts, cloud saves and a live leaderboard on the Firebase free plan.
@@ -40,8 +42,8 @@ Push to GitHub, then Settings, Pages, deploy from the `main` branch, root folder
 
 ## Saves
 
-Progress is stored in the browser. Use **Settings, Export save** to back it up. Signing in also keeps a cloud copy.
-**Reset** only deletes the save on this device. Log out first if you want a fresh start, or the game will offer your cloud save again.
+Progress is stored in the browser. Use **Settings, Back up** to keep a code or a file, and **Restore** to load it. Signing in also keeps a cloud copy.
+**Reset** asks whether to delete only this device or the cloud copy too.
 
 ## Test and tune
 
@@ -61,6 +63,8 @@ Pacing lives in `TUNE` at the top of `js/data.js`.
 | `js/game.js` | Actions, screen updates, guardians, main loop |
 | `js/scene.js` | Mine scene, sprites and lighting |
 | `js/fx.js`, `js/music.js` | Sound, daily crate, zone loops |
+| `js/crew.js`, `js/goals.js` | Chatter, bonds, auto-hire; goals and events |
+| `js/stats.js`, `js/safety.js` | Statistics and share card; backup, restore, reset |
 | `js/guide.js` | Tutorial and tips (words are in `data.js`) |
 | `tools/make_icons.py` | Builds the app icons |
 | `js/abilities.js`, `js/settings.js` | Ability bar, device preferences |

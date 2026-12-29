@@ -14,7 +14,7 @@
     const head=document.createElement('tr');head.innerHTML='<th>When</th><th>Depth</th>';
     $('#charttable').replaceChildren(head,...pts.map(p=>{const r=document.createElement('tr');for(const v of [moment(p[0]),p[1]]){const c=document.createElement('td');c.textContent=v;r.append(c)}return r}).reverse());
     if(pts.length<2)return;
-    const W=Math.max(240,holder.clientWidth),H=200,L=40,R=14,T=14,B=26,x0=pts[0][0],x1=now;
+    const W=Math.max(200,holder.clientWidth),H=200,L=40,R=14,T=14,B=26,x0=pts[0][0],x1=now;
     let lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));
     const step=[10,25,50,100,200,250,500,1000,2500].find(s=>(hi-lo)/s<=4)||5000;
     lo=Math.floor(lo/step)*step;hi=Math.max(lo+step,Math.ceil(hi/step)*step);

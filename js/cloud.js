@@ -30,6 +30,21 @@ async function sync(){
     hold=false;await push();
   }catch(e){say('Sync failed. Check your connection and Firestore rules.')}
 }
+// For the save windows (js/safety.js), which work without this file.
+globalThis.cloud={
+  on:()=>!!user,
+  // Deletes the cloud save and the leaderboard row. Throws if the cloud can't be reached, and then nothing local should be deleted.
+  async wipe(){
+    const was=hold;hold=true; // no more uploads from here on
+    const late=new Promise((ok,no)=>setTimeout(()=>no(new Error('timeout')),12e3)),save=F.doc(db,'users',user.uid);
+    try{
+      if(!navigator.onLine)throw new Error('offline');
+      // rules published before v34 refuse a delete, so an empty save is written over it instead
+      await Promise.race([late,F.deleteDoc(save).catch(()=>F.setDoc(save,{data:'{}',sl:0,all:0,asc:0,at:Date.now()}))]);
+      await Promise.race([late,F.deleteDoc(F.doc(db,'board',user.uid))]);
+    }catch(e){hold=was;throw e}
+  }
+};
 async function onUser(u){
   user=u;$('#cform').hidden=!!u;$('#cacc').hidden=!u;
   stopBoard();lastDepth=-1;lastBoard=0;

@@ -45,6 +45,7 @@ addEventListener('DOMContentLoaded',()=>{
       const d=$('#t-'+s.id),l=tl(s.id),bt=d.querySelector('button');
       d.querySelector('.role').textContent=l+'/'+s.max;
       if(l>=s.max){bt.textContent='Max';bt.disabled=true}else{bt.textContent=coreCost(s)+' Cores';bt.disabled=(S.cp||0)<coreCost(s)}
+      bt.setAttribute('aria-label',bt.textContent+': '+s.n);
     });
     let n=0;
     RELICS.forEach(r=>{

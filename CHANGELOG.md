@@ -2,6 +2,19 @@
 
 History before these docs were added is in `git log`.
 
+## Crew life, goals and care (cache v34)
+- **Auto-hire:** after 3 Ascensions (or a Transcend), Brindle can hire the best value hero for you and keep a reserve you choose.
+- **Welcome back** also lists the expedition, quests, what you can afford, Ascension and the daily crate.
+- **Crew chatter:** heroes talk in the mine and react to rare rocks, guardians and Crew Rally. Can be turned off.
+- **Crew bonds:** six pairs grow closer at levels 25, 50 and 100. Each step makes both 10% stronger for good, with a short scene in the mine. Levels already reached count.
+- **Goals board:** the three closest long-term goals, each step paying ore and a relic.
+- **Statistics:** records and a chart of depth over time. History starts with this version.
+- **Weekend events:** Gold Rush, Vein Festival, Meteor Shower and Trade Winds, in turn.
+- **Share card:** a picture of your depth and crew to save or share, and a preview picture when the site is linked.
+- **Saves:** back up as a code or a file, see what a backup holds before restoring it, a weekly reminder for guests, and Reset can delete the cloud copy too.
+- **Notifications** when an expedition is back, if you turn them on (only while the game is open in the background).
+- **Accessibility:** dig with Enter or Space, names for screen readers on every control, and no shaking or flashing by default if the device asks for less motion.
+
 ## Expeditions (cache v33)
 - Send one hired hero away for 1, 4 or 8 hours, from the Quests tab. They finish while the game is closed and bring ore and relics.
 

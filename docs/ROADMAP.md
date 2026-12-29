@@ -1,6 +1,6 @@
 # Roadmap
 
-Reviewed 2026-12-23. The owner can reorder or delete anything. One milestone at a time, in order.
+Reviewed 2026-12-29: every milestone is done. The owner can reorder or delete anything. One milestone at a time, in order.
 
 ## Phase 1: First impression
 - [x] **M15: Icon.** A real browser tab, home screen and install icon. **Done when:** the tab shows it and the manifest has a separate maskable icon.
@@ -11,26 +11,26 @@ Reviewed 2026-12-23. The owner can reorder or delete anything. One milestone at 
 ## Phase 2: Idle and planning
 - [x] **M19: Foreman.** Pick one hero to lead; each gives a different bonus. **Done when:** switching has a cooldown and the choice is saved.
 - [x] **M20: Expeditions.** Send a hero away for 1, 4 or 8 hours for ore and relic chances. **Done when:** they finish while the game is closed.
-- [ ] **M21: Auto-hire.** A late unlock that buys the best hire for you. **Done when:** it can be switched off and keeps a reserve you choose.
-- [ ] **M22: Offline report.** Welcome back also shows quests, expeditions and what you can now afford.
+- [x] **M21: Auto-hire.** A late unlock that buys the best hire for you. **Done when:** it can be switched off and keeps a reserve you choose.
+- [x] **M22: Offline report.** Welcome back also shows quests, expeditions and what you can now afford.
 
 ## Phase 3: Characters and world
-- [ ] **M23: Crew chatter.** Heroes say short lines in the mine. **Done when:** it can be turned off.
-- [ ] **M24: Crew bonds.** Pairs of heroes give a bonus when both reach a level.
+- [x] **M23: Crew chatter.** Heroes say short lines in the mine. **Done when:** it can be turned off.
+- [x] **M24: Crew bonds.** Pairs of heroes give a bonus when both reach a level.
 - [x] **M25: New zone scenery and names** for the endless depths Sunken Garden, Clockwork Deep and Starfall Abyss.
 - [x] **M26: Outfits.** Alternative hero looks earned through awards Brindle's winter coat, unlocked at 5 awards.
 - [x] **M27: Ninth hero** Sora, the cartographer.
 
 ## Phase 4: Reasons to return
-- [ ] **M28: Goals board.** Long targets with rewards, showing the next three.
-- [ ] **M29: Statistics page.** Lifetime numbers and a chart of depth over time.
-- [ ] **M30: Weekend events** with one rule change, worked out from the date so no server is needed.
-- [ ] **M31: Share card.** An image of your depth and crew, plus a link preview for the site.
+- [x] **M28: Goals board.** Long targets with rewards, showing the next three.
+- [x] **M29: Statistics page.** Lifetime numbers and a chart of depth over time.
+- [x] **M30: Weekend events** with one rule change, worked out from the date so no server is needed.
+- [x] **M31: Share card.** An image of your depth and crew, plus a link preview for the site.
 
 ## Phase 5: Care
-- [ ] **M32: Save safety.** Backup reminder, and Reset can also delete the cloud copy.
-- [ ] **M33: Notifications** when expeditions finish, only if the player allows them.
-- [ ] **M34: Accessibility pass.** Keyboard order, screen reader labels and contrast.
+- [x] **M32: Save safety.** Backup reminder, and Reset can also delete the cloud copy.
+- [x] **M33: Notifications** when expeditions finish, only if the player allows them.
+- [x] **M34: Accessibility pass.** Keyboard order, screen reader labels and contrast.
 
 ## Done
 - [x] **M1: Accuracy fixes.** The Ascend tab shows the real requirement; README says 18 awards.
@@ -50,4 +50,6 @@ Reviewed 2026-12-23. The owner can reorder or delete anything. One milestone at 
 - [x] **M14: Zone guardians.** An optional timed rock fight when a new zone opens, rewarding one relic. **Done when:** losing costs nothing and old saves are not asked to fight for zones already reached.
 
 ## Ideas (not committed)
+Outfits for the other eight heroes (needs new art), seasonal events, a sixth ability, more bond conversations, songs for the endless zones.
+
 Server-side leaderboard validation (needs paid Firebase, which `PROJECT_SCOPE.md` rules out).

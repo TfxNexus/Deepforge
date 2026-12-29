@@ -104,6 +104,13 @@ $('#scene').addEventListener('pointerdown',e=>{
     if(ROCK_NAMES[S.kind]){banner(ROCK_NAMES[S.kind]+'!');chat('rare')} // announce the new rock
   }
 });
+// the keyboard digs too: Enter or Space on the mine, one swing per press
+$('#sc').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  e.preventDefault();if(e.repeat)return;
+  const r=$('#sc').getBoundingClientRect();
+  $('#sc').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height*.6}));
+});
 $('#vein').onclick=()=>{
   const g=Math.max(cps()*TUNE.veinSecs,tap()*30);earn(g);S.veins=(S.veins||0)+1;if(Math.random()<relChance())rollRelic();$('#vein').hidden=true;veinAt=Date.now()+veinDelay();toast('Lucky vein! +'+fmt(g)+' ore');
 };
@@ -114,12 +121,9 @@ function ascend(){
   rollRelic();toast('Ascended! +'+fmt(g)+' Starlight');save();
 }
 $('#asc').onclick=ascend;
-$('#ex').onclick=()=>{save();prompt('Copy your save code:',btoa(JSON.stringify(S)))};
-$('#im').onclick=()=>{const c=prompt('Paste save code:');if(!c)return;try{S=loadSave(atob(c));save();location.reload()}catch(e){toast('Invalid save code')}};
-$('#rs').onclick=()=>{if(confirm('Delete everything, including Starlight?')){wipe=true;localStorage.removeItem(K);location.reload()}};
 $$('aside nav button').forEach(b=>b.onclick=()=>{
-  $$('aside nav button,aside section').forEach(e=>e.classList.remove('on'));
-  b.classList.add('on');$('#'+b.dataset.t).classList.add('on');
+  $$('aside nav button,aside section').forEach(e=>{e.classList.remove('on');e.removeAttribute('aria-current')});
+  b.setAttribute('aria-current','true');  b.classList.add('on');$('#'+b.dataset.t).classList.add('on');
 });
 $('#heroes').addEventListener('click',e=>{
   const b=e.target.closest('[data-m]');if(!b)return;
@@ -194,6 +198,13 @@ function drawBoss(){
 }
 $('#bsel').onchange=e=>{if(setBoss(e.target.value,Date.now())){e.target.blur();save()}drawBoss();ui()};
 
+// ---------- notifications ----------
+// Only if the player turned them on, and only while the game is open but not in view. There is no server to wake a closed game.
+async function notify(title,body){
+  if(!SET.notify||!document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;
+  const o={body,icon:'icons/icon-192.png',tag:'deepforge'};
+  try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.showNotification(title,o);else new Notification(title,o)}catch(e){}
+}
 // ---------- expeditions ----------
 let tripList='',tripNote=''; // what the last one brought, kept on the card because a toast can be replaced at once
 const heroName=id=>(HEROES.find(h=>h.id===id)||{n:'Your hero'}).n;
@@ -212,7 +223,7 @@ function drawTrip(){
     if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label}
   });
   $('aside nav [data-t=quests]').classList.toggle('ding',done||goalList().some(s=>s.ready));
-  if(done&&!trip.told){trip.told=1;toast(heroName(trip.id)+' is back from the expedition!')}
+  if(done&&!trip.told){trip.told=1;notify(heroName(trip.id)+' is back!','Collect the ore and relics from the expedition.');toast(heroName(trip.id)+' is back from the expedition!')}
 }
 TRIPS.forEach(t=>{
   const b=document.createElement('button');b.id='trip-'+t.h;
@@ -258,7 +269,8 @@ function ui(){
   $('#ore').textContent=fmt(S.ore)+' ore';
   $('#rate').textContent=fmt(cps())+'/s · '+fmt(tap())+' per tap';
   $('#hint').hidden=S.taps>=5;
-  $('#zbar').style.width=(nx?Math.min(100,(S.run-z.at)/(nx.at-z.at)*100):100)+'%';
+  const deep=nx?Math.min(100,(S.run-z.at)/(nx.at-z.at)*100):100;
+  $('#zbar').style.width=deep+'%';$('#zbar').parentElement.setAttribute('aria-valuenow',Math.floor(deep));
   $('#znext').textContent=nx?'Next: '+nx.n+' at '+fmt(nx.at)+' ore this run':'Deepest zone reached';
   HEROES.forEach(h=>{
     const d=$('#h-'+h.id),u=own(h.id),n=qty(h),c=costN(h,n),m=MS.find(k=>k>u);
@@ -266,7 +278,7 @@ function ui(){
     const face=d.querySelector('img.face'),src='art/'+heroArt(h.id)+'-face16.png';if(face&&face.getAttribute('src')!==src)face.src=src;
     d.querySelector('.st').textContent='Lv '+u+(m?' · x2 at '+m:'')+' · '+fmt(heroRate(h))+'/s';
     const b=d.querySelector('button'),label='Buy '+n+'<br>'+fmt(c)+wait(c);
-    if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label} // only redraw on change, so a tap isn't lost
+    if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label;b.setAttribute('aria-label','Buy '+n+' '+h.n+' for '+fmt(c)+' ore')} // only redraw on change, so a tap isn't lost
     b.disabled=S.ore<c;
   });
   const opened=noteLevels()[0];if(opened)toast('New story: '+opened.n+'. Tap her portrait.');
@@ -274,7 +286,7 @@ function ui(){
   FORGE.forEach(f=>{
     const d=$('#f-'+f.id);d.hidden=!!S.forge[f.id]||S.all<f.b*.3;if(!d.hidden)shown++;
     const b=d.querySelector('button'),label=fmt(f.b)+wait(f.b);
-    if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label}
+    if(b.dataset.label!==label){b.dataset.label=label;b.innerHTML=label;b.setAttribute('aria-label',fmt(f.b)+' ore: forge '+f.n)}
     b.disabled=S.ore<f.b;
   });
   $('#fe').textContent=shown?'':'Nothing to forge yet. Keep mining.';
@@ -285,6 +297,7 @@ function ui(){
     const d=$('#s-'+s.id),l=lv(s.id),b=d.querySelector('button');
     d.querySelector('.role').textContent=l+'/'+s.max;
     if(l>=s.max){b.textContent='Max';b.disabled=true}else{b.textContent=starCost(s)+' Starlight';b.disabled=S.sp<starCost(s)}
+    b.setAttribute('aria-label',b.textContent+': '+s.n);
   });
 }
 

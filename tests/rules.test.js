@@ -334,3 +334,41 @@ test('the depth history stays small, keeps its first point and survives a clock 
   assert.equal(E.noteHistory(49991*6e4),false);assert.ok(JSON.stringify(E.S.hist).length<2500);
   E.noteHistory(100*6e4);assert.ok(E.S.hist.every(p=>p[0]<=100));
 });
+
+test('backup reminder: only with real progress, and quiet for a week after a backup or "Later"',()=>{
+  const E=engine(),now=1e12;
+  assert.equal(E.backupDue(now),false);
+  E.S.all=1e6;assert.equal(E.backupDue(now),true);
+  E.S.bk=now;assert.equal(E.backupDue(now+E.BACKUP_AFTER-1),false);assert.equal(E.backupDue(now+E.BACKUP_AFTER),true);
+  E.S.bkAsk=now+E.BACKUP_AFTER;assert.equal(E.backupDue(now+E.BACKUP_AFTER),false);
+});
+
+test('a big save still fits in the cloud (20,000 characters)',()=>{
+  const E=engine(),S=E.S;S.all=1e300;S.ore=S.run=1.2345678901234567e290;
+  for(const h of E.HEROES)S.own[h.id]=1234;E.noteLevels();
+  for(const [k,list] of [['forge',E.FORGE],['st',E.STARS],['tst',E.TSHOP],['rel',E.RELICS],['ach',E.ACH],['goals',E.GOALS]]){S[k]=S[k]||{};for(const x of list)S[k][x.id]=1234}
+  for(let i=0;i<400;i++)E.noteHistory(i*864e5);
+  assert.ok(JSON.stringify(S).length<8000);
+});
+
+test('every control in the page has a name, and every id is used once',()=>{
+  const html=read('index.html'),ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  for(const m of html.matchAll(/<(?:input|textarea|select)\b[^>]*>/g)){
+    const id=(m[0].match(/id="([^"]+)"/)||[])[1],inside=html.slice(html.lastIndexOf('<label',m.index),m.index);
+    assert.ok(/aria-label=/.test(m[0])||html.includes('for="'+id+'"')||!inside.includes('</label>'),m[0]);
+  }
+});
+
+test('deleting the cloud copy: deletes both, falls back to an empty save, and gives uploads back if it fails',async()=>{
+  const src=read('js/cloud.js'),part=src.slice(src.indexOf('globalThis.cloud={'),src.indexOf('async function onUser'));
+  const run=async(refuse,online)=>{
+    const log=[],F={doc:(db,c,id)=>c+'/'+id,deleteDoc:async d=>{if(refuse.includes(d))throw new Error('denied');log.push('delete '+d)},setDoc:async(d,v)=>{log.push('empty '+d+' '+v.data)}};
+    const ctx=vm.createContext({F,db:{},navigator:{onLine:online},setTimeout:()=>{},Promise,Error,Date});
+    vm.runInContext("let hold=false;const user={uid:'u'};"+part+';globalThis.held=()=>hold',ctx);
+    let failed=false;await ctx.cloud.wipe().catch(()=>{failed=true});return {log,failed,held:ctx.held()};
+  };
+  assert.deepEqual(await run([],true),{log:['delete users/u','delete board/u'],failed:false,held:true});
+  assert.deepEqual(await run(['users/u'],true),{log:['empty users/u {}','delete board/u'],failed:false,held:true});
+  assert.deepEqual(await run([],false),{log:[],failed:true,held:false});
+});
