@@ -18,11 +18,16 @@ Phone-first idle mining game with anime heroes and pixel art. Plain HTML, CSS an
 5. New JS file: add it to `index.html` **and** the list in `sw.js`. New image: add it to `sw.js`.
 6. Never say something works unless it was run. Say "untested".
 7. No secrets in commits. (`js/firebase-config.js` is public by design; `firestore.rules` protects the data.)
+8. **Every reply that changes code ends with a `Docs:` line**, so the owner can see the docs were checked. Update the docs in the same change, then write one of:
+   - `Docs: updated docs/STATUS.md, CHANGELOG.md` (list every doc really edited)
+   - `Docs: none needed, <reason>` (small changes only)
+
+   A new or changed feature, mechanic, save field, file, formula or balance value always needs a doc update. Never list a doc you did not edit.
 
 ## If you are a chat without file or terminal access
 - Ask for only the file you need (table below), or one function. Don't ask for the whole project.
 - Reply with exact find/replace edits: file, the old lines, the new lines. Give whole files only when they are new. Never reprint a large file.
-- Finish in as few messages as possible: edits, then what to run (`node --test`), what to click, and a commit message.
+- Finish in as few messages as possible: edits, then what to run (`node --test`), what to click, a commit message, and the `Docs:` line. Include the doc edits as find/replace too.
 - The owner uses VS Code with Live Server (**Go Live**) on Windows PowerShell.
 
 ## Files (KB = cost to read)
@@ -74,8 +79,9 @@ Common needs: new content = `data.js`. Balance = `TUNE` in `data.js` plus `rules
 ## Check and finish
 1. `node --test` (GitHub runs it on push too). After balance changes: `node tools/sim.js "{}" 50`.
 2. Look at it at 375 px wide and on desktop, with no console errors; an old save still loads.
-3. Update `docs/STATUS.md` if facts changed, add a short `CHANGELOG.md` entry, and record real design choices in `docs/DECISIONS.md`.
+3. Update `docs/STATUS.md` if facts changed, add a short `CHANGELOG.md` entry, and record real design choices in `docs/DECISIONS.md`. New file, trap or core name: update this file. New save field or mechanic: `docs/ARCHITECTURE.md`.
 4. Commit as `type: summary` (feat, fix, docs, refactor, test, chore) and push to `main`.
+5. End the reply with the `Docs:` line (rule 8).
 
 ## Other docs (only if needed)
 - https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/docs/STATUS.md : untested parts, known issues
