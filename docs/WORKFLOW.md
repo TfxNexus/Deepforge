@@ -1,39 +1,26 @@
 # Workflow
 
-## Run
-Open the folder in VS Code and click **Go Live**. The service worker does not register from `file://`.
+Everyday steps are in `AGENTS.md`. This file: manual tests, simulator, Firebase.
 
-## Check
-```bash
-node --test                             # automated tests (no install needed)
-node tools/sim.js                       # pacing estimate, 150 h (about a minute)
-node tools/sim.js "{starAt:3e8}"        # try an override
-PLAYER=notap node tools/sim.js          # stops tapping after the first hire (also: PLAYER=idle)
-```
-GitHub runs the tests on every push. Then check by hand:
-- [ ] Tap, buy a hero, buy a forge upgrade
-- [ ] Refresh: progress is kept
-- [ ] In a private window: finish the tutorial once, then replay it from Settings and skip it
+## Run
+VS Code, **Go Live**. Opening `index.html` as a file does not start the service worker.
+
+## Manual test list (pick what the change touches)
+- [ ] Tap, hire, forge; refresh keeps progress
+- [ ] Private window: finish the tutorial; replay and skip it from Settings
 - [ ] Back up to a file, then restore it
-- [ ] Reach a new zone: fight its guardian, once losing and once with Crew Rally or Dynamite
-- [ ] Music: turn it on in Settings, then mute
-- [ ] Every tab opens, no console errors
-- [ ] Narrow (phone) layout is usable
+- [ ] New zone: lose a guardian fight, then win with Crew Rally or Dynamite
+- [ ] Music on, then mute
+- [ ] Every tab at phone width, no console errors
+
+## Simulator
+`node tools/sim.js "{starAt:3e8}" 50`: optional `TUNE` override, then hours (default 150, about a minute). Players: default (keen), `notap`, `idle`:
+```powershell
+$env:PLAYER="idle"; node tools/sim.js "{}" 50
+```
 
 ## Deploy
-1. Bump `?v=N` in `index.html` and the cache name in `sw.js`.
-2. Commit and push to `main`. GitHub Pages redeploys (Settings, Pages).
-3. If `firestore.rules` changed, publish it in the Firebase console.
+Push to `main`. If `firestore.rules` changed, also paste it into Firebase console, Firestore, Rules, Publish. This repository pushes with the TfxNexus GitHub account.
 
 ## New Firebase project
-Create a project (Spark), enable Email/Password and Google sign-in, create Firestore, publish `firestore.rules`, add your Pages domain to Authorized domains, and paste the web config into `js/firebase-config.js`.
-
-The `PLAYER=...` form is for macOS, Linux or Git Bash. In PowerShell use `$env:PLAYER="notap"; node tools/sim.js`.
-
-## Commit messages
-
-[Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`, imperative and under about 72 characters.
-
-Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
-
-Small changes go straight to the default branch. Use a branch and pull request for risky work.
+Spark plan; enable Email/Password and Google sign-in; create Firestore; publish `firestore.rules`; add the Pages domain to Authorized domains; put the web config in `js/firebase-config.js`.

@@ -1,99 +1,95 @@
-# AGENTS.md: Start here (humans and AI assistants)
+# Deepforge: AI guide
 
-> If you are an AI chatbot or coding assistant: **read this file fully, then follow the read order below before suggesting or writing any code.** These docs let you pick up the project at any point.
+Written for AI assistants. **This file is enough to start.** Open other files only when the task needs them. If docs and code disagree, the code is right: say so and fix the doc.
 
-## 1. What this project is
+## Project
+Phone-first idle mining game with anime heroes and pixel art. Plain HTML, CSS and JS: no framework, build step or npm. Installable PWA. Optional Firebase login, cloud save and leaderboard.
+- Owner: TfxNexus, solo developer and IT student. Explain steps clearly.
+- Live: https://tfxnexus.github.io/Deepforge/ (GitHub Pages, deploys on push to `main`). Version: cache name in `sw.js`.
+- Loop: tap, hire heroes, buy Forge upgrades, reach deeper zones, **Ascend** (reset for Starlight), **Transcend** (reset Starlight for Cores).
+- Design: idling and planning beat fast tapping. Guests are first class. Content is rows in `js/data.js`.
+- Not wanted: ads, purchases, paid backend, multiplayer, a framework.
 
-**Deepforge** is a phone-friendly idle mining game in plain HTML, CSS and JavaScript. No build step, no npm. It is an installable PWA with optional Firebase accounts, cloud saves and a leaderboard.
+## Rules
+1. Never break saves. `localStorage` key `deepforge-v1`. New fields need a default. Never rename or reuse an `id`.
+2. Smallest change that does the task, one task at a time. No restyling of working code. No new dependencies without asking.
+3. Formulas go in `js/rules.js` only (no DOM there); the tests and simulator load it.
+4. If a shipped file changes, bump the version in **both** `index.html` (every `?v=N`) and `sw.js` (`deepforge-vN`). Docs and tests don't need it.
+5. New JS file: add it to `index.html` **and** the list in `sw.js`. New image: add it to `sw.js`.
+6. Never say something works unless it was run. Say "untested".
+7. No secrets in commits. (`js/firebase-config.js` is public by design; `firestore.rules` protects the data.)
 
-- Owner: TfxNexus (Johnny Tran), solo developer and IT student. Explain steps clearly.
-- Repo: https://github.com/TfxNexus/Deepforge
-- Raw link to this file: https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/AGENTS.md
+## If you are a chat without file or terminal access
+- Ask for only the file you need (table below), or one function. Don't ask for the whole project.
+- Reply with exact find/replace edits: file, the old lines, the new lines. Give whole files only when they are new. Never reprint a large file.
+- Finish in as few messages as possible: edits, then what to run (`node --test`), what to click, and a commit message.
+- The owner uses VS Code with Live Server (**Go Live**) on Windows PowerShell.
 
-## 2. Read order
+## Files (KB = cost to read)
+Scripts load in this order and share one global scope, so every top-level name must be unique.
 
-| # | File | Why |
-|---|------|-----|
-| 1 | `AGENTS.md` | Rules, gotchas, how to work |
-| 2 | `docs/STATUS.md` | What works, known issues, what is next |
-| 3 | `docs/ROADMAP.md` | Candidate tasks with acceptance criteria |
-| 4 | `docs/ARCHITECTURE.md` | How the code works |
-| 5 | `docs/PROJECT_SCOPE.md` | Vision, scope, non-goals |
-| 6 | `docs/DECISIONS.md` | Why things are the way they are |
-| 7 | `docs/WORKFLOW.md` | Setup, testing, git, deploy |
-| 8 | `CHANGELOG.md` | History from the date these docs were added |
+| File | KB | Holds |
+|---|---|---|
+| `js/data.js` | 26 | All content and words: `TUNE` (pacing), zones, heroes, stories, bonds, chatter, shops, relics, quests, goals, events, guide, help |
+| `js/settings.js` | 2 | `SET`, device preferences (`df-set`) |
+| `js/rules.js` | 11 | All formulas, save loading, prestige maths |
+| `js/scene.js` | 31 | Canvas mine: rooms, rock, sprites |
+| `js/achievements.js` | 2 | `ACH`, awards |
+| `js/layers.js` | 4 | Transcend, relic drops, daily quests |
+| `js/game.js` | 20 | State `S`, helpers, taps, hiring, guardians, foreman, expeditions, `ui()`, `tick()` |
+| `js/fx.js` | 3 | Sounds, banner, daily crate |
+| `js/music.js` | 4 | Generated music per zone |
+| `js/camp.js` | 2 | Left board on wide screens, `records()` |
+| `js/abilities.js` | 3 | `ABIL`, the four abilities |
+| `js/crew.js` | 4 | Chatter, bonds, auto-hire |
+| `js/goals.js` | 2 | Goals board, weekend event card |
+| `js/stats.js` | 8 | Statistics, depth chart, share card |
+| `js/safety.js` | 4 | Back up, restore, reset, notification permission |
+| `js/guide.js` | 4 | Tutorial, tips, help book |
+| `js/pwa.js` | 1 | Install, service worker |
+| `js/cloud.js` | 7 | ES module, loads last: login, cloud save, leaderboard |
+| `index.html` | 14 | All markup: tabs, dialogs, script tags |
+| `css/style.css` | 26 | All styles; phone rules are `max-width:899px` |
+| `sw.js` | 4 | Offline file list |
+| `tests/rules.test.js` | 19 | Tests; `tools/engine.js` exports what they use |
 
-If the code and these docs disagree, **the code is the truth**. Tell the owner and fix the docs.
+Common needs: new content = `data.js`. Balance = `TUNE` in `data.js` plus `rules.js`. Layout = `index.html` plus `style.css`. A button's behaviour = search its `id` in `js/`.
 
-## 3. Environment
+## Core names
+`S` save state. `S.ore`, `S.run`, `S.all` = ore now, this run, lifetime. `own(id)` hero level. `cps()` crew ore per second, `steadyCps()` the same without Crew Rally. `tap()` ore per tap. `earn(x)` adds ore. `zone()` zone index. `fmt(n)` short number. `toast(text)`, `banner(text)`, `chat(kind)` messages. `save()`. `$()`, `$$()` query selectors.
+`tick()` runs every 100 ms (income, zone, UI); `save()` every 3 s; a gap over 10 s counts as time away.
 
-- Editor: VS Code with the Live Server extension (**Go Live**).
-- Node is only needed for `tools/sim.js` and `node --test`. Python with Pillow only to regenerate art.
-- Hosting (per README): GitHub Pages, from the root of `main`.
+## Traps
+- `fx.js` picks the sound from the **toast text** (starts with `Award`, `Ascended`, `Transcended`, `Guardian beaten`, `Lucky`, `Daily`, `Bond`, `Entered`, or contains `shattered!` or `expedition`). Rewording can silence it.
+- `tick()` first runs before the scripts after `game.js` load, so it must not call them directly.
+- `#guard` and `#vein` are inside `#scene`: taps on them must not mine.
+- Compare saves with `cmpSave()`, never Starlight alone (Transcend resets it).
+- The guide points at elements by selector: renaming an id or tab breaks a step. Changed a rule? Update `HELP`.
+- Buttons redraw only when their label changes, or taps get lost.
+- Weekend events must not change crew income: offline ore would be paid at the event rate.
+- Save data must stay under 20,000 characters.
+- `firestore.rules` is published by hand in the Firebase console, not by pushing.
+- `border-image` slices in `style.css` must match `tools/make_ui.py`.
 
-## 4. Hard rules
+## Check and finish
+1. `node --test` (GitHub runs it on push too). After balance changes: `node tools/sim.js "{}" 50`.
+2. Look at it at 375 px wide and on desktop, with no console errors; an old save still loads.
+3. Update `docs/STATUS.md` if facts changed, add a short `CHANGELOG.md` entry, and record real design choices in `docs/DECISIONS.md`.
+4. Commit as `type: summary` (feat, fix, docs, refactor, test, chore) and push to `main`.
 
-- **No frameworks, bundlers or build step.**
-- **Never break existing saves.** The `localStorage` key is `deepforge-v1`. New state fields need a safe default. Never rename or reuse an existing `id`.
-- **On every release, bump the cache version** in both places: `?v=N` in `index.html` and `deepforge-vN` in `sw.js`.
-- **One task at a time.** Finish, test, commit, then start the next.
-- **Make the smallest change** that meets the task. Don't rewrite working code for style.
-- **Don't add dependencies** without asking the owner and recording it in `docs/DECISIONS.md`.
-- **Never claim something works** unless you ran it. Otherwise say it is untested.
-- **Never commit secrets** (tokens, API keys, `.env` files).
+## Other docs (only if needed)
+- https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/docs/STATUS.md : untested parts, known issues
+- https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/docs/ROADMAP.md : what to build next
+- https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/docs/ARCHITECTURE.md : save fields, mechanics, how to add each kind of content
+- https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/docs/DECISIONS.md : why; read before changing balance or a mechanic
+- https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/docs/ART.md : image sizes and names
+- https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/docs/WORKFLOW.md : manual test list, simulator options, Firebase setup
 
-## 5. Gotchas
+Most used code: https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/js/data.js https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/js/rules.js https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/js/game.js https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/index.html https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/css/style.css
 
-1. **Script order matters.** Classic scripts share one global scope: `data, settings, rules, scene, achievements, layers, game, fx, music, camp, abilities, crew, goals, stats, safety, guide, pwa`, then `cloud.js` as a module. Changing the order can break startup.
-2. A new file must be added to `index.html` **and** the file list in `sw.js`.
-3. A 9th hero needs a new tunnel in `LANES` (`js/scene.js`) and three images in `art/` (see `docs/ART.md`).
-4. Game formulas live in `js/rules.js`, with no screen code. The simulator and tests load that file, so don't copy formulas elsewhere.
-5. `firestore.rules` is not deployed by pushing. Publish it in the Firebase console. New saved or leaderboard fields must be allowed there.
-6. Cloud save data must stay under 20,000 characters (rule limit).
-7. `fx.js` picks sounds by the **start of the toast text** (`Award`, `Ascended`, `Transcended`, `Guardian beaten`, `Bond`, `Lucky`, `Daily`, `Entered`) or by `shattered!` anywhere in it. Rewording a toast can silence it.
-8. `js/firebase-config.js` values are public by design. Security comes from the Firestore rules.
-9. All classic scripts share names: `disc` and `crate` are already taken. `node --test` catches duplicates.
-10. The `border-image` slice numbers in `css/style.css` must match the frame sizes in `tools/make_ui.py`.
-11. `#guard` and `#vein` sit inside `#scene`. Taps on them must not count as mining (see the `pointerdown` handlers in `game.js` and `fx.js`).
-12. Compare saves with `cmpSave` in `rules.js`. Starlight alone is wrong, because Transcend resets it.
-13. The guide points at elements by selector (`GUIDE_STEPS`, `GUIDE_TIPS` in `data.js`). Renaming an id or tab breaks a step. `HELP` needs an entry for every tab, and its text must be updated when a rule changes.
-14. `tick()` runs once at the end of `game.js`, before later scripts load. It must not call anything from `crew.js` onwards (such as `chat()`) without a click or a later tick.
-15. Weekend events must not change crew income (D-020). Tests run with no event, so set `E.eventId` to test one.
-
-## 6. How to work on a task
-
-1. Read `docs/STATUS.md`, then take the task the owner names or the top item in `docs/ROADMAP.md`.
-2. Say the plan in a few sentences and list the files that will change.
-3. Give complete contents for new files and clear before/after edits for existing ones, with exact paths.
-4. Run `node --test` and the checks in `docs/WORKFLOW.md`, or give the owner the commands and a short manual test list.
-5. Suggest a conventional commit message.
-6. **Handoff (required):** update `docs/STATUS.md` and `CHANGELOG.md`, plus `ARCHITECTURE.md`, `ROADMAP.md` or `DECISIONS.md` if affected.
-
-## 7. Definition of done
-
-- [ ] Game loads with no console errors
-- [ ] An old save still loads
-- [ ] Looks right on a phone-width screen
-- [ ] Cache version bumped if shipped files changed
-- [ ] `docs/STATUS.md` and `CHANGELOG.md` updated
-- [ ] Committed with a conventional commit message and pushed
-
-## 8. Quick facts
-
-| Thing | Value |
-|---|---|
-| Save key | `deepforge-v1` (device settings: `df-set`, mute flag: `df-mute`) |
-| Heroes / forge upgrades | 8 / 8 |
-| Relics / awards / daily quests | 12 / 18 / 3 |
-| Zones | 6 handcrafted, then generated forever (the first 9 zones have painted scenery) |
-| Pacing knobs | `TUNE` in `js/data.js` |
-
-## 9. Starter prompt for a new AI chat
-
+## Prompt for a new chat (owner copies this)
 ```
-I'm working on Deepforge: https://github.com/TfxNexus/Deepforge
-Read AGENTS.md first (https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/AGENTS.md),
-then docs/STATUS.md and docs/ROADMAP.md, and follow the rules there.
-Then tell me the next task and walk me through it.
-If you can't open links, tell me which files to paste.
+Read https://raw.githubusercontent.com/TfxNexus/Deepforge/HEAD/AGENTS.md and follow it.
+Task: <what you want>
+Open only the files this task needs. If a link won't open, tell me which file to paste.
 ```
